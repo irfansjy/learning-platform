@@ -1,0 +1,94 @@
+{
+  "slug": "modern-engineering-practices",
+  "title": "Modern Engineering Practices",
+  "summary": "The everyday habits of high-performing teams: quality gates, fast delivery, secure defaults, observability, simple design, AI-assisted work and clear communication.",
+  "description": "Earlier courses teach individual tools. This course ties them into the working practices that high-performing teams share and that interviewers probe for: automated quality checks and static typing, a testing strategy wired into CI, small pull requests and good reviews, continuous delivery behind feature flags, security and observability built in from the start, simple designs with recorded decisions, AI-assisted development that is critically reviewed, and clear written communication. Each lesson ends with a checklist you can apply to your own projects.",
+  "level": "intermediate",
+  "estimatedHours": 12,
+  "prerequisites": ["developer-tools"],
+  "outcomes": [
+    "Set up linting, formatting, type checking and pre-commit hooks so quality is enforced automatically",
+    "Design a testing strategy and a CI pipeline that gives fast, trustworthy feedback",
+    "Work in small, reviewable changes on a trunk-based workflow",
+    "Ship continuously and safely with feature flags and progressive rollouts",
+    "Apply secure-by-default and observable-by-default habits to new services",
+    "Keep designs simple and record important decisions in ADRs",
+    "Use AI coding tools productively while verifying and owning the result",
+    "Write clear design docs, PR descriptions, READMEs and status updates"
+  ],
+  "modules": [
+    {
+      "slug": "code-health",
+      "title": "Code health",
+      "summary": "Automated quality and a testing strategy.",
+      "lessons": [
+        {
+          "slug": "code-quality-and-typing",
+          "title": "Code quality, linting and static typing",
+          "minutes": 30
+        },
+        {
+          "slug": "testing-strategy-and-ci",
+          "title": "Testing strategy and continuous integration",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "delivery",
+      "title": "Delivery",
+      "summary": "Small changes, shipped continuously and safely.",
+      "lessons": [
+        {
+          "slug": "trunk-based-development-and-review",
+          "title": "Trunk-based development and code review",
+          "minutes": 25
+        },
+        {
+          "slug": "continuous-delivery-and-feature-flags",
+          "title": "Continuous delivery and feature flags",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "production-readiness",
+      "title": "Production readiness",
+      "summary": "Secure and observable from day one.",
+      "lessons": [
+        {
+          "slug": "security-by-default",
+          "title": "Security by default",
+          "minutes": 30
+        },
+        {
+          "slug": "observability-in-practice",
+          "title": "Observability in practice",
+          "minutes": 25
+        }
+      ]
+    },
+    {
+      "slug": "design-and-collaboration",
+      "title": "Design and collaboration",
+      "summary": "Simple designs, AI-assisted work and clear communication.",
+      "lessons": [
+        {
+          "slug": "simple-design-and-adrs",
+          "title": "Simple design and architecture decision records",
+          "minutes": 25
+        },
+        {
+          "slug": "ai-assisted-development",
+          "title": "AI-assisted development with critical review",
+          "minutes": 30
+        },
+        {
+          "slug": "communication-and-documentation",
+          "title": "Communication and documentation",
+          "minutes": 25
+        }
+      ]
+    }
+  ]
+}

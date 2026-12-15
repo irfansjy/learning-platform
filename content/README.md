@@ -22,7 +22,7 @@ Both tracks share five foundation courses, then split, and both end with Career 
 | 12    |                                     | DevOps and Cloud Deployment         |
 | 13    |                                     | Career Launch                       |
 
-There are 18 courses and 127 lessons in total. Python is the first language because it is the main language of AI work. The Software Engineer track moves to TypeScript from Web Fundamentals onward. The AI track uses Python throughout, with LLM examples written against the Claude API (Anthropic Python SDK).
+There are 19 courses and 136 lessons in total. Modern Engineering Practices ties the earlier tool-focused courses into team habits (quality gates, CI, trunk-based development, feature flags, security and observability by default, ADRs, AI-assisted development, documentation) and links back to the deeper lessons. Python is the first language because it is the main language of AI work. The Software Engineer track moves to TypeScript from Web Fundamentals onward. The AI track uses Python throughout, with LLM examples written against the Claude API (Anthropic Python SDK).
 
 ## How the curriculum was shaped
 

@@ -14,6 +14,7 @@
       "backend-nodejs",
       "testing-and-quality",
       "devops-and-cloud",
+      "modern-engineering-practices",
       "system-design",
       "career-launch"
     ]
@@ -36,6 +37,7 @@
       "ai-agents",
       "evals-and-llmops",
       "devops-and-cloud",
+      "modern-engineering-practices",
       "career-launch"
     ]
   }
