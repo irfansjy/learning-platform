@@ -1,0 +1,94 @@
+{
+  "slug": "programming-foundations",
+  "title": "Programming Foundations with Python",
+  "summary": "Learn to think like a programmer and write real Python programs from zero.",
+  "description": "Start here if you have never programmed, or if you learned by copying snippets and want solid ground. You will learn how code runs, the core building blocks of every language (values, control flow, functions, data structures), and how to organize programs into files, modules and classes. Python is used because it reads cleanly and is the main language of AI engineering, but every idea carries over to TypeScript later in the software track.",
+  "level": "beginner",
+  "estimatedHours": 25,
+  "prerequisites": [],
+  "outcomes": [
+    "Install Python, use a code editor and run scripts from the terminal",
+    "Use variables, conditionals, loops and functions to solve small problems",
+    "Choose between lists, dictionaries, sets and tuples for a task",
+    "Read and write files and JSON, and handle errors gracefully",
+    "Split a program into modules and model data with classes"
+  ],
+  "modules": [
+    {
+      "slug": "getting-started",
+      "title": "Getting started",
+      "summary": "What a program is and how to run one.",
+      "lessons": [
+        {
+          "slug": "how-programs-run",
+          "title": "How programs run",
+          "minutes": 15
+        },
+        {
+          "slug": "setup-python",
+          "title": "Set up Python and your editor",
+          "minutes": 20
+        },
+        {
+          "slug": "first-program",
+          "title": "Your first program",
+          "minutes": 20
+        }
+      ]
+    },
+    {
+      "slug": "core-language",
+      "title": "The core language",
+      "summary": "The building blocks you will use every day.",
+      "lessons": [
+        {
+          "slug": "variables-and-types",
+          "title": "Variables and types",
+          "minutes": 25
+        },
+        {
+          "slug": "control-flow",
+          "title": "Making decisions and repeating work",
+          "minutes": 25
+        },
+        {
+          "slug": "functions",
+          "title": "Functions",
+          "minutes": 30
+        },
+        {
+          "slug": "collections",
+          "title": "Lists, dicts, sets and tuples",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "building-programs",
+      "title": "Building real programs",
+      "summary": "Errors, files, modules and objects.",
+      "lessons": [
+        {
+          "slug": "errors-and-exceptions",
+          "title": "Errors and exceptions",
+          "minutes": 20
+        },
+        {
+          "slug": "files-and-json",
+          "title": "Files and JSON",
+          "minutes": 25
+        },
+        {
+          "slug": "modules-and-packages",
+          "title": "Modules, packages and virtual environments",
+          "minutes": 25
+        },
+        {
+          "slug": "classes-and-objects",
+          "title": "Classes and objects",
+          "minutes": 30
+        }
+      ]
+    }
+  ]
+}

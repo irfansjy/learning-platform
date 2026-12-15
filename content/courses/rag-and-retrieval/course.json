@@ -1,0 +1,62 @@
+{
+  "slug": "rag-and-retrieval",
+  "title": "RAG and Retrieval",
+  "summary": "Ground model answers in your own data with embeddings, vector search and retrieval-augmented generation.",
+  "description": "Retrieval-augmented generation (RAG) lets a model answer from documents it was never trained on, with citations. You will learn embeddings and similarity, vector databases, chunking, a full RAG pipeline, hybrid search with reranking, and how to measure retrieval and answer quality.",
+  "level": "intermediate",
+  "estimatedHours": 20,
+  "prerequisites": ["llm-applications", "databases-and-sql"],
+  "outcomes": [
+    "Embed text and search it by meaning",
+    "Store and query vectors with pgvector or a vector database",
+    "Choose a chunking strategy for your documents",
+    "Build a RAG pipeline that cites its sources",
+    "Measure retrieval recall and answer groundedness"
+  ],
+  "modules": [
+    {
+      "slug": "retrieval",
+      "title": "Retrieval",
+      "summary": "Find the right text.",
+      "lessons": [
+        {
+          "slug": "embeddings-and-similarity",
+          "title": "Embeddings and similarity search",
+          "minutes": 30
+        },
+        {
+          "slug": "vector-databases",
+          "title": "Vector databases",
+          "minutes": 30
+        },
+        {
+          "slug": "chunking-strategies",
+          "title": "Chunking strategies",
+          "minutes": 25
+        }
+      ]
+    },
+    {
+      "slug": "rag",
+      "title": "Retrieval-augmented generation",
+      "summary": "Answer from your data.",
+      "lessons": [
+        {
+          "slug": "building-a-rag-pipeline",
+          "title": "Building a RAG pipeline",
+          "minutes": 40
+        },
+        {
+          "slug": "hybrid-search-and-reranking",
+          "title": "Hybrid search and reranking",
+          "minutes": 30
+        },
+        {
+          "slug": "evaluating-rag",
+          "title": "Evaluating RAG",
+          "minutes": 30
+        }
+      ]
+    }
+  ]
+}

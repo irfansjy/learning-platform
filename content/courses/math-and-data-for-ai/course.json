@@ -1,0 +1,62 @@
+{
+  "slug": "math-and-data-for-ai",
+  "title": "Math and Data for AI",
+  "summary": "The linear algebra, probability, calculus and data tooling that AI is built on.",
+  "description": "You do not need a math degree to be an AI engineer, but you do need working intuition for vectors, probability and gradients, plus fluency with the Python data stack. This course teaches the math through code and finishes with NumPy, pandas and plotting.",
+  "level": "beginner",
+  "estimatedHours": 25,
+  "prerequisites": ["programming-foundations"],
+  "outcomes": [
+    "Use vectors, dot products and matrices, and explain what they mean geometrically",
+    "Reason with probability, distributions and basic statistics",
+    "Explain derivatives and gradients and why they drive learning",
+    "Manipulate arrays with NumPy and tables with pandas",
+    "Explore and communicate data with charts"
+  ],
+  "modules": [
+    {
+      "slug": "math",
+      "title": "Math through code",
+      "summary": "Just enough math, taught in Python.",
+      "lessons": [
+        {
+          "slug": "vectors-and-matrices",
+          "title": "Vectors and matrices",
+          "minutes": 35
+        },
+        {
+          "slug": "probability-and-statistics",
+          "title": "Probability and statistics",
+          "minutes": 35
+        },
+        {
+          "slug": "derivatives-and-gradients",
+          "title": "Derivatives and gradients",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "data-tooling",
+      "title": "Data tooling",
+      "summary": "The Python data stack.",
+      "lessons": [
+        {
+          "slug": "numpy-essentials",
+          "title": "NumPy essentials",
+          "minutes": 30
+        },
+        {
+          "slug": "pandas-for-data-analysis",
+          "title": "pandas for data analysis",
+          "minutes": 35
+        },
+        {
+          "slug": "visualizing-data",
+          "title": "Visualizing data",
+          "minutes": 25
+        }
+      ]
+    }
+  ]
+}

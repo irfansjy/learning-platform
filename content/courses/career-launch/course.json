@@ -1,0 +1,69 @@
+{
+  "slug": "career-launch",
+  "title": "Career Launch",
+  "summary": "Build a portfolio, get interviews and succeed in your first engineering job.",
+  "description": "Skills only count once someone can see them. This course helps you choose and present portfolio projects, write a resume that gets read, prepare for technical and behavioral interviews, and make a strong start in your first role.",
+  "level": "intermediate",
+  "estimatedHours": 10,
+  "prerequisites": [],
+  "outcomes": [
+    "Choose two or three portfolio projects that show job-ready skills",
+    "Write READMEs and case studies that explain your decisions",
+    "Write a focused resume and run an organized job search",
+    "Prepare for coding, system design and behavioral interviews",
+    "Plan your first 90 days in a new role"
+  ],
+  "modules": [
+    {
+      "slug": "portfolio",
+      "title": "Portfolio",
+      "summary": "Proof of work.",
+      "lessons": [
+        {
+          "slug": "choosing-portfolio-projects",
+          "title": "Choosing portfolio projects",
+          "minutes": 25
+        },
+        {
+          "slug": "readmes-and-case-studies",
+          "title": "Writing READMEs and case studies",
+          "minutes": 20
+        }
+      ]
+    },
+    {
+      "slug": "job-search",
+      "title": "Job search",
+      "summary": "From application to offer.",
+      "lessons": [
+        {
+          "slug": "resumes-and-applications",
+          "title": "Resumes and applications",
+          "minutes": 25
+        },
+        {
+          "slug": "technical-interviews",
+          "title": "Technical interviews",
+          "minutes": 30
+        },
+        {
+          "slug": "behavioral-interviews",
+          "title": "Behavioral interviews",
+          "minutes": 20
+        }
+      ]
+    },
+    {
+      "slug": "growth",
+      "title": "Growth",
+      "summary": "Start strong.",
+      "lessons": [
+        {
+          "slug": "your-first-90-days",
+          "title": "Your first 90 days on the job",
+          "minutes": 20
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "slug": "databases-and-sql",
+  "title": "Databases and SQL",
+  "summary": "Store, query and model data with relational databases.",
+  "description": "Almost every application, including every AI application, is built on stored data. You will learn the relational model, write SQL from simple queries to joins and aggregations, design schemas, understand indexes and transactions, and use a database safely from application code.",
+  "level": "intermediate",
+  "estimatedHours": 18,
+  "prerequisites": ["programming-foundations"],
+  "outcomes": [
+    "Write SELECT queries with filtering, sorting, joins and aggregation",
+    "Design a normalized schema with keys and constraints",
+    "Explain how indexes speed up reads and what they cost",
+    "Use transactions to keep data consistent",
+    "Query a database from code without SQL injection"
+  ],
+  "modules": [
+    {
+      "slug": "relational-basics",
+      "title": "Relational basics",
+      "summary": "Tables, rows and queries.",
+      "lessons": [
+        {
+          "slug": "relational-model",
+          "title": "The relational model",
+          "minutes": 20
+        },
+        {
+          "slug": "sql-queries",
+          "title": "Querying with SELECT",
+          "minutes": 30
+        },
+        {
+          "slug": "joins-and-aggregation",
+          "title": "Joins and aggregation",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "design-and-performance",
+      "title": "Design and performance",
+      "summary": "Schemas that hold up.",
+      "lessons": [
+        {
+          "slug": "schema-design",
+          "title": "Schema design and normalization",
+          "minutes": 30
+        },
+        {
+          "slug": "indexes-and-performance",
+          "title": "Indexes and query performance",
+          "minutes": 25
+        },
+        {
+          "slug": "transactions",
+          "title": "Transactions and consistency",
+          "minutes": 25
+        }
+      ]
+    },
+    {
+      "slug": "databases-in-apps",
+      "title": "Databases in applications",
+      "summary": "Connecting code to data.",
+      "lessons": [
+        {
+          "slug": "databases-in-code",
+          "title": "Using databases from code",
+          "minutes": 25
+        }
+      ]
+    }
+  ]
+}

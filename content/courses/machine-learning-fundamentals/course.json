@@ -1,0 +1,74 @@
+{
+  "slug": "machine-learning-fundamentals",
+  "title": "Machine Learning Fundamentals",
+  "summary": "Train, evaluate and improve classic machine learning models with scikit-learn.",
+  "description": "Modern AI engineering builds on classic machine learning ideas: features, loss, generalization, validation and error analysis. This course teaches those ideas through regression, classification, tree ensembles and clustering, with a strong focus on honest evaluation.",
+  "level": "intermediate",
+  "estimatedHours": 30,
+  "prerequisites": ["math-and-data-for-ai"],
+  "outcomes": [
+    "Frame a problem as supervised or unsupervised learning",
+    "Train regression and classification models with scikit-learn",
+    "Choose metrics and validation strategies, and spot overfitting",
+    "Use tree ensembles and build reproducible pipelines",
+    "Cluster and reduce the dimensionality of unlabeled data"
+  ],
+  "modules": [
+    {
+      "slug": "ml-basics",
+      "title": "Basics",
+      "summary": "What learning from data means.",
+      "lessons": [
+        {
+          "slug": "what-is-machine-learning",
+          "title": "What is machine learning?",
+          "minutes": 25
+        },
+        {
+          "slug": "linear-regression",
+          "title": "Linear regression",
+          "minutes": 35
+        },
+        {
+          "slug": "logistic-regression",
+          "title": "Logistic regression and classification",
+          "minutes": 35
+        }
+      ]
+    },
+    {
+      "slug": "ml-practice",
+      "title": "Practice",
+      "summary": "Make models that work on new data.",
+      "lessons": [
+        {
+          "slug": "evaluation-and-overfitting",
+          "title": "Evaluation, overfitting and validation",
+          "minutes": 35
+        },
+        {
+          "slug": "trees-and-ensembles",
+          "title": "Decision trees and ensembles",
+          "minutes": 30
+        },
+        {
+          "slug": "feature-engineering-and-pipelines",
+          "title": "Feature engineering and pipelines",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "beyond-supervised",
+      "title": "Beyond supervised learning",
+      "summary": "Structure without labels.",
+      "lessons": [
+        {
+          "slug": "unsupervised-learning",
+          "title": "Unsupervised learning",
+          "minutes": 30
+        }
+      ]
+    }
+  ]
+}

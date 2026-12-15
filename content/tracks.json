@@ -1,0 +1,44 @@
+[
+  {
+    "id": "software-engineer",
+    "title": "Software Engineer",
+    "tagline": "From your first line of code to shipping full-stack web applications.",
+    "description": "Learn programming fundamentals, then build, test, deploy and scale web applications with TypeScript, React, Node.js and PostgreSQL. The track ends with system design and interview preparation so you are ready for a junior or mid-level software engineering role.",
+    "courses": [
+      "programming-foundations",
+      "developer-tools",
+      "web-fundamentals",
+      "data-structures-and-algorithms",
+      "databases-and-sql",
+      "frontend-react",
+      "backend-nodejs",
+      "testing-and-quality",
+      "devops-and-cloud",
+      "modern-engineering-practices",
+      "system-design",
+      "career-launch"
+    ]
+  },
+  {
+    "id": "ai-engineer",
+    "title": "AI Engineer",
+    "tagline": "Build, evaluate and ship products powered by machine learning and LLMs.",
+    "description": "Start with programming and engineering fundamentals, learn the math and machine learning that modern AI rests on, then specialize in what AI engineers do day to day: LLM applications, retrieval-augmented generation, agents and tool use, evals, and running AI systems in production.",
+    "courses": [
+      "programming-foundations",
+      "developer-tools",
+      "data-structures-and-algorithms",
+      "databases-and-sql",
+      "math-and-data-for-ai",
+      "machine-learning-fundamentals",
+      "deep-learning",
+      "llm-applications",
+      "rag-and-retrieval",
+      "ai-agents",
+      "evals-and-llmops",
+      "devops-and-cloud",
+      "modern-engineering-practices",
+      "career-launch"
+    ]
+  }
+]
