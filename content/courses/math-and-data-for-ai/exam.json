@@ -1,0 +1,472 @@
+{
+  "questions": [
+    {
+      "id": "vectors-and-matrices-1",
+      "module": "math",
+      "lesson": "vectors-and-matrices",
+      "question": "What is the length (norm) of the vector `[3, 4]`?",
+      "choices": ["7", "12", "5", "25"],
+      "answer": 2,
+      "explanation": "`sqrt(3² + 4²) = 5`, computed with `np.linalg.norm`."
+    },
+    {
+      "id": "vectors-and-matrices-2",
+      "module": "math",
+      "lesson": "vectors-and-matrices",
+      "question": "What is the dot product of `[3, 4]` and `[1, 2]`?",
+      "choices": ["`[3, 8]`", "10", "7", "11"],
+      "answer": 3,
+      "explanation": "Multiply matching elements and sum: 3×1 + 4×2 = 11."
+    },
+    {
+      "id": "vectors-and-matrices-3",
+      "module": "math",
+      "lesson": "vectors-and-matrices",
+      "question": "What does the dot product measure geometrically?",
+      "choices": [
+        "The distance between their endpoints",
+        "Their combined length",
+        "The area between them",
+        "How much two vectors point in the same direction"
+      ],
+      "answer": 3,
+      "explanation": "`a · b = |a| |b| cos(θ)`. That is the heart of semantic search."
+    },
+    {
+      "id": "vectors-and-matrices-4",
+      "module": "math",
+      "lesson": "vectors-and-matrices",
+      "question": "Why use cosine similarity instead of the raw dot product?",
+      "choices": [
+        "It always returns positive values, which makes ranking simpler",
+        "It is faster to compute because it skips the multiplications",
+        "It divides out the lengths, so it compares direction, not magnitude",
+        "It only works on integer vectors, which embeddings always are"
+      ],
+      "answer": 2,
+      "explanation": "Cosine similarity ranges from -1 to 1."
+    },
+    {
+      "id": "vectors-and-matrices-5",
+      "module": "math",
+      "lesson": "vectors-and-matrices",
+      "question": "What shape does `(m, n) @ (n, p)` produce?",
+      "choices": ["`(n, n)`", "`(m, p)`", "`(m, n)`", "`(p, m)`"],
+      "answer": 1,
+      "explanation": "Inner dimensions must match; the result takes the outer ones."
+    },
+    {
+      "id": "vectors-and-matrices-6",
+      "module": "math",
+      "lesson": "vectors-and-matrices",
+      "question": "What does `X @ weights` compute when each row of `X` is a house and `weights` holds a value per feature?",
+      "choices": [
+        "The single average house across all rows of the dataset",
+        "A predicted price for every house at once, as a linear model",
+        "The correlation between each pair of features in the data",
+        "The transpose of `X`, with houses as columns instead of rows"
+      ],
+      "answer": 1,
+      "explanation": "Each row's dot product with the weights is one prediction."
+    },
+    {
+      "id": "vectors-and-matrices-7",
+      "module": "math",
+      "lesson": "vectors-and-matrices",
+      "question": "What does the lesson call the most common bug in ML code?",
+      "choices": ["Off-by-one loops", "Shape errors", "Missing imports", "Division by zero"],
+      "answer": 1,
+      "explanation": "Print `.shape` often."
+    },
+    {
+      "id": "probability-and-statistics-1",
+      "module": "math",
+      "lesson": "probability-and-statistics",
+      "question": "A disease affects 1% of people. A test catches 99% of cases but has a 5% false positive rate. Roughly how likely is a positive tester to be sick?",
+      "choices": ["1%", "About 17%", "99%", "95%"],
+      "answer": 1,
+      "explanation": "Bayes' rule: base rates matter enormously. Most positives come from the large healthy population."
+    },
+    {
+      "id": "probability-and-statistics-2",
+      "module": "math",
+      "lesson": "probability-and-statistics",
+      "question": "Why can a model with \"99% accuracy\" be useless on rare events?",
+      "choices": [
+        "99% is too low a bar; useful models on rare events need 99.99%",
+        "Accuracy is always the wrong metric for any classification task",
+        "Accuracy is measured on training data, so it never generalizes",
+        "If the event is rare enough, always predicting \"no\" already scores 99%"
+      ],
+      "answer": 3,
+      "explanation": "Base rates matter; look at metrics that focus on the rare class."
+    },
+    {
+      "id": "probability-and-statistics-3",
+      "module": "math",
+      "lesson": "probability-and-statistics",
+      "question": "What does softmax do?",
+      "choices": [
+        "Turns raw scores into a probability distribution that sums to 1",
+        "Picks the largest score and sets every other score to exactly zero",
+        "Removes negative scores by clipping them to zero, keeping the rest",
+        "Sorts the scores from highest to lowest so the top one comes first"
+      ],
+      "answer": 0,
+      "explanation": "Language models use it to produce a distribution over the vocabulary."
+    },
+    {
+      "id": "probability-and-statistics-4",
+      "module": "math",
+      "lesson": "probability-and-statistics",
+      "question": "Why does the softmax code subtract `scores.max()` first?",
+      "choices": [
+        "For numerical stability, avoiding overflow in `exp`",
+        "To make the output sum to 1",
+        "To sort the scores",
+        "It changes the result to be more accurate"
+      ],
+      "answer": 0,
+      "explanation": "Subtracting a constant does not change softmax's output but keeps `exp` from overflowing."
+    },
+    {
+      "id": "probability-and-statistics-5",
+      "module": "math",
+      "lesson": "probability-and-statistics",
+      "question": "For data with outliers such as latencies, which summary is more robust?",
+      "choices": ["Maximum", "Mean", "Median", "Sum"],
+      "answer": 2,
+      "explanation": "In `[12, 15, 14, 10, 18, 95]` the mean is 27.3 but the median is 14.5."
+    },
+    {
+      "id": "probability-and-statistics-6",
+      "module": "math",
+      "lesson": "probability-and-statistics",
+      "question": "A model scores 85% on 200 examples, then 87% after a change. What should you conclude?",
+      "choices": [
+        "The change hurt, because small gains usually hide losses",
+        "It may be noise, since the 95% margin is about ±5 points",
+        "You need fewer examples so each one counts for more",
+        "The change definitely helped, since 87 is above 85"
+      ],
+      "answer": 1,
+      "explanation": "Small eval sets have wide confidence intervals."
+    },
+    {
+      "id": "probability-and-statistics-7",
+      "module": "math",
+      "lesson": "probability-and-statistics",
+      "question": "Why does the normal distribution appear so often?",
+      "choices": [
+        "Computers generate it by default",
+        "Sums of many small random effects tend toward it",
+        "It has no variance",
+        "It is the only distribution in NumPy"
+      ],
+      "answer": 1,
+      "explanation": "It is also commonly used to initialize neural network weights."
+    },
+    {
+      "id": "derivatives-and-gradients-1",
+      "module": "math",
+      "lesson": "derivatives-and-gradients",
+      "question": "What does a derivative tell you?",
+      "choices": [
+        "The largest value the function reaches anywhere on its domain",
+        "The average value of the function over the range of its inputs",
+        "How much a function changes for a tiny change in input: the slope",
+        "The area under the function's curve between two given points"
+      ],
+      "answer": 2,
+      "explanation": "In training, it tells you how the loss changes as a parameter changes."
+    },
+    {
+      "id": "derivatives-and-gradients-2",
+      "module": "math",
+      "lesson": "derivatives-and-gradients",
+      "question": "For `f(x) = (x - 3)²`, what is the derivative at `x = 3`?",
+      "choices": ["6", "0", "-3", "3"],
+      "answer": 1,
+      "explanation": "The derivative is `2(x - 3)`, which is 0 at the minimum."
+    },
+    {
+      "id": "derivatives-and-gradients-3",
+      "module": "math",
+      "lesson": "derivatives-and-gradients",
+      "question": "In gradient descent, which direction do you step?",
+      "choices": [
+        "With the gradient",
+        "Perpendicular to the gradient",
+        "Against the gradient",
+        "Randomly"
+      ],
+      "answer": 2,
+      "explanation": "The gradient points toward steepest increase, so you step the opposite way to reduce loss."
+    },
+    {
+      "id": "derivatives-and-gradients-4",
+      "module": "math",
+      "lesson": "derivatives-and-gradients",
+      "question": "What happens if the learning rate is too large?",
+      "choices": [
+        "Steps overshoot and training can diverge",
+        "Training is slow",
+        "Nothing; larger is always better",
+        "The model memorizes the data"
+      ],
+      "answer": 0,
+      "explanation": "Try `learning_rate = 1.1` in the example to see it explode."
+    },
+    {
+      "id": "derivatives-and-gradients-5",
+      "module": "math",
+      "lesson": "derivatives-and-gradients",
+      "question": "Which rule does backpropagation apply layer by layer?",
+      "choices": ["L'Hôpital's rule", "The product rule", "Bayes' rule", "The chain rule"],
+      "answer": 3,
+      "explanation": "The derivative of `f(g(x))` is `f'(g(x)) × g'(x)`."
+    },
+    {
+      "id": "derivatives-and-gradients-6",
+      "module": "math",
+      "lesson": "derivatives-and-gradients",
+      "question": "What is the training loop described in the lesson?",
+      "choices": [
+        "Train once on all the data, then deploy and never update it",
+        "Predict, measure loss, compute gradients, update parameters",
+        "Load the data, print a sample of it, then save the model file",
+        "Compute gradients first, then predict, then measure the loss"
+      ],
+      "answer": 1,
+      "explanation": "Every neural network, including LLMs, is trained this way."
+    },
+    {
+      "id": "numpy-essentials-1",
+      "module": "data-tooling",
+      "lesson": "numpy-essentials",
+      "question": "Why are NumPy arrays faster than Python lists for numeric work?",
+      "choices": [
+        "They skip error checking, so invalid math silently returns zeros",
+        "They use less memory, which is the only reason they are faster",
+        "They run every operation across all CPU cores by default in parallel",
+        "They store numbers in compact typed blocks and run loops in optimized C"
+      ],
+      "answer": 3,
+      "explanation": "Vectorized operations are often 10 to 100 times faster."
+    },
+    {
+      "id": "numpy-essentials-2",
+      "module": "data-tooling",
+      "lesson": "numpy-essentials",
+      "question": "What does `np.arange(0, 10, 2)` produce?",
+      "choices": [
+        "`[0, 2, 4, 6, 8]`",
+        "`[2, 4, 6, 8, 10]`",
+        "`[0, 10, 2]`",
+        "`[0, 2, 4, 6, 8, 10]`"
+      ],
+      "answer": 0,
+      "explanation": "Like `range`, the stop value is excluded."
+    },
+    {
+      "id": "numpy-essentials-3",
+      "module": "data-tooling",
+      "lesson": "numpy-essentials",
+      "question": "For a scores array with shape `(2 students, 3 quizzes)`, what does `scores.mean(axis=0)` return?",
+      "choices": [
+        "The scores sorted from lowest to highest",
+        "A single overall average across all scores",
+        "The average per student (one per row)",
+        "The average per quiz (one value per column)"
+      ],
+      "answer": 3,
+      "explanation": "`axis=0` operates down the rows, giving one result per column."
+    },
+    {
+      "id": "numpy-essentials-4",
+      "module": "data-tooling",
+      "lesson": "numpy-essentials",
+      "question": "What does `a[a > 5]` return?",
+      "choices": [
+        "All elements greater than 5",
+        "An error",
+        "A boolean array",
+        "The index of the first element above 5"
+      ],
+      "answer": 0,
+      "explanation": "A boolean mask selects matching elements."
+    },
+    {
+      "id": "numpy-essentials-5",
+      "module": "data-tooling",
+      "lesson": "numpy-essentials",
+      "question": "What is broadcasting?",
+      "choices": [
+        "Printing large arrays in a compact form with the middle elided",
+        "Stretching compatible shapes so element-wise operations line up",
+        "Sending arrays over the network to other machines for processing",
+        "Copying an array to every CPU core so operations run in parallel"
+      ],
+      "answer": 1,
+      "explanation": "`(3, 2) - (2,)` subtracts the per-column mean from every row."
+    },
+    {
+      "id": "numpy-essentials-6",
+      "module": "data-tooling",
+      "lesson": "numpy-essentials",
+      "question": "What does `(X - mean) / std` per column achieve?",
+      "choices": [
+        "Standardization: zero mean and unit variance per feature",
+        "Normalizing each row so its values add up to exactly 1",
+        "Sorting the features by how much variance they contain",
+        "Removing outliers more than one standard deviation away"
+      ],
+      "answer": 0,
+      "explanation": "A common preprocessing step before training models."
+    },
+    {
+      "id": "pandas-for-data-analysis-1",
+      "module": "data-tooling",
+      "lesson": "pandas-for-data-analysis",
+      "question": "What is a pandas DataFrame?",
+      "choices": [
+        "A plotting library for drawing charts from Python lists",
+        "A NumPy array that can only hold strings in each cell",
+        "A table with named columns that can have different types",
+        "A live connection to a SQL database that runs queries"
+      ],
+      "answer": 2,
+      "explanation": "Like a spreadsheet or SQL table you control from Python."
+    },
+    {
+      "id": "pandas-for-data-analysis-2",
+      "module": "data-tooling",
+      "lesson": "pandas-for-data-analysis",
+      "question": "Which expression filters rows for AI-track students with progress under 0.2?",
+      "choices": [
+        "`df.filter(\"ai-engineer\", 0.2)`",
+        "`df[df.track and df.progress]`",
+        "`df[\"track\" == \"ai-engineer\" and \"progress\" < 0.2]`",
+        "`df[(df[\"track\"] == \"ai-engineer\") & (df[\"progress\"] < 0.2)]`"
+      ],
+      "answer": 3,
+      "explanation": "Use `&` with parentheses around each condition."
+    },
+    {
+      "id": "pandas-for-data-analysis-3",
+      "module": "data-tooling",
+      "lesson": "pandas-for-data-analysis",
+      "question": "What does `df.groupby(\"course_slug\").agg(...)` correspond to in SQL?",
+      "choices": ["`WHERE`", "`GROUP BY`", "`JOIN`", "`ORDER BY`"],
+      "answer": 1,
+      "explanation": "It computes aggregates per group."
+    },
+    {
+      "id": "pandas-for-data-analysis-4",
+      "module": "data-tooling",
+      "lesson": "pandas-for-data-analysis",
+      "question": "Why prefer Parquet over CSV for non-trivial data?",
+      "choices": [
+        "CSV cannot store numbers, so every value becomes a string",
+        "Parquet is plain text, so it is easier for humans to read",
+        "Parquet keeps types, is compressed and is much faster to read",
+        "pandas can no longer write CSV files in its recent versions"
+      ],
+      "answer": 2,
+      "explanation": "CSV loses types and is slow for large files."
+    },
+    {
+      "id": "pandas-for-data-analysis-5",
+      "module": "data-tooling",
+      "lesson": "pandas-for-data-analysis",
+      "question": "According to the lesson, what are most model problems?",
+      "choices": ["Data problems", "Learning rate problems", "Library bugs", "Hardware problems"],
+      "answer": 0,
+      "explanation": "Always look at the data before modeling: samples, value counts and distributions."
+    },
+    {
+      "id": "pandas-for-data-analysis-6",
+      "module": "data-tooling",
+      "lesson": "pandas-for-data-analysis",
+      "question": "What does `df[\"progress\"].clip(0, 1)` do?",
+      "choices": [
+        "Limits values to the range 0 to 1",
+        "Converts to percentages",
+        "Rounds values",
+        "Deletes values outside 0 to 1"
+      ],
+      "answer": 0,
+      "explanation": "Values below 0 become 0 and above 1 become 1."
+    },
+    {
+      "id": "visualizing-data-1",
+      "module": "data-tooling",
+      "lesson": "visualizing-data",
+      "question": "Which chart shows how one variable is distributed?",
+      "choices": [
+        "Pie chart",
+        "Line chart",
+        "Scatter plot of two variables",
+        "Histogram or box plot"
+      ],
+      "answer": 3,
+      "explanation": "Scatter plots show relationships between two variables; line charts show change over time."
+    },
+    {
+      "id": "visualizing-data-2",
+      "module": "data-tooling",
+      "lesson": "visualizing-data",
+      "question": "Which plot helps spot overfitting during training?",
+      "choices": [
+        "Training and validation loss curves, plotted per epoch",
+        "A bar chart of each feature's average value in the data",
+        "A histogram of how long each prediction request took",
+        "A pie chart showing how many examples are in each class"
+      ],
+      "answer": 0,
+      "explanation": "Validation loss rising while training loss falls signals overfitting."
+    },
+    {
+      "id": "visualizing-data-3",
+      "module": "data-tooling",
+      "lesson": "visualizing-data",
+      "question": "What does a confusion matrix show?",
+      "choices": [
+        "How long each epoch took to train",
+        "Which features correlate with each other",
+        "How large the model is on disk",
+        "Which classes a classifier mixes up"
+      ],
+      "answer": 3,
+      "explanation": "It breaks predictions down by true and predicted class."
+    },
+    {
+      "id": "visualizing-data-4",
+      "module": "data-tooling",
+      "lesson": "visualizing-data",
+      "question": "Which good chart habit does the lesson recommend?",
+      "choices": [
+        "Leave titles off so the chart speaks for itself",
+        "Start bar charts at zero and label axes with units",
+        "Use 3D bar charts when comparing a few categories",
+        "Use as many colors as possible to separate series"
+      ],
+      "answer": 1,
+      "explanation": "Give the chart a title that states the takeaway, and keep it readable for color-blind viewers."
+    },
+    {
+      "id": "visualizing-data-5",
+      "module": "data-tooling",
+      "lesson": "visualizing-data",
+      "question": "Why plot data when summary statistics are available?",
+      "choices": [
+        "Different data can share the same statistics; plots reveal outliers and skew",
+        "Most journals and reports require a plot for every summary statistic",
+        "Plots are faster to compute than means and standard deviations",
+        "Summary statistics are always wrong when the dataset has missing values"
+      ],
+      "answer": 0,
+      "explanation": "Plots show what tables hide."
+    }
+  ]
+}

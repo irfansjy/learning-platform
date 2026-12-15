@@ -44,3 +44,23 @@ export type LessonRef = LessonMeta & {
   /** Index across the whole course, starting at 0. */
   index: number
 }
+
+/** One multiple-choice question. Question, choices and explanation are Markdown. */
+export type ExamQuestion = {
+  /** Unique within the course, kebab-case. */
+  id: string
+  /** Module slug the question tests. */
+  module: string
+  /** Lesson slug the answer comes from (optional). */
+  lesson?: string
+  question: string
+  choices: string[]
+  /** 0-based index into choices. */
+  answer: number
+  explanation: string
+}
+
+/** content/courses/<slug>/exam.json */
+export type Exam = {
+  questions: ExamQuestion[]
+}

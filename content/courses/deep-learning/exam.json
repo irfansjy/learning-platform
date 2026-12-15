@@ -1,0 +1,586 @@
+{
+  "questions": [
+    {
+      "id": "neural-networks-from-scratch-1",
+      "module": "neural-networks",
+      "lesson": "neural-networks-from-scratch",
+      "question": "Why do neural networks need nonlinear activation functions between layers?",
+      "choices": [
+        "They normalize every layer's outputs so they sum to exactly 1",
+        "They make each training step faster by skipping some weights",
+        "Without them, stacked linear layers collapse into one linear layer",
+        "They cut the number of parameters each layer needs to learn"
+      ],
+      "answer": 2,
+      "explanation": "Nonlinearity lets networks represent curved, complex relationships."
+    },
+    {
+      "id": "neural-networks-from-scratch-2",
+      "module": "neural-networks",
+      "lesson": "neural-networks-from-scratch",
+      "question": "What does ReLU compute?",
+      "choices": ["`z²`", "`1 / (1 + e^-z)`", "`max(0, z)`", "`tanh(z)`"],
+      "answer": 2,
+      "explanation": "ReLU is the most common activation function."
+    },
+    {
+      "id": "neural-networks-from-scratch-3",
+      "module": "neural-networks",
+      "lesson": "neural-networks-from-scratch",
+      "question": "Why does the lesson train a small network on XOR?",
+      "choices": [
+        "No linear model can solve XOR, so it shows what a hidden layer adds",
+        "XOR is one of the most common real problems in business data",
+        "XOR is a standard benchmark for testing image recognition models",
+        "It is the fastest dataset to download, so the lesson runs quickly"
+      ],
+      "answer": 0,
+      "explanation": "XOR's classes cannot be separated by a single straight line."
+    },
+    {
+      "id": "neural-networks-from-scratch-4",
+      "module": "neural-networks",
+      "lesson": "neural-networks-from-scratch",
+      "question": "What are the four steps every training iteration performs?",
+      "choices": [
+        "Tokenize, embed, attend, sample",
+        "Initialize, freeze, prune, deploy",
+        "Load, save, print, repeat",
+        "Forward pass, loss, backward pass, update"
+      ],
+      "answer": 3,
+      "explanation": "Frameworks do the same steps automatically on GPUs."
+    },
+    {
+      "id": "neural-networks-from-scratch-5",
+      "module": "neural-networks",
+      "lesson": "neural-networks-from-scratch",
+      "question": "Which loss is standard for classification and for next-token prediction in language models?",
+      "choices": ["Hinge loss", "Mean squared error", "Cross-entropy", "Mean absolute error"],
+      "answer": 2,
+      "explanation": "The XOR example uses binary cross-entropy."
+    },
+    {
+      "id": "neural-networks-from-scratch-6",
+      "module": "neural-networks",
+      "lesson": "neural-networks-from-scratch",
+      "question": "Why does depth help neural networks?",
+      "choices": [
+        "Each layer builds features from the last layer's, so representations get richer",
+        "Adding layers always means far less training data is needed to learn",
+        "Deep networks can't overfit, because each layer regularizes the next one",
+        "Deep networks don't need activation functions, which makes them simpler"
+      ],
+      "answer": 0,
+      "explanation": "Early image layers detect edges; later layers detect objects."
+    },
+    {
+      "id": "backpropagation-and-optimizers-1",
+      "module": "neural-networks",
+      "lesson": "backpropagation-and-optimizers",
+      "question": "What is backpropagation?",
+      "choices": [
+        "Randomly nudging weights and keeping the changes that lower loss",
+        "Applying the chain rule backwards from the loss to get every gradient",
+        "Running the forward pass twice and comparing the two outputs",
+        "Sorting the training data so the hardest examples are seen first"
+      ],
+      "answer": 1,
+      "explanation": "Each operation only needs its local derivative and the gradient flowing back."
+    },
+    {
+      "id": "backpropagation-and-optimizers-2",
+      "module": "neural-networks",
+      "lesson": "backpropagation-and-optimizers",
+      "question": "What does automatic differentiation (autograd) give you?",
+      "choices": [
+        "Faster data loading by caching batches on the GPU",
+        "Automatic deployment of the trained model to a server",
+        "Automatic tuning of the learning rate and batch size",
+        "Gradients computed for you from the forward pass's graph"
+      ],
+      "answer": 3,
+      "explanation": "You write the forward pass; the framework walks the graph in reverse."
+    },
+    {
+      "id": "backpropagation-and-optimizers-3",
+      "module": "neural-networks",
+      "lesson": "backpropagation-and-optimizers",
+      "question": "Which optimizer is the default for most deep learning, including transformers?",
+      "choices": ["Newton's method", "Grid search", "Plain SGD", "AdamW"],
+      "answer": 3,
+      "explanation": "AdamW adapts step size per parameter and decouples weight decay."
+    },
+    {
+      "id": "backpropagation-and-optimizers-4",
+      "module": "neural-networks",
+      "lesson": "backpropagation-and-optimizers",
+      "question": "What is an epoch?",
+      "choices": [
+        "One pass over the whole training dataset",
+        "One parameter update",
+        "One validation run",
+        "One mini-batch"
+      ],
+      "answer": 0,
+      "explanation": "Training uses mini-batches; an epoch is all of them once."
+    },
+    {
+      "id": "backpropagation-and-optimizers-5",
+      "module": "neural-networks",
+      "lesson": "backpropagation-and-optimizers",
+      "question": "Loss becomes NaN early in training. What is the likely cause?",
+      "choices": [
+        "Underfitting because the model is too small",
+        "Too much training data for the model to absorb",
+        "Dropout set too low for the size of the model",
+        "Learning rate too high, or exploding gradients"
+      ],
+      "answer": 3,
+      "explanation": "Lower the learning rate or use gradient clipping."
+    },
+    {
+      "id": "backpropagation-and-optimizers-6",
+      "module": "neural-networks",
+      "lesson": "backpropagation-and-optimizers",
+      "question": "What sanity check does the lesson recommend before a long training run?",
+      "choices": [
+        "Double the learning rate to see whether training speeds up",
+        "Check the model can drive loss near zero on one tiny batch",
+        "Train on the test set first to confirm the labels are right",
+        "Run one full epoch on all the data and check the accuracy"
+      ],
+      "answer": 1,
+      "explanation": "If it cannot overfit a single batch, there is a bug."
+    },
+    {
+      "id": "backpropagation-and-optimizers-7",
+      "module": "neural-networks",
+      "lesson": "backpropagation-and-optimizers",
+      "question": "What does dropout do?",
+      "choices": [
+        "Lowers the learning rate gradually as validation loss stops improving",
+        "Removes training examples that the model already predicts correctly",
+        "Randomly zeroes activations in training so no single unit is relied on",
+        "Deletes whole layers that contribute least to the final prediction"
+      ],
+      "answer": 2,
+      "explanation": "It is a regularization technique, like weight decay and early stopping."
+    },
+    {
+      "id": "pytorch-essentials-1",
+      "module": "pytorch",
+      "lesson": "pytorch-essentials",
+      "question": "How do PyTorch tensors differ from NumPy arrays?",
+      "choices": [
+        "They can live on a GPU and track gradients",
+        "They are immutable",
+        "They cannot do matrix multiplication",
+        "They only hold integers"
+      ],
+      "answer": 0,
+      "explanation": "Otherwise they behave much like NumPy arrays."
+    },
+    {
+      "id": "pytorch-essentials-2",
+      "module": "pytorch",
+      "lesson": "pytorch-essentials",
+      "question": "With `w = 2` and `loss = (w * 3 - 12) ** 2`, what is `w.grad` after `loss.backward()`?",
+      "choices": ["-36", "36", "0", "12"],
+      "answer": 0,
+      "explanation": "d(loss)/dw = 2·(3w − 12)·3 = 2·(−6)·3 = −36."
+    },
+    {
+      "id": "pytorch-essentials-3",
+      "module": "pytorch",
+      "lesson": "pytorch-essentials",
+      "question": "What does `model.parameters()` yield?",
+      "choices": [
+        "The training data batches the model will see",
+        "The names of each layer, in the order they run",
+        "Every learnable tensor the optimizer should update",
+        "The hyperparameters such as learning rate"
+      ],
+      "answer": 2,
+      "explanation": "`nn.Linear` holds a weight matrix and bias."
+    },
+    {
+      "id": "pytorch-essentials-4",
+      "module": "pytorch",
+      "lesson": "pytorch-essentials",
+      "question": "What must a custom `Dataset` implement?",
+      "choices": [
+        "`load` and `save`",
+        "`__len__` and `__getitem__`",
+        "`forward` and `backward`",
+        "`fit` and `predict`"
+      ],
+      "answer": 1,
+      "explanation": "A `DataLoader` then batches and shuffles it."
+    },
+    {
+      "id": "pytorch-essentials-5",
+      "module": "pytorch",
+      "lesson": "pytorch-essentials",
+      "question": "What does `DataLoader(dataset, batch_size=32, shuffle=True)` provide?",
+      "choices": [
+        "Shuffled mini-batches of 32 examples to iterate over",
+        "A block of GPU memory reserved for 32 tensors",
+        "A model trained for 32 epochs on the dataset",
+        "A validation split holding 32 percent of the data"
+      ],
+      "answer": 0,
+      "explanation": "Shuffling each epoch helps training."
+    },
+    {
+      "id": "training-loop-1",
+      "module": "pytorch",
+      "lesson": "training-loop",
+      "question": "Why call `optimizer.zero_grad()` each step?",
+      "choices": [
+        "It resets the model's weights to their initial random values",
+        "It frees GPU memory used by activations from the last batch",
+        "PyTorch adds gradients up by default, so old ones must be cleared",
+        "It lowers the learning rate a little after each training step"
+      ],
+      "answer": 2,
+      "explanation": "Forgetting it adds gradients from previous batches."
+    },
+    {
+      "id": "training-loop-2",
+      "module": "pytorch",
+      "lesson": "training-loop",
+      "question": "What does `model.eval()` change?",
+      "choices": [
+        "It switches dropout and normalization layers to evaluation mode",
+        "It freezes the weights permanently so they can't be trained",
+        "It computes the model's accuracy on the validation set",
+        "It moves the model off the GPU so evaluation runs on the CPU"
+      ],
+      "answer": 0,
+      "explanation": "Forgetting `eval()` gives noisy validation scores."
+    },
+    {
+      "id": "training-loop-3",
+      "module": "pytorch",
+      "lesson": "training-loop",
+      "question": "Why wrap evaluation in `torch.no_grad()`?",
+      "choices": [
+        "Gradients aren't needed, so it saves memory and time",
+        "The model can't be called at all outside of it",
+        "It makes the model's predictions more accurate",
+        "It turns dropout on so evaluation matches training"
+      ],
+      "answer": 0,
+      "explanation": "Evaluation only needs the forward pass."
+    },
+    {
+      "id": "training-loop-4",
+      "module": "pytorch",
+      "lesson": "training-loop",
+      "question": "What does `nn.CrossEntropyLoss` expect from the model?",
+      "choices": [
+        "Raw scores (logits), since it applies softmax internally",
+        "One-hot vectors with a 1 for the predicted class",
+        "Class names as strings that match the labels",
+        "Probabilities that already sum to 1 across classes"
+      ],
+      "answer": 0,
+      "explanation": "Do not apply softmax yourself before this loss."
+    },
+    {
+      "id": "training-loop-5",
+      "module": "pytorch",
+      "lesson": "training-loop",
+      "question": "How does the loop keep the best model?",
+      "choices": [
+        "It saves a checkpoint after every single batch",
+        "It keeps a copy of every epoch's model in memory",
+        "It saves `state_dict()` whenever validation loss improves",
+        "It saves only the model from the final epoch"
+      ],
+      "answer": 2,
+      "explanation": "Checkpoint the best model and load it with `load_state_dict`."
+    },
+    {
+      "id": "training-loop-6",
+      "module": "pytorch",
+      "lesson": "training-loop",
+      "question": "For most image tasks in practice, what does the lesson recommend?",
+      "choices": [
+        "Using a plain linear model",
+        "Fine-tuning a pretrained model",
+        "Using k-means",
+        "Training a CNN from scratch every time"
+      ],
+      "answer": 1,
+      "explanation": "Convolutional layers detect local patterns; pretrained models already know many."
+    },
+    {
+      "id": "embeddings-and-representations-1",
+      "module": "transformers",
+      "lesson": "embeddings-and-representations",
+      "question": "What property should a good embedding have?",
+      "choices": [
+        "Vectors are sparse with mostly zeros",
+        "Vectors are random",
+        "Similar items get similar vectors",
+        "Every vector has the same length as the vocabulary"
+      ],
+      "answer": 2,
+      "explanation": "Embeddings are learned as a by-product of solving a task."
+    },
+    {
+      "id": "embeddings-and-representations-2",
+      "module": "transformers",
+      "lesson": "embeddings-and-representations",
+      "question": "What is an `nn.Embedding` layer?",
+      "choices": [
+        "A lookup table of learnable vectors indexed by token ID",
+        "A tokenizer that splits text into subword pieces",
+        "A convolution that slides over a sequence of words",
+        "An attention head that mixes information across tokens"
+      ],
+      "answer": 0,
+      "explanation": "Every language model starts by turning token IDs into vectors this way."
+    },
+    {
+      "id": "embeddings-and-representations-3",
+      "module": "transformers",
+      "lesson": "embeddings-and-representations",
+      "question": "Why do AI engineers care about tokens?",
+      "choices": [
+        "Tokens encrypt the input before it reaches the model",
+        "Token counts set context limits and API costs",
+        "Tokens are only used when the input is an image",
+        "Tokens are exactly the same as words in a sentence"
+      ],
+      "answer": 1,
+      "explanation": "Common words are one token; rare words split into pieces."
+    },
+    {
+      "id": "embeddings-and-representations-4",
+      "module": "transformers",
+      "lesson": "embeddings-and-representations",
+      "question": "How does a contextual embedding for \"bank\" differ from a static word vector?",
+      "choices": [
+        "It ignores the word itself and only encodes the words around it",
+        "It is identical everywhere the word appears, whatever the sentence says",
+        "It differs between \"river bank\" and \"bank account\", based on nearby words",
+        "It is a one-hot vector with a single 1 at the word's vocabulary index"
+      ],
+      "answer": 2,
+      "explanation": "Transformers produce contextual embeddings."
+    },
+    {
+      "id": "embeddings-and-representations-5",
+      "module": "transformers",
+      "lesson": "embeddings-and-representations",
+      "question": "Which use relies on sentence embeddings?",
+      "choices": [
+        "Semantic search: finding documents by meaning, not keywords",
+        "Sorting large lists of numbers faster than quicksort",
+        "Compressing images so they take less space to store",
+        "Hashing passwords so they can't be read if leaked"
+      ],
+      "answer": 0,
+      "explanation": "Embeddings also power RAG, clustering, deduplication and recommendations."
+    },
+    {
+      "id": "attention-and-transformers-1",
+      "module": "transformers",
+      "lesson": "attention-and-transformers",
+      "question": "What problem does attention solve?",
+      "choices": [
+        "Every token can look directly at every other, linking distant words",
+        "It shrinks the vocabulary so the model needs fewer embedding rows",
+        "It removes the need for training data by using hand-written rules",
+        "It makes the model deterministic, so outputs never vary between runs"
+      ],
+      "answer": 0,
+      "explanation": "Earlier sequence models struggled to carry information across long distances."
+    },
+    {
+      "id": "attention-and-transformers-2",
+      "module": "transformers",
+      "lesson": "attention-and-transformers",
+      "question": "In self-attention, how is the score between two tokens computed?",
+      "choices": [
+        "Only the distance between the two tokens' positions in the sequence",
+        "A random weight drawn fresh for each pair of tokens on every step",
+        "One token's query dotted with the other's key, scaled, then softmaxed",
+        "The number of letters the two tokens share, divided by their length"
+      ],
+      "answer": 2,
+      "explanation": "The output is the weighted sum of the value vectors."
+    },
+    {
+      "id": "attention-and-transformers-3",
+      "module": "transformers",
+      "lesson": "attention-and-transformers",
+      "question": "What does the causal mask do?",
+      "choices": [
+        "Removes common stop words before the attention scores are computed",
+        "Hides padding tokens only, so batches of different lengths can be mixed",
+        "Stops tokens from seeing future tokens, which makes generation possible",
+        "Randomly drops tokens during training to act as a regularizer"
+      ],
+      "answer": 2,
+      "explanation": "When predicting the next token, the model can only use earlier ones."
+    },
+    {
+      "id": "attention-and-transformers-4",
+      "module": "transformers",
+      "lesson": "attention-and-transformers",
+      "question": "Why is positional information added to transformer inputs?",
+      "choices": [
+        "To mark the end of the sequence only",
+        "To compress the input",
+        "To speed up softmax",
+        "Attention has no built-in sense of order"
+      ],
+      "answer": 3,
+      "explanation": "Modern models typically use rotary position embeddings."
+    },
+    {
+      "id": "attention-and-transformers-5",
+      "module": "transformers",
+      "lesson": "attention-and-transformers",
+      "question": "Why did transformers overtake RNNs?",
+      "choices": [
+        "They were invented before RNNs, so they had more time to mature",
+        "Attention links distant tokens directly, and training parallelizes on GPUs",
+        "They use much less memory than RNNs as sequences get very long",
+        "They need no training data because attention is computed by rules"
+      ],
+      "answer": 1,
+      "explanation": "Parallel training let models scale to huge datasets and parameter counts."
+    },
+    {
+      "id": "attention-and-transformers-6",
+      "module": "transformers",
+      "lesson": "attention-and-transformers",
+      "question": "Why is prompt injection possible, according to this lesson?",
+      "choices": [
+        "Models attend to anything in context, including instructions in retrieved text",
+        "Tokenizers have bugs that let hidden characters bypass the model's rules",
+        "Attention is turned off for user messages, so the model can't check them",
+        "Context windows are unlimited, so attackers can send any amount of text"
+      ],
+      "answer": 0,
+      "explanation": "Everything in the context can influence the output."
+    },
+    {
+      "id": "attention-and-transformers-7",
+      "module": "transformers",
+      "lesson": "attention-and-transformers",
+      "question": "Why do LLM responses stream?",
+      "choices": [
+        "Models generate one token at a time",
+        "APIs limit output size",
+        "Networks are slow",
+        "To save tokens"
+      ],
+      "answer": 0,
+      "explanation": "Output tokens dominate latency."
+    },
+    {
+      "id": "how-llms-are-trained-1",
+      "module": "transformers",
+      "lesson": "how-llms-are-trained",
+      "question": "What does a base model produced by pretraining do?",
+      "choices": [
+        "Refuses most requests until it is given a system prompt",
+        "Continues text, but doesn't reliably follow instructions or chat",
+        "Answers only math questions, since that is what it was trained on",
+        "Follows instructions reliably and holds natural conversations"
+      ],
+      "answer": 1,
+      "explanation": "Post-training turns it into a helpful assistant."
+    },
+    {
+      "id": "how-llms-are-trained-2",
+      "module": "transformers",
+      "lesson": "how-llms-are-trained",
+      "question": "What is supervised fine-tuning (SFT)?",
+      "choices": [
+        "Rewarding the model only when it gets math answers right",
+        "Training on example conversations that show the desired behavior",
+        "Showing two responses and training on which one is ranked better",
+        "Training on large amounts of unlabeled text from the web"
+      ],
+      "answer": 1,
+      "explanation": "SFT teaches instruction following, tool use and refusals."
+    },
+    {
+      "id": "how-llms-are-trained-3",
+      "module": "transformers",
+      "lesson": "how-llms-are-trained",
+      "question": "What does preference optimization (such as RLHF or DPO) train on?",
+      "choices": [
+        "Image captions",
+        "Random noise",
+        "Raw web text",
+        "Pairs of responses ranked by quality"
+      ],
+      "answer": 3,
+      "explanation": "The model is pushed toward the better responses."
+    },
+    {
+      "id": "how-llms-are-trained-4",
+      "module": "transformers",
+      "lesson": "how-llms-are-trained",
+      "question": "Why do LLMs hallucinate?",
+      "choices": [
+        "Their context window is too large, so facts get lost inside it",
+        "They're trained to produce plausible text, not to verify facts",
+        "They are deliberately trained to make things up when unsure",
+        "They use too many tokens per answer, which adds random words"
+      ],
+      "answer": 1,
+      "explanation": "Grounding with retrieval and asking for citations helps."
+    },
+    {
+      "id": "how-llms-are-trained-5",
+      "module": "transformers",
+      "lesson": "how-llms-are-trained",
+      "question": "What is LoRA?",
+      "choices": [
+        "A vector database that stores model weights for fast lookup",
+        "A new model architecture that replaces attention with recurrence",
+        "Fine-tuning that trains small adapter matrices instead of all weights",
+        "A tokenization scheme that splits text into smaller subwords"
+      ],
+      "answer": 2,
+      "explanation": "It makes fine-tuning affordable on a single GPU."
+    },
+    {
+      "id": "how-llms-are-trained-6",
+      "module": "transformers",
+      "lesson": "how-llms-are-trained",
+      "question": "What should most AI engineering problems try before fine-tuning?",
+      "choices": [
+        "Removing the system prompt",
+        "Better prompts, retrieval and tools",
+        "Pretraining a new model",
+        "Switching to an RNN"
+      ],
+      "answer": 1,
+      "explanation": "Fine-tuning is a later step for specific needs such as consistent format or a cheaper narrow model."
+    },
+    {
+      "id": "how-llms-are-trained-7",
+      "module": "transformers",
+      "lesson": "how-llms-are-trained",
+      "question": "Why might the same prompt give different answers?",
+      "choices": [
+        "Outputs are sampled from probability distributions",
+        "The model retrains itself between your calls",
+        "There are random bugs in the API on each call",
+        "The tokenizer changes slightly between requests"
+      ],
+      "answer": 0,
+      "explanation": "Non-determinism is inherent to sampling."
+    }
+  ]
+}

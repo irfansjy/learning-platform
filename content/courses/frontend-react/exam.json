@@ -1,0 +1,796 @@
+{
+  "questions": [
+    {
+      "id": "thinking-in-components-1",
+      "module": "react-basics",
+      "lesson": "thinking-in-components",
+      "question": "What is the main problem React solves compared with manual DOM updates?",
+      "choices": [
+        "It replaces CSS with JavaScript styling for every element",
+        "It moves all JavaScript execution from the browser to the server",
+        "It removes the need for HTML elements in web pages",
+        "You describe the UI for the data, and React keeps the DOM in sync"
+      ],
+      "answer": 3,
+      "explanation": "Manual syncing is where most UI bugs come from; React does it for you."
+    },
+    {
+      "id": "thinking-in-components-2",
+      "module": "react-basics",
+      "lesson": "thinking-in-components",
+      "question": "Which JSX attribute replaces HTML's `class`?",
+      "choices": ["`styleName`", "`class`", "`className`", "`cssClass`"],
+      "answer": 2,
+      "explanation": "JSX also uses `htmlFor` instead of `for`."
+    },
+    {
+      "id": "thinking-in-components-3",
+      "module": "react-basics",
+      "lesson": "thinking-in-components",
+      "question": "A component needs to return two sibling elements. What should you do?",
+      "choices": [
+        "Wrap them in a fragment `<>...</>`",
+        "Use two `return` statements",
+        "Return an array of strings",
+        "Nothing; components can return siblings directly"
+      ],
+      "answer": 0,
+      "explanation": "A component returns a single root, and a fragment adds no extra DOM element."
+    },
+    {
+      "id": "thinking-in-components-4",
+      "module": "react-basics",
+      "lesson": "thinking-in-components",
+      "question": "Can a component change its own props?",
+      "choices": [
+        "Only if they are numbers",
+        "Yes, with `this.props`",
+        "No, props are read-only",
+        "Only inside `useEffect`"
+      ],
+      "answer": 2,
+      "explanation": "Props come from the parent. Data that changes inside a component belongs in state."
+    },
+    {
+      "id": "thinking-in-components-5",
+      "module": "react-basics",
+      "lesson": "thinking-in-components",
+      "question": "What is the `children` prop for?",
+      "choices": [
+        "Letting a component wrap nested content",
+        "Counting how many child components exist",
+        "Passing state up from child to parent",
+        "Listing the child routes of a page"
+      ],
+      "answer": 0,
+      "explanation": "`<Card title=\"Progress\"><p>...</p></Card>` passes the paragraph as `children`."
+    },
+    {
+      "id": "thinking-in-components-6",
+      "module": "react-basics",
+      "lesson": "thinking-in-components",
+      "question": "Which direction does data flow between React components?",
+      "choices": [
+        "Up, from children to parents through props",
+        "Sideways between siblings",
+        "Down, from parents to children through props",
+        "Randomly"
+      ],
+      "answer": 2,
+      "explanation": "Parents pass props down. Children communicate up through callbacks passed as props."
+    },
+    {
+      "id": "thinking-in-components-7",
+      "module": "react-basics",
+      "lesson": "thinking-in-components",
+      "question": "Why must component names start with a capital letter?",
+      "choices": [
+        "Because React sorts components alphabetically",
+        "It is a style preference only",
+        "So JSX treats them as components rather than built-in HTML tags",
+        "For TypeScript inference"
+      ],
+      "answer": 2,
+      "explanation": "Lowercase tags like `<article>` are HTML elements; capitalized ones like `<LessonCard>` are components."
+    },
+    {
+      "id": "state-and-events-1",
+      "module": "react-basics",
+      "lesson": "state-and-events",
+      "question": "What happens when you call a state setter like `setLikes(5)`?",
+      "choices": [
+        "The whole page reloads to show the value",
+        "The component re-renders with the new value",
+        "Nothing happens until the next user click",
+        "The variable changes but the UI stays the same"
+      ],
+      "answer": 1,
+      "explanation": "Calling the setter schedules a re-render."
+    },
+    {
+      "id": "state-and-events-2",
+      "module": "react-basics",
+      "lesson": "state-and-events",
+      "question": "Why does `items.push(x)` on a state array fail to update the UI?",
+      "choices": [
+        "It updates the UI twice, which cancels out the change",
+        "Mutation does not trigger a re-render; call the setter with a new array",
+        "Arrays cannot be stored in state, only primitive values",
+        "TypeScript does not allow `push` on arrays stored in state"
+      ],
+      "answer": 1,
+      "explanation": "Use `setItems([...items, x])` to create a new array."
+    },
+    {
+      "id": "state-and-events-3",
+      "module": "react-basics",
+      "lesson": "state-and-events",
+      "question": "When should you use the updater form `setLikes((prev) => prev + 1)`?",
+      "choices": [
+        "Only inside class components",
+        "When the next value depends on the previous one",
+        "Only when the state holds a string",
+        "Never; the updater form is deprecated"
+      ],
+      "answer": 1,
+      "explanation": "The updater form is safe even when several updates happen at once."
+    },
+    {
+      "id": "state-and-events-4",
+      "module": "react-basics",
+      "lesson": "state-and-events",
+      "question": "Where can hooks such as `useState` be called?",
+      "choices": [
+        "Inside loops",
+        "At the top level of a component or custom hook",
+        "In any function",
+        "Inside `if` statements when needed"
+      ],
+      "answer": 1,
+      "explanation": "React relies on hooks being called in the same order on every render."
+    },
+    {
+      "id": "state-and-events-5",
+      "module": "react-basics",
+      "lesson": "state-and-events",
+      "question": "What is a controlled input?",
+      "choices": [
+        "An input whose value comes from React state",
+        "An input marked with the `readOnly` attribute",
+        "An input that the server validates on submit",
+        "Any input that sits inside a `<form>`"
+      ],
+      "answer": 0,
+      "explanation": "State is the single source of truth for the field's value."
+    },
+    {
+      "id": "state-and-events-6",
+      "module": "react-basics",
+      "lesson": "state-and-events",
+      "question": "Two sibling components need the same state. What should you do?",
+      "choices": [
+        "Share it through a `useRef` in each one",
+        "Lift it to their closest common parent",
+        "Store it in a module-level global variable",
+        "Keep a separate copy in each sibling"
+      ],
+      "answer": 1,
+      "explanation": "Lifting state up keeps one source of truth."
+    },
+    {
+      "id": "state-and-events-7",
+      "module": "react-basics",
+      "lesson": "state-and-events",
+      "question": "Why compute `completed.size` during render instead of storing a separate `count` state?",
+      "choices": [
+        "`size` can only be read while a component renders",
+        "React does not allow numbers to be stored in state",
+        "Storing it in state would make rendering faster",
+        "A derived value cannot get out of sync with its source"
+      ],
+      "answer": 3,
+      "explanation": "Derive, do not duplicate."
+    },
+    {
+      "id": "lists-conditionals-forms-1",
+      "module": "react-basics",
+      "lesson": "lists-conditionals-forms",
+      "question": "Why does each item rendered with `.map()` need a `key`?",
+      "choices": [
+        "Keys are optional and ignored",
+        "For CSS styling",
+        "So React can track items between renders",
+        "To sort the list"
+      ],
+      "answer": 2,
+      "explanation": "Use a stable ID from your data."
+    },
+    {
+      "id": "lists-conditionals-forms-2",
+      "module": "react-basics",
+      "lesson": "lists-conditionals-forms",
+      "question": "Why avoid the array index as a key when items can be reordered?",
+      "choices": [
+        "Keys must be strings, and indexes are numbers",
+        "Computing the index is slower than reading an ID",
+        "TypeScript reports an error for numeric keys",
+        "React mixes up items and their state when positions change"
+      ],
+      "answer": 3,
+      "explanation": "An index identifies a position, not an item."
+    },
+    {
+      "id": "lists-conditionals-forms-3",
+      "module": "react-basics",
+      "lesson": "lists-conditionals-forms",
+      "question": "What does `{count && <Badge />}` render when `count` is `0`?",
+      "choices": ["An error", "A literal `0`", "Nothing", "The badge"],
+      "answer": 1,
+      "explanation": "`0 && ...` evaluates to `0`, which React renders. Use `{count > 0 && <Badge />}`."
+    },
+    {
+      "id": "lists-conditionals-forms-4",
+      "module": "react-basics",
+      "lesson": "lists-conditionals-forms",
+      "question": "Why does the lesson's form set `aria-describedby` and `role=\"alert\"` on the error?",
+      "choices": [
+        "So the form cannot be submitted until it is fixed",
+        "So the error is linked to the field and announced",
+        "So the browser validates the input automatically",
+        "So the error message picks up the alert styling"
+      ],
+      "answer": 1,
+      "explanation": "Accessible errors are part of a working form."
+    },
+    {
+      "id": "lists-conditionals-forms-5",
+      "module": "react-basics",
+      "lesson": "lists-conditionals-forms",
+      "question": "Client-side validation passes. Should the server validate again?",
+      "choices": [
+        "Yes; anyone can bypass the browser",
+        "Only if the form has many fields",
+        "Only for password fields",
+        "No; the data was already validated"
+      ],
+      "answer": 0,
+      "explanation": "Always validate on the server."
+    },
+    {
+      "id": "lists-conditionals-forms-6",
+      "module": "react-basics",
+      "lesson": "lists-conditionals-forms",
+      "question": "Which libraries does the lesson suggest for larger forms?",
+      "choices": [
+        "React Hook Form with Zod schemas",
+        "jQuery Validate with Bootstrap",
+        "TanStack Router with search params",
+        "Redux Toolkit with Redux Saga"
+      ],
+      "answer": 0,
+      "explanation": "They reduce boilerplate and can share validation rules with the backend."
+    },
+    {
+      "id": "effects-and-data-fetching-1",
+      "module": "data-and-navigation",
+      "lesson": "effects-and-data-fetching",
+      "question": "What counts as a side effect in React?",
+      "choices": [
+        "Calling a state setter inside an event handler",
+        "Reading props passed in from the parent",
+        "Reaching outside the component, like fetching or timers",
+        "Returning JSX from the component function"
+      ],
+      "answer": 2,
+      "explanation": "Rendering should be pure; `useEffect` runs side effects after React updates the screen."
+    },
+    {
+      "id": "effects-and-data-fetching-2",
+      "module": "data-and-navigation",
+      "lesson": "effects-and-data-fetching",
+      "question": "When does `useEffect(fn, [])` run?",
+      "choices": [
+        "Once after the first render",
+        "Before the first render",
+        "After every render",
+        "Never"
+      ],
+      "answer": 0,
+      "explanation": "An empty dependency array means no dependencies can change, so it runs once (twice in development Strict Mode)."
+    },
+    {
+      "id": "effects-and-data-fetching-3",
+      "module": "data-and-navigation",
+      "lesson": "effects-and-data-fetching",
+      "question": "What does the cleanup function returned from an effect do?",
+      "choices": [
+        "Resets the component's state to its initial value",
+        "Undoes the effect before it re-runs and on unmount",
+        "Removes the component's DOM node from the page",
+        "Runs once before the component's first render"
+      ],
+      "answer": 1,
+      "explanation": "For example, `return () => clearInterval(id)`."
+    },
+    {
+      "id": "effects-and-data-fetching-4",
+      "module": "data-and-navigation",
+      "lesson": "effects-and-data-fetching",
+      "question": "Your effect runs twice in development. What is the likely reason?",
+      "choices": [
+        "Strict Mode mounts twice on purpose to reveal missing cleanups",
+        "The browser cached an older copy of the component",
+        "React has a known bug that duplicates effects",
+        "An empty dependency array always runs the effect twice"
+      ],
+      "answer": 0,
+      "explanation": "Check that your effect cleans up correctly."
+    },
+    {
+      "id": "effects-and-data-fetching-5",
+      "module": "data-and-navigation",
+      "lesson": "effects-and-data-fetching",
+      "question": "Why does the fetch effect create an `AbortController`?",
+      "choices": [
+        "To cancel the request if the component unmounts",
+        "To make the request finish faster",
+        "To retry the request if it fails",
+        "To parse the JSON response body"
+      ],
+      "answer": 0,
+      "explanation": "The cleanup calls `controller.abort()`, and the catch ignores `AbortError`."
+    },
+    {
+      "id": "effects-and-data-fetching-6",
+      "module": "data-and-navigation",
+      "lesson": "effects-and-data-fetching",
+      "question": "Why does the lesson recommend TanStack Query or router loaders over hand-written fetch effects?",
+      "choices": [
+        "They handle caching, deduplication, races and retries",
+        "They remove the need for loading and error states",
+        "Effects are not allowed to call `fetch` directly",
+        "They make network requests synchronous"
+      ],
+      "answer": 0,
+      "explanation": "Hand-written fetching gets complicated quickly."
+    },
+    {
+      "id": "effects-and-data-fetching-7",
+      "module": "data-and-navigation",
+      "lesson": "effects-and-data-fetching",
+      "question": "You need a value computed from props. Should you use an effect?",
+      "choices": [
+        "Yes, with an empty dependency array",
+        "Yes, compute it in `useEffect` and store it in state",
+        "No, compute it during render",
+        "Only with `useRef`"
+      ],
+      "answer": 2,
+      "explanation": "Effects are for synchronizing with external systems, not for derived values or responding to events."
+    },
+    {
+      "id": "custom-hooks-1",
+      "module": "data-and-navigation",
+      "lesson": "custom-hooks",
+      "question": "What is a custom hook?",
+      "choices": [
+        "A method defined on a React class component",
+        "A browser API that React components can call",
+        "A `use` function that calls other hooks to share logic",
+        "Any function that returns JSX"
+      ],
+      "answer": 2,
+      "explanation": "Custom hooks extract reusable behavior like `useLocalStorage`."
+    },
+    {
+      "id": "custom-hooks-2",
+      "module": "data-and-navigation",
+      "lesson": "custom-hooks",
+      "question": "Two components call `useLocalStorage('key', [])`. Do they share one state value?",
+      "choices": [
+        "No; each call gets its own state",
+        "Only in production builds",
+        "Yes; hooks share their data",
+        "Only when the components are siblings"
+      ],
+      "answer": 0,
+      "explanation": "Shared data needs lifting state, context or a store."
+    },
+    {
+      "id": "custom-hooks-3",
+      "module": "data-and-navigation",
+      "lesson": "custom-hooks",
+      "question": "What does a lazy initializer `useState(() => ...)` do?",
+      "choices": [
+        "Runs the function only on the first render",
+        "Runs the function again on every render",
+        "Makes the state value read-only",
+        "Delays rendering until the function resolves"
+      ],
+      "answer": 0,
+      "explanation": "Useful for expensive setup like reading `localStorage` once."
+    },
+    {
+      "id": "custom-hooks-4",
+      "module": "data-and-navigation",
+      "lesson": "custom-hooks",
+      "question": "What is the difference between `useRef` and `useState`?",
+      "choices": [
+        "Changing a ref does not trigger a re-render",
+        "A ref is reset to its initial value on every render",
+        "A ref can only hold numbers, not objects",
+        "There is no difference between them"
+      ],
+      "answer": 0,
+      "explanation": "Refs hold mutable values or DOM references without re-rendering."
+    },
+    {
+      "id": "custom-hooks-5",
+      "module": "data-and-navigation",
+      "lesson": "custom-hooks",
+      "question": "What does `useDebouncedValue` do with `setTimeout` and `clearTimeout`?",
+      "choices": [
+        "Updates the value only after input stops changing for the delay",
+        "Delays the component's first render by the given time",
+        "Caches every value the input has ever had",
+        "Throttles all network requests across the app"
+      ],
+      "answer": 0,
+      "explanation": "Each change resets the timer through the effect cleanup."
+    },
+    {
+      "id": "custom-hooks-6",
+      "module": "data-and-navigation",
+      "lesson": "custom-hooks",
+      "question": "How should you name a custom hook?",
+      "choices": [
+        "Any name; the prefix does not matter",
+        "After what it provides, like `useCourseProgress`",
+        "With a capital letter, like `UseProgress`",
+        "After its implementation, like `useEffectWithTimeout`"
+      ],
+      "answer": 1,
+      "explanation": "The `use` prefix is required by the rules of hooks; the rest should describe the result."
+    },
+    {
+      "id": "client-side-routing-1",
+      "module": "data-and-navigation",
+      "lesson": "client-side-routing",
+      "question": "What does a single-page application do when the URL changes?",
+      "choices": [
+        "Loads a new HTML page from the server",
+        "Reloads the JavaScript bundle",
+        "Swaps components in and out without a full page load",
+        "Opens a new tab"
+      ],
+      "answer": 2,
+      "explanation": "Client-side routing keeps back, bookmarks and shareable links working."
+    },
+    {
+      "id": "client-side-routing-2",
+      "module": "data-and-navigation",
+      "lesson": "client-side-routing",
+      "question": "What is `<Outlet />` for in a layout route?",
+      "choices": [
+        "A link to an external website",
+        "Where the matching child route renders",
+        "Where the 404 page renders on errors",
+        "A button that exits the app"
+      ],
+      "answer": 1,
+      "explanation": "The layout renders shared UI like the header and footer, with the child in the outlet."
+    },
+    {
+      "id": "client-side-routing-3",
+      "module": "data-and-navigation",
+      "lesson": "client-side-routing",
+      "question": "Why use `<Link>` instead of `<a>` for internal links?",
+      "choices": [
+        "For SEO only",
+        "`<a>` is not allowed in JSX",
+        "So the page does not reload",
+        "`<Link>` opens in a new tab"
+      ],
+      "answer": 2,
+      "explanation": "`<Link>` navigates client-side."
+    },
+    {
+      "id": "client-side-routing-4",
+      "module": "data-and-navigation",
+      "lesson": "client-side-routing",
+      "question": "How do you read `:courseSlug` from the URL `/courses/:courseSlug`?",
+      "choices": [
+        "`useSearchParams()`",
+        "`window.location.slug`",
+        "`useNavigate()`",
+        "`useParams()`"
+      ],
+      "answer": 3,
+      "explanation": "`useParams` returns path parameters; `useSearchParams` reads the query string."
+    },
+    {
+      "id": "client-side-routing-5",
+      "module": "data-and-navigation",
+      "lesson": "client-side-routing",
+      "question": "Where should shareable view state like filters live?",
+      "choices": [
+        "In the URL query string",
+        "In a global variable",
+        "In a ref",
+        "In `localStorage`"
+      ],
+      "answer": 0,
+      "explanation": "Then links and the back button preserve the filter."
+    },
+    {
+      "id": "client-side-routing-6",
+      "module": "data-and-navigation",
+      "lesson": "client-side-routing",
+      "question": "Refreshing `/courses/x` on your deployed SPA returns a 404. What is the fix?",
+      "choices": [
+        "Serve `index.html` for any path that is not a file",
+        "Switch every link to use hash URLs",
+        "Add a separate route file for every course",
+        "Turn off client-side routing in production"
+      ],
+      "answer": 0,
+      "explanation": "The browser asks the server for `/courses/x`, which has no file unless the host falls back to `index.html`."
+    },
+    {
+      "id": "styling-with-tailwind-1",
+      "module": "production-frontend",
+      "lesson": "styling-with-tailwind",
+      "question": "What does \"utility-first\" mean in Tailwind?",
+      "choices": [
+        "Generating all styles with JavaScript at runtime",
+        "Composing small single-purpose classes in markup",
+        "Writing one large stylesheet for each page",
+        "Giving every component its own unique class name"
+      ],
+      "answer": 1,
+      "explanation": "Each utility maps to CSS you already know."
+    },
+    {
+      "id": "styling-with-tailwind-2",
+      "module": "production-frontend",
+      "lesson": "styling-with-tailwind",
+      "question": "What does `sm:grid-cols-2` mean?",
+      "choices": [
+        "Two columns from the `sm` breakpoint width and up",
+        "A small grid with two columns",
+        "Two columns below the `sm` width",
+        "Two columns on small screens only"
+      ],
+      "answer": 0,
+      "explanation": "Unprefixed classes apply everywhere (mobile first); prefixes apply from that width up."
+    },
+    {
+      "id": "styling-with-tailwind-3",
+      "module": "production-frontend",
+      "lesson": "styling-with-tailwind",
+      "question": "How do you customize Tailwind v4 design tokens like brand colors?",
+      "choices": [
+        "With `TAILWIND_*` environment variables",
+        "With `@theme { --color-brand-500: ...; }` in CSS",
+        "With inline `style` attributes on elements",
+        "Only in a `tailwind.config.js` file"
+      ],
+      "answer": 1,
+      "explanation": "Theme variables generate utilities like `bg-brand-500`."
+    },
+    {
+      "id": "styling-with-tailwind-4",
+      "module": "production-frontend",
+      "lesson": "styling-with-tailwind",
+      "question": "Long class lists are repeated across many buttons. What does the lesson recommend?",
+      "choices": [
+        "Extract a component like `<Button variant=\"primary\">`",
+        "Create a CSS class with `@apply` for everything",
+        "Use inline styles",
+        "Shorten class names"
+      ],
+      "answer": 0,
+      "explanation": "Components, not CSS classes, are the unit of reuse."
+    },
+    {
+      "id": "styling-with-tailwind-5",
+      "module": "production-frontend",
+      "lesson": "styling-with-tailwind",
+      "question": "What is `clsx` useful for?",
+      "choices": [
+        "Sorting Tailwind classes",
+        "Building conditional class strings",
+        "Running Tailwind in Node",
+        "Minifying CSS"
+      ],
+      "answer": 1,
+      "explanation": "For example, active versus inactive styles on a list item."
+    },
+    {
+      "id": "styling-with-tailwind-6",
+      "module": "production-frontend",
+      "lesson": "styling-with-tailwind",
+      "question": "What does the `focus-visible:` prefix do?",
+      "choices": [
+        "Applies styles when the element has keyboard focus",
+        "Applies styles on hover",
+        "Hides the element",
+        "Applies styles when the element is visible on screen"
+      ],
+      "answer": 0,
+      "explanation": "Visible focus styles are essential for keyboard users."
+    },
+    {
+      "id": "state-management-1",
+      "module": "production-frontend",
+      "lesson": "state-management",
+      "question": "Where does server data such as a list of courses belong?",
+      "choices": [
+        "In a `useRef` inside the root component",
+        "In the URL query string",
+        "In a global Redux store, always",
+        "In a data-fetching cache like TanStack Query"
+      ],
+      "answer": 3,
+      "explanation": "Server data needs caching and refetching, which those libraries provide."
+    },
+    {
+      "id": "state-management-2",
+      "module": "production-frontend",
+      "lesson": "state-management",
+      "question": "What problem does React Context solve?",
+      "choices": [
+        "Fetching and caching data from the server",
+        "Styling deeply nested components consistently",
+        "Memoizing expensive calculations between renders",
+        "Passing a value deep into the tree without prop drilling"
+      ],
+      "answer": 3,
+      "explanation": "Good for theme, auth or preferences."
+    },
+    {
+      "id": "state-management-3",
+      "module": "production-frontend",
+      "lesson": "state-management",
+      "question": "Why keep contexts focused rather than one giant app-state context?",
+      "choices": [
+        "Each context has a maximum size limit",
+        "Large contexts cannot be typed with TypeScript",
+        "React allows only one context per app",
+        "Every reader re-renders whenever the value changes"
+      ],
+      "answer": 3,
+      "explanation": "Focused contexts limit unnecessary re-renders."
+    },
+    {
+      "id": "state-management-4",
+      "module": "production-frontend",
+      "lesson": "state-management",
+      "question": "In React 19, how do you provide a context value?",
+      "choices": [
+        "`useContext(ThemeContext, value)`",
+        "`provide(ThemeContext, value)`",
+        "`<ThemeContext.Consumer value={...}>`",
+        "`<ThemeContext value={...}>`"
+      ],
+      "answer": 3,
+      "explanation": "React 19 lets you render the context itself as the provider; older code uses `.Provider`."
+    },
+    {
+      "id": "state-management-5",
+      "module": "production-frontend",
+      "lesson": "state-management",
+      "question": "Why are reducers easy to unit test?",
+      "choices": [
+        "They are generated automatically",
+        "They are pure functions of state and action",
+        "They always run on the server",
+        "They have no types to check"
+      ],
+      "answer": 1,
+      "explanation": "`quizReducer(state, action)` can be tested without rendering anything."
+    },
+    {
+      "id": "state-management-6",
+      "module": "production-frontend",
+      "lesson": "state-management",
+      "question": "What should you ask before reaching for a state management library?",
+      "choices": [
+        "How many components the app has",
+        "Whether the app uses TypeScript",
+        "What kind of state it is and where it belongs",
+        "Which library is most popular this year"
+      ],
+      "answer": 2,
+      "explanation": "Local, lifted, server, URL and app-wide state each have a natural home."
+    },
+    {
+      "id": "performance-and-accessibility-1",
+      "module": "production-frontend",
+      "lesson": "performance-and-accessibility",
+      "question": "What does the lesson say to do before optimizing React performance?",
+      "choices": [
+        "Remove all effects from the app",
+        "Rewrite it in another framework",
+        "Measure with the Profiler and Lighthouse",
+        "Wrap every component in `memo`"
+      ],
+      "answer": 2,
+      "explanation": "React is fast by default. Optimize only after you see a problem."
+    },
+    {
+      "id": "performance-and-accessibility-2",
+      "module": "production-frontend",
+      "lesson": "performance-and-accessibility",
+      "question": "What does the React Compiler do?",
+      "choices": [
+        "Removes unused components from the bundle",
+        "Converts JSX into TypeScript at build time",
+        "Bundles CSS into each component file",
+        "Applies memoization automatically at build time"
+      ],
+      "answer": 3,
+      "explanation": "With it enabled, you rarely need `useMemo`, `useCallback` or `memo` by hand."
+    },
+    {
+      "id": "performance-and-accessibility-3",
+      "module": "production-frontend",
+      "lesson": "performance-and-accessibility",
+      "question": "A list has 10,000 rows and scrolling is slow. What is the recommended fix?",
+      "choices": [
+        "Load all rows from the server at once",
+        "Virtualize it so only visible rows render",
+        "Render the rows inside a `useEffect`",
+        "Use longer, more unique keys for each row"
+      ],
+      "answer": 1,
+      "explanation": "Libraries like TanStack Virtual render just what is on screen."
+    },
+    {
+      "id": "performance-and-accessibility-4",
+      "module": "production-frontend",
+      "lesson": "performance-and-accessibility",
+      "question": "Which Core Web Vital measures how much the layout jumps?",
+      "choices": ["TTFB", "LCP", "INP", "CLS"],
+      "answer": 3,
+      "explanation": "CLS is Cumulative Layout Shift. LCP is main content speed and INP is responsiveness to input."
+    },
+    {
+      "id": "performance-and-accessibility-5",
+      "module": "production-frontend",
+      "lesson": "performance-and-accessibility",
+      "question": "What contrast ratio does WCAG AA require for normal text?",
+      "choices": ["2:1", "4.5:1", "3:1", "7:1"],
+      "answer": 1,
+      "explanation": "4.5:1 is the AA requirement for normal-size text."
+    },
+    {
+      "id": "performance-and-accessibility-6",
+      "module": "production-frontend",
+      "lesson": "performance-and-accessibility",
+      "question": "How should a status update such as \"Saved\" be announced to screen readers?",
+      "choices": [
+        "With a red color only",
+        "With `aria-live=\"polite\"`",
+        "It cannot be announced",
+        "With an `alt` attribute"
+      ],
+      "answer": 1,
+      "explanation": "Use `role=\"alert\"` for errors and `aria-live=\"polite\"` for status updates."
+    },
+    {
+      "id": "performance-and-accessibility-7",
+      "module": "production-frontend",
+      "lesson": "performance-and-accessibility",
+      "question": "What is the simplest first accessibility test the lesson suggests?",
+      "choices": [
+        "Ask an AI assistant to review the code",
+        "Complete the main task with only the keyboard",
+        "Run a load test against the server",
+        "Check the size of the JavaScript bundle"
+      ],
+      "answer": 1,
+      "explanation": "Then run axe or Lighthouse and try a screen reader."
+    }
+  ]
+}

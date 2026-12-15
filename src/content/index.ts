@@ -1,4 +1,4 @@
-import type { Course, LessonRef, Track, TrackId } from './types'
+import type { Course, Exam, ExamQuestion, LessonRef, Track, TrackId } from './types'
 
 // Content lives in /content at the repo root (see content/README.md).
 const trackFiles = import.meta.glob<Track[]>('/content/tracks.json', {
@@ -9,6 +9,8 @@ const courseFiles = import.meta.glob<Course>('/content/courses/*/course.json', {
   eager: true,
   import: 'default',
 })
+// Question banks are large, so each course's exam loads on demand.
+const examFiles = import.meta.glob<Exam>('/content/courses/*/exam.json', { import: 'default' })
 const lessonFiles = import.meta.glob<string>('/content/courses/*/*.md', {
   query: '?raw',
   import: 'default',
@@ -88,3 +90,13 @@ export async function loadLessonMarkdown(courseSlug: string, lessonSlug: string)
 }
 
 export const trackIds: TrackId[] = tracks.map((t) => t.id)
+
+export function hasExam(courseSlug: string) {
+  return `/content/courses/${courseSlug}/exam.json` in examFiles
+}
+
+/** The course's question bank, or an empty list when it has no exam.json. */
+export async function loadExamQuestions(courseSlug: string): Promise<ExamQuestion[]> {
+  const loader = examFiles[`/content/courses/${courseSlug}/exam.json`]
+  return loader ? ((await loader()).questions ?? []) : []
+}

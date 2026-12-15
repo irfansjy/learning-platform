@@ -1,0 +1,516 @@
+{
+  "questions": [
+    {
+      "id": "why-we-test-1",
+      "module": "testing-foundations",
+      "lesson": "why-we-test",
+      "question": "According to the lesson, what is the main value of automated tests?",
+      "choices": [
+        "Changing code later without breaking what already works",
+        "Raising the coverage number reported in CI",
+        "Finding every bug before the first release",
+        "Replacing the need for code review"
+      ],
+      "answer": 0,
+      "explanation": "Tests make refactoring, upgrades and extensions safe. They also document how code is used."
+    },
+    {
+      "id": "why-we-test-2",
+      "module": "testing-foundations",
+      "lesson": "why-we-test",
+      "question": "In the testing pyramid, which tests should you have the most of?",
+      "choices": ["Integration tests", "End-to-end tests", "Manual tests", "Unit tests"],
+      "answer": 3,
+      "explanation": "Unit tests are fast and precise. E2E tests are slow, so keep a few for critical journeys."
+    },
+    {
+      "id": "why-we-test-3",
+      "module": "testing-foundations",
+      "lesson": "why-we-test",
+      "question": "Which of these should you generally avoid testing?",
+      "choices": [
+        "Business rules such as pricing and permissions",
+        "Edge cases such as empty input and very large values",
+        "Bugs you have already fixed once before",
+        "Private implementation details that change during refactors"
+      ],
+      "answer": 3,
+      "explanation": "Tests coupled to implementation break on harmless refactors."
+    },
+    {
+      "id": "why-we-test-4",
+      "module": "testing-foundations",
+      "lesson": "why-we-test",
+      "question": "What makes a test deterministic?",
+      "choices": [
+        "It finishes in under one second on a laptop",
+        "It reaches 100% line coverage of the module it tests",
+        "It mocks every function it calls, including internal ones",
+        "It does not depend on uncontrolled time, randomness, order or network"
+      ],
+      "answer": 3,
+      "explanation": "Non-deterministic tests become flaky and lose trust."
+    },
+    {
+      "id": "why-we-test-5",
+      "module": "testing-foundations",
+      "lesson": "why-we-test",
+      "question": "You fix a bug. What does the lesson recommend doing first?",
+      "choices": [
+        "Add a comment describing the old bug",
+        "Deploy the fix to production right away",
+        "Write a failing test that reproduces it",
+        "Raise coverage in other parts of the code"
+      ],
+      "answer": 2,
+      "explanation": "The test proves the fix and stops the bug returning."
+    },
+    {
+      "id": "why-we-test-6",
+      "module": "testing-foundations",
+      "lesson": "why-we-test",
+      "question": "What does 100% line coverage prove?",
+      "choices": [
+        "That the code contains no bugs at all",
+        "That every edge case has been tested",
+        "That the code is fast enough for production",
+        "Only that every line ran, not that it was checked"
+      ],
+      "answer": 3,
+      "explanation": "Use coverage as a guide, not a target."
+    },
+    {
+      "id": "why-we-test-7",
+      "module": "testing-foundations",
+      "lesson": "why-we-test",
+      "question": "What is a strong workflow when an AI assistant writes code?",
+      "choices": [
+        "Check the AI's code manually instead of testing",
+        "Let the AI write both code and tests, then merge them",
+        "Skip tests, since AI-generated code is reliable",
+        "Write or review the tests yourself, then let it implement"
+      ],
+      "answer": 3,
+      "explanation": "Be wary of AI-written tests that merely restate the implementation."
+    },
+    {
+      "id": "unit-testing-with-vitest-1",
+      "module": "testing-foundations",
+      "lesson": "unit-testing-with-vitest",
+      "question": "What is the difference between `toBe` and `toEqual` in Vitest?",
+      "choices": [
+        "`toEqual` works only on strings; `toBe` on anything",
+        "They are identical and can be swapped freely",
+        "`toBe` is strict equality; `toEqual` compares deeply",
+        "`toBe` is deprecated in favor of `toEqual`"
+      ],
+      "answer": 2,
+      "explanation": "Two different objects with the same contents pass `toEqual` but fail `toBe`."
+    },
+    {
+      "id": "unit-testing-with-vitest-2",
+      "module": "testing-foundations",
+      "lesson": "unit-testing-with-vitest",
+      "question": "What does `test.each` do?",
+      "choices": [
+        "Runs every test in the file in parallel",
+        "Runs every test file in the project",
+        "Repeats a test until it eventually passes",
+        "Runs one test with several input and output rows"
+      ],
+      "answer": 3,
+      "explanation": "Table-driven tests cover many cases without duplicated code."
+    },
+    {
+      "id": "unit-testing-with-vitest-3",
+      "module": "testing-foundations",
+      "lesson": "unit-testing-with-vitest",
+      "question": "What does `vi.fn().mockResolvedValue(undefined)` create?",
+      "choices": [
+        "A fake timer that controls the clock",
+        "A snapshot of the function's output",
+        "A fake async function you can assert on",
+        "A real email client for integration tests"
+      ],
+      "answer": 2,
+      "explanation": "Fakes replace slow or unpredictable dependencies."
+    },
+    {
+      "id": "unit-testing-with-vitest-4",
+      "module": "testing-foundations",
+      "lesson": "unit-testing-with-vitest",
+      "question": "Where does the lesson recommend mocking?",
+      "choices": [
+        "Every internal function the code calls",
+        "At system boundaries: network, email, clock",
+        "Only inside React component tests",
+        "Nowhere; mocks always cause problems"
+      ],
+      "answer": 1,
+      "explanation": "Over-mocking your own functions produces tests that pass while the real system is broken."
+    },
+    {
+      "id": "unit-testing-with-vitest-5",
+      "module": "testing-foundations",
+      "lesson": "unit-testing-with-vitest",
+      "question": "How does React Testing Library encourage you to find elements?",
+      "choices": [
+        "By React component name",
+        "By role and label, like users do",
+        "By CSS class name",
+        "By position in the DOM"
+      ],
+      "answer": 1,
+      "explanation": "`screen.getByRole('checkbox', { name: /intro/i })` mirrors how a user sees the page."
+    },
+    {
+      "id": "unit-testing-with-vitest-6",
+      "module": "testing-foundations",
+      "lesson": "unit-testing-with-vitest",
+      "question": "What is the TDD loop?",
+      "choices": [
+        "Code, deploy, test",
+        "Test, mock, ship",
+        "Plan, code, review",
+        "Red, green, refactor"
+      ],
+      "answer": 3,
+      "explanation": "It keeps you working in small, verified steps from the caller's point of view."
+    },
+    {
+      "id": "unit-testing-with-vitest-7",
+      "module": "testing-foundations",
+      "lesson": "unit-testing-with-vitest",
+      "question": "How do you control the current date in a test?",
+      "choices": [
+        "Wait until the real date matches the test",
+        "Change your computer's system clock",
+        "`vi.useFakeTimers()` with `vi.setSystemTime()`",
+        "Call `Math.random()` to pick a date"
+      ],
+      "answer": 2,
+      "explanation": "Controlled time keeps tests deterministic."
+    },
+    {
+      "id": "integration-testing-1",
+      "module": "beyond-unit-tests",
+      "lesson": "integration-testing",
+      "question": "What do integration tests catch that unit tests miss?",
+      "choices": [
+        "Bugs in the seams, like SQL typos or missing migrations",
+        "Functions that are slower than expected",
+        "Formatting differences between developers' editors",
+        "Typos in comments and documentation"
+      ],
+      "answer": 0,
+      "explanation": "Integration tests prove the pieces work together."
+    },
+    {
+      "id": "integration-testing-2",
+      "module": "beyond-unit-tests",
+      "lesson": "integration-testing",
+      "question": "What makes it possible to test an Express app with Supertest without starting a server?",
+      "choices": [
+        "Replacing the database with an in-memory mock",
+        "Setting `NODE_ENV=test` before running Vitest",
+        "Running the test suite with `sudo`",
+        "Exporting `createApp()` separately from `app.listen()`"
+      ],
+      "answer": 3,
+      "explanation": "Supertest sends requests directly to the app object."
+    },
+    {
+      "id": "integration-testing-3",
+      "module": "beyond-unit-tests",
+      "lesson": "integration-testing",
+      "question": "Why test against PostgreSQL rather than SQLite when production uses PostgreSQL?",
+      "choices": [
+        "SQLite cannot be used inside tests",
+        "PostgreSQL is free, while SQLite is not",
+        "SQLite is too slow for a test suite",
+        "The engines behave differently in ways that matter"
+      ],
+      "answer": 3,
+      "explanation": "Use a Docker test database or Testcontainers, and run migrations at the start."
+    },
+    {
+      "id": "integration-testing-4",
+      "module": "beyond-unit-tests",
+      "lesson": "integration-testing",
+      "question": "How should regular test runs handle a third-party payment or LLM API?",
+      "choices": [
+        "Call the real API on every run so tests match production",
+        "Only test those paths in production, with monitoring",
+        "A fake or intercepted client, plus occasional sandbox contract tests",
+        "Skip those code paths in automated tests entirely"
+      ],
+      "answer": 2,
+      "explanation": "Real external calls make tests slow, flaky and costly."
+    },
+    {
+      "id": "integration-testing-5",
+      "module": "beyond-unit-tests",
+      "lesson": "integration-testing",
+      "question": "Why should each integration test create the data it needs?",
+      "choices": [
+        "It makes the whole suite run faster",
+        "Shared leftovers break when order changes or tests run in parallel",
+        "Creating data in each test raises coverage",
+        "Databases reject queries from tests without new data"
+      ],
+      "answer": 1,
+      "explanation": "Use unique values like random emails where tests might run in parallel."
+    },
+    {
+      "id": "integration-testing-6",
+      "module": "beyond-unit-tests",
+      "lesson": "integration-testing",
+      "question": "What should you use instead of a fixed `sleep` in a test?",
+      "choices": ["Wait for a condition", "Remove the check", "Retry the test", "A longer sleep"],
+      "answer": 0,
+      "explanation": "Fixed sleeps are slow and still flaky."
+    },
+    {
+      "id": "end-to-end-with-playwright-1",
+      "module": "beyond-unit-tests",
+      "lesson": "end-to-end-with-playwright",
+      "question": "What should end-to-end tests focus on?",
+      "choices": [
+        "CSS details",
+        "Every function in the codebase",
+        "Database internals",
+        "Critical user journeys"
+      ],
+      "answer": 3,
+      "explanation": "E2E tests are slow and more fragile, so spend them on what matters most."
+    },
+    {
+      "id": "end-to-end-with-playwright-2",
+      "module": "beyond-unit-tests",
+      "lesson": "end-to-end-with-playwright",
+      "question": "Which Playwright locator does the lesson prefer first?",
+      "choices": [
+        "`getByTestId('save')`",
+        "`getByRole('button', { name: 'Save' })`",
+        "`locator('.btn-primary')`",
+        "`locator('xpath=//button[1]')`"
+      ],
+      "answer": 1,
+      "explanation": "Role locators match what users see and double as accessibility checks. Test IDs are a last resort."
+    },
+    {
+      "id": "end-to-end-with-playwright-3",
+      "module": "beyond-unit-tests",
+      "lesson": "end-to-end-with-playwright",
+      "question": "What is a flaky test?",
+      "choices": [
+        "One that passes or fails without code changes",
+        "One that contains no assertions",
+        "One that always fails on every run",
+        "One that takes minutes to finish"
+      ],
+      "answer": 0,
+      "explanation": "Flaky tests destroy trust in the suite."
+    },
+    {
+      "id": "end-to-end-with-playwright-4",
+      "module": "beyond-unit-tests",
+      "lesson": "end-to-end-with-playwright",
+      "question": "Instead of `waitForTimeout`, what should a Playwright test use?",
+      "choices": [
+        "`sleep(5000)` before each assertion",
+        "Setting `retries` to 10 in the config",
+        "A manual check by a person after the run",
+        "Retrying assertions such as `toBeVisible()`"
+      ],
+      "answer": 3,
+      "explanation": "Fixed waits are either too short (flaky) or too long (slow)."
+    },
+    {
+      "id": "end-to-end-with-playwright-5",
+      "module": "beyond-unit-tests",
+      "lesson": "end-to-end-with-playwright",
+      "question": "How can Playwright tests avoid logging in through the UI every time?",
+      "choices": [
+        "Reuse a logged-in state with `storageState`",
+        "Disable authentication in tests",
+        "Hard-code a session cookie in the app",
+        "Share one test for everything"
+      ],
+      "answer": 0,
+      "explanation": "Log in once and reuse the saved state."
+    },
+    {
+      "id": "end-to-end-with-playwright-6",
+      "module": "beyond-unit-tests",
+      "lesson": "end-to-end-with-playwright",
+      "question": "What does the `webServer` option in `playwright.config.ts` do?",
+      "choices": [
+        "Starts your app before the tests run",
+        "Mocks the backend API responses",
+        "Deploys the app to a preview server",
+        "Opens a visible browser window"
+      ],
+      "answer": 0,
+      "explanation": "In CI, also upload the HTML report and traces as artifacts."
+    },
+    {
+      "id": "refactoring-and-clean-code-1",
+      "module": "craft",
+      "lesson": "refactoring-and-clean-code",
+      "question": "What is refactoring?",
+      "choices": [
+        "Rewriting the code in another language",
+        "Adding features while cleaning up",
+        "Changing code's structure without changing its behavior",
+        "Fixing bugs"
+      ],
+      "answer": 2,
+      "explanation": "If behavior changes, it is not a refactor and belongs in a separate commit."
+    },
+    {
+      "id": "refactoring-and-clean-code-2",
+      "module": "craft",
+      "lesson": "refactoring-and-clean-code",
+      "question": "Which is a code smell?",
+      "choices": [
+        "One change needs edits in many files",
+        "Small functions that each do one job",
+        "Descriptive, intention-revealing names",
+        "Guard clauses at the top of a function"
+      ],
+      "answer": 0,
+      "explanation": "Other smells include long functions, duplication, unclear names and deep nesting."
+    },
+    {
+      "id": "refactoring-and-clean-code-3",
+      "module": "craft",
+      "lesson": "refactoring-and-clean-code",
+      "question": "What do guard clauses replace?",
+      "choices": [
+        "Loops",
+        "Function parameters",
+        "Deep nesting of `if`/`else`",
+        "Type annotations"
+      ],
+      "answer": 2,
+      "explanation": "Handle the special cases early and return, leaving the main path flat."
+    },
+    {
+      "id": "refactoring-and-clean-code-4",
+      "module": "craft",
+      "lesson": "refactoring-and-clean-code",
+      "question": "When should you abstract duplicated code, according to the lesson?",
+      "choices": [
+        "At the first duplication, to stay DRY",
+        "Only when a linter reports the duplication",
+        "At the third duplication; a wrong abstraction is worse",
+        "Never; duplication is always cheaper"
+      ],
+      "answer": 2,
+      "explanation": "Don't repeat yourself, but don't abstract too early."
+    },
+    {
+      "id": "refactoring-and-clean-code-5",
+      "module": "craft",
+      "lesson": "refactoring-and-clean-code",
+      "question": "What does YAGNI stand for?",
+      "choices": [
+        "You Always Get New Ideas",
+        "Your API Gets No Input",
+        "You Aren't Gonna Need It",
+        "Yet Another Generic Name Issue"
+      ],
+      "answer": 2,
+      "explanation": "Keep it simple."
+    },
+    {
+      "id": "refactoring-and-clean-code-6",
+      "module": "craft",
+      "lesson": "refactoring-and-clean-code",
+      "question": "Which refactoring does the lesson call the most valuable of all?",
+      "choices": ["Extract function", "Rename", "Inline variable", "Introduce parameter object"],
+      "answer": 1,
+      "explanation": "Good names make code explain itself."
+    },
+    {
+      "id": "reviewing-code-1",
+      "module": "craft",
+      "lesson": "reviewing-code",
+      "question": "What should a reviewer check first?",
+      "choices": [
+        "Whether formatting is consistent",
+        "Whether tests were added",
+        "Whether it solves the right problem",
+        "Whether names follow conventions"
+      ],
+      "answer": 2,
+      "explanation": "Read the issue first, then correctness, security, data, tests, design and readability."
+    },
+    {
+      "id": "reviewing-code-2",
+      "module": "craft",
+      "lesson": "reviewing-code",
+      "question": "Which is a characteristic failure mode of AI-written changes?",
+      "choices": [
+        "Using only standard library functions",
+        "Too many comments",
+        "Refusing to write tests",
+        "Invented APIs, options or packages that do not exist"
+      ],
+      "answer": 3,
+      "explanation": "Check the docs for anything unfamiliar."
+    },
+    {
+      "id": "reviewing-code-3",
+      "module": "craft",
+      "lesson": "reviewing-code",
+      "question": "An AI change deletes a failing test and adds `any` types. What does the lesson call this?",
+      "choices": ["Scope creep", "Weakened checks", "A normal cleanup", "A refactor"],
+      "answer": 1,
+      "explanation": "Deleted or skipped tests, loosened types and broad `try/catch` hide problems instead of fixing them."
+    },
+    {
+      "id": "reviewing-code-4",
+      "module": "craft",
+      "lesson": "reviewing-code",
+      "question": "When should a reviewer approve?",
+      "choices": [
+        "Always, to keep things moving",
+        "Only after a second reviewer approves",
+        "When it is good enough and safe",
+        "Only when the code matches exactly what they would have written"
+      ],
+      "answer": 2,
+      "explanation": "Perfectionism slows teams without improving safety."
+    },
+    {
+      "id": "reviewing-code-5",
+      "module": "craft",
+      "lesson": "reviewing-code",
+      "question": "Why run the code during review when the change is non-trivial?",
+      "choices": [
+        "To measure test coverage",
+        "Reviewers are required to deploy it",
+        "Reading is not the same as seeing it work",
+        "To check formatting"
+      ],
+      "answer": 2,
+      "explanation": "Running it exposes behavior that is easy to miss in a diff."
+    },
+    {
+      "id": "reviewing-code-6",
+      "module": "craft",
+      "lesson": "reviewing-code",
+      "question": "What is a good way to label review comments?",
+      "choices": [
+        "By severity: blocking, question or nit",
+        "By the author's seniority level",
+        "As blocking, every one of them",
+        "By the file each comment is on"
+      ],
+      "answer": 0,
+      "explanation": "Labels tell the author what must change and what is optional."
+    }
+  ]
+}

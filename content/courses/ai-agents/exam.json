@@ -1,0 +1,498 @@
+{
+  "questions": [
+    {
+      "id": "tool-use-fundamentals-1",
+      "module": "tools",
+      "lesson": "tool-use-fundamentals",
+      "question": "Who runs a tool when a model uses tool calling?",
+      "choices": [
+        "The user's browser, which runs the tool from the streamed response",
+        "The model itself, which executes the function on the provider's servers",
+        "The tool's vendor, which receives the request directly from the model",
+        "Your code: the model asks in a structured format, and your code decides"
+      ],
+      "answer": 3,
+      "explanation": "The model never runs anything itself."
+    },
+    {
+      "id": "tool-use-fundamentals-2",
+      "module": "tools",
+      "lesson": "tool-use-fundamentals",
+      "question": "What are the three parts of a tool definition?",
+      "choices": [
+        "Prompt, model and temperature",
+        "Name, description and an input JSON schema",
+        "Name, version and owner",
+        "URL, method and headers"
+      ],
+      "answer": 1,
+      "explanation": "`strict: true` guarantees the input matches the schema."
+    },
+    {
+      "id": "tool-use-fundamentals-3",
+      "module": "tools",
+      "lesson": "tool-use-fundamentals",
+      "question": "What is the most common reason models pick the wrong tool or pass bad arguments?",
+      "choices": [
+        "Long tool names",
+        "Vague tool descriptions",
+        "Using JSON schemas",
+        "Too few tools"
+      ],
+      "answer": 1,
+      "explanation": "Descriptions are prompts: say what the tool does, when to use it and what it returns."
+    },
+    {
+      "id": "tool-use-fundamentals-4",
+      "module": "tools",
+      "lesson": "tool-use-fundamentals",
+      "question": "The model replies with `stop_reason == \"tool_use\"`. What do you send back?",
+      "choices": [
+        "`tool_result` blocks matched by `tool_use_id`, in one user message",
+        "The exact same request again, so the model can try a second time",
+        "A new system prompt that tells the model the tool has finished",
+        "An assistant message containing the final answer you wrote yourself"
+      ],
+      "answer": 0,
+      "explanation": "Then the model uses the results to answer or call more tools."
+    },
+    {
+      "id": "tool-use-fundamentals-5",
+      "module": "tools",
+      "lesson": "tool-use-fundamentals",
+      "question": "How should a tool report a failure?",
+      "choices": [
+        "Return a random plausible result so the conversation keeps going",
+        "Return a helpful error the model can act on, with `is_error: true`",
+        "Raise an exception so the whole app crashes and the bug is visible",
+        "Return an empty string so the model assumes there was no data"
+      ],
+      "answer": 1,
+      "explanation": "For example, \"no course with slug 'rag'; valid slugs include rag-and-retrieval\"."
+    },
+    {
+      "id": "tool-use-fundamentals-6",
+      "module": "tools",
+      "lesson": "tool-use-fundamentals",
+      "question": "Which tool design advice does the lesson give?",
+      "choices": [
+        "A few well-designed tools with concise results beat many overlapping ones",
+        "Skip input validation, because the JSON schema already guarantees it",
+        "Return the whole database on every call so the model has all context",
+        "Expose every internal API as its own tool so nothing is ever missing"
+      ],
+      "answer": 0,
+      "explanation": "Validate inputs in your code regardless, and prefer read-only tools until you have guardrails."
+    },
+    {
+      "id": "the-agent-loop-1",
+      "module": "tools",
+      "lesson": "the-agent-loop",
+      "question": "What is an agent?",
+      "choices": [
+        "A model in a loop that picks actions, calls tools and observes results until done",
+        "A scheduled cron job that runs the same model prompt every few minutes",
+        "A model fine-tuned on examples of tool calls so it can act without a loop",
+        "A single model call with a very long prompt that covers every step"
+      ],
+      "answer": 0,
+      "explanation": "The model, not your code, chooses the sequence of steps."
+    },
+    {
+      "id": "the-agent-loop-2",
+      "module": "tools",
+      "lesson": "the-agent-loop",
+      "question": "Why does the agent loop have `MAX_TURNS`?",
+      "choices": [
+        "To keep log files small by capping how many turns are recorded",
+        "Because the API limits every conversation to 15 messages in total",
+        "To make each individual model call in the loop return faster",
+        "So a confused agent can't loop forever; production also needs budgets"
+      ],
+      "answer": 3,
+      "explanation": "Limits are a basic guardrail."
+    },
+    {
+      "id": "the-agent-loop-3",
+      "module": "tools",
+      "lesson": "the-agent-loop",
+      "question": "Why does `run_tool` catch exceptions and return them as errors?",
+      "choices": [
+        "Because Python requires every function call to be wrapped in try",
+        "So bugs in the tools stay hidden from users and from the logs",
+        "So the tool is retried automatically forever until it finally succeeds",
+        "So the model sees the failure and adapts instead of crashing the agent"
+      ],
+      "answer": 3,
+      "explanation": "Errors returned to the model are useful information."
+    },
+    {
+      "id": "the-agent-loop-4",
+      "module": "tools",
+      "lesson": "the-agent-loop",
+      "question": "Why return all tool results for a turn together in one message?",
+      "choices": [
+        "It is cheaper",
+        "To reduce latency of the model",
+        "It lets the model call several tools in parallel",
+        "The API ignores separate messages"
+      ],
+      "answer": 2,
+      "explanation": "Matching each result by `tool_use_id` keeps them straight."
+    },
+    {
+      "id": "the-agent-loop-5",
+      "module": "tools",
+      "lesson": "the-agent-loop",
+      "question": "How do you debug agent failures, according to the lesson?",
+      "choices": [
+        "Switch to a different model and see whether the failure goes away",
+        "Increase the turn limit so the agent has more time to recover",
+        "Read the full trajectory: every output, tool call, result and token count",
+        "Read only the final answer, since that is what the user saw"
+      ],
+      "answer": 2,
+      "explanation": "Tracing tools render trajectories as timelines."
+    },
+    {
+      "id": "the-agent-loop-6",
+      "module": "tools",
+      "lesson": "the-agent-loop",
+      "question": "Why write the agent loop yourself once even though SDKs provide tool runners?",
+      "choices": [
+        "Production deployments require a hand-written loop",
+        "Tool runners cost more tokens per request",
+        "SDK helpers are unreliable for multi-step tasks",
+        "So you understand what those abstractions do"
+      ],
+      "answer": 3,
+      "explanation": "Understanding the loop makes debugging hosted or library loops easier."
+    },
+    {
+      "id": "model-context-protocol-1",
+      "module": "agent-ecosystem",
+      "lesson": "model-context-protocol",
+      "question": "What problem does the Model Context Protocol solve?",
+      "choices": [
+        "Token limits, by compressing tool results before they enter the context window",
+        "Slow inference, by running tools on the same machine as the model to save time",
+        "High training costs, by letting models learn new tools without fine-tuning",
+        "Each app writing its own integration for each system; MCP servers work with any client"
+      ],
+      "answer": 3,
+      "explanation": "MCP is a universal adapter between AI applications and tools or data."
+    },
+    {
+      "id": "model-context-protocol-2",
+      "module": "agent-ecosystem",
+      "lesson": "model-context-protocol",
+      "question": "Which three kinds of capability can an MCP server expose?",
+      "choices": [
+        "Tools, resources and prompts",
+        "Users, roles and permissions",
+        "Models, datasets and GPUs",
+        "Routes, handlers and middleware"
+      ],
+      "answer": 0,
+      "explanation": "Tools are callable functions, resources are readable data, prompts are reusable templates."
+    },
+    {
+      "id": "model-context-protocol-3",
+      "module": "agent-ecosystem",
+      "lesson": "model-context-protocol",
+      "question": "In a Python `FastMCP` server, where do tool schemas and descriptions come from?",
+      "choices": [
+        "A separate YAML file",
+        "Type hints and docstrings",
+        "They are generated by the model",
+        "The client configuration"
+      ],
+      "answer": 1,
+      "explanation": "Good docstrings matter because the model reads them."
+    },
+    {
+      "id": "model-context-protocol-4",
+      "module": "agent-ecosystem",
+      "lesson": "model-context-protocol",
+      "question": "Why does `read_lesson` check that the resolved path is inside the content folder?",
+      "choices": [
+        "Because the MCP specification requires every path to be checked",
+        "To stop the model, or an attacker steering it, reading files outside it",
+        "To support Windows paths, which use backslashes instead of slashes",
+        "For performance, since resolving paths inside one folder is faster"
+      ],
+      "answer": 1,
+      "explanation": "Path confinement is a basic guardrail for file tools."
+    },
+    {
+      "id": "model-context-protocol-5",
+      "module": "agent-ecosystem",
+      "lesson": "model-context-protocol",
+      "question": "How should you treat third-party MCP servers?",
+      "choices": [
+        "Run them only as root, so they have the permissions they might need",
+        "Trust them all automatically, since the protocol sandboxes every server",
+        "Disable all of their tools until the vendor has had them security audited",
+        "Like any dependency: review them, prefer trusted publishers, grant least access"
+      ],
+      "answer": 3,
+      "explanation": "Tool descriptions and results can carry prompt injection."
+    },
+    {
+      "id": "model-context-protocol-6",
+      "module": "agent-ecosystem",
+      "lesson": "model-context-protocol",
+      "question": "Which tool helps you test an MCP server interactively?",
+      "choices": ["The MCP Inspector", "`curl` exclusively", "Postman only", "The browser console"],
+      "answer": 0,
+      "explanation": "Local servers typically use stdio; remote ones use HTTP."
+    },
+    {
+      "id": "workflows-vs-agents-1",
+      "module": "agent-ecosystem",
+      "lesson": "workflows-vs-agents",
+      "question": "What distinguishes a workflow from an agent?",
+      "choices": [
+        "Agents cannot call tools, while workflows can call as many as they need",
+        "Workflows are always slower, because each step waits on the previous one",
+        "Workflows don't use language models at all, only hand-written rules",
+        "In a workflow your code sets the steps; in an agent the model decides them"
+      ],
+      "answer": 3,
+      "explanation": "Start with the simplest thing that works."
+    },
+    {
+      "id": "workflows-vs-agents-2",
+      "module": "agent-ecosystem",
+      "lesson": "workflows-vs-agents",
+      "question": "Which pattern classifies input and sends it to a specialized handler?",
+      "choices": ["Prompt chaining", "Routing", "Parallelization", "Evaluator-optimizer"],
+      "answer": 1,
+      "explanation": "A cheap classifier picks the tutor, bug triage or billing handler."
+    },
+    {
+      "id": "workflows-vs-agents-3",
+      "module": "agent-ecosystem",
+      "lesson": "workflows-vs-agents",
+      "question": "When does the evaluator-optimizer pattern work well?",
+      "choices": [
+        "When quality criteria are clear, like \"the code passes the tests\"",
+        "When there are no quality criteria at all for judging the output",
+        "Only for image generation, where outputs can be compared visually",
+        "When latency must be as low as possible for every single request"
+      ],
+      "answer": 0,
+      "explanation": "One call drafts, another evaluates and gives feedback, repeating until it passes."
+    },
+    {
+      "id": "workflows-vs-agents-4",
+      "module": "agent-ecosystem",
+      "lesson": "workflows-vs-agents",
+      "question": "Which is a signal you want a workflow instead of an agent?",
+      "choices": [
+        "The task is exploring an unfamiliar codebase to find a bug",
+        "The number of steps needed can't be known in advance",
+        "The task is open-ended research across many sources",
+        "The steps are known, latency matters, or mistakes are costly"
+      ],
+      "answer": 3,
+      "explanation": "Agents are flexible but slower, costlier and less predictable."
+    },
+    {
+      "id": "workflows-vs-agents-5",
+      "module": "agent-ecosystem",
+      "lesson": "workflows-vs-agents",
+      "question": "In orchestrator-workers, what does the orchestrator do?",
+      "choices": [
+        "Splits the task into subtasks, delegates them, and combines results",
+        "Routes each request to one of three fixed handlers by category",
+        "Runs every subtask itself, using the workers only as a fallback",
+        "Only evaluates the outputs that the worker calls send back to it"
+      ],
+      "answer": 0,
+      "explanation": "Useful when subtasks are not known in advance."
+    },
+    {
+      "id": "workflows-vs-agents-6",
+      "module": "agent-ecosystem",
+      "lesson": "workflows-vs-agents",
+      "question": "What should you give an agent so it can check itself?",
+      "choices": [
+        "A way to verify its work, like running tests, and a reason to use it",
+        "A longer system prompt listing every mistake it should avoid",
+        "A larger model, since bigger models don't need to check work",
+        "More turns, so it has extra time to notice its own mistakes"
+      ],
+      "answer": 0,
+      "explanation": "Verification catches mistakes before they reach users."
+    },
+    {
+      "id": "memory-and-context-1",
+      "module": "agent-ecosystem",
+      "lesson": "memory-and-context",
+      "question": "Why is context a scarce resource for agents?",
+      "choices": [
+        "Context is free to use but limited to about 100 tokens per request",
+        "Every tool call and result piles up, raising cost and burying details",
+        "Tools cannot read the context, so it has to be copied into each call",
+        "Models forget the system prompt once the context has a few messages"
+      ],
+      "answer": 1,
+      "explanation": "Context engineering decides what the model sees at each step."
+    },
+    {
+      "id": "memory-and-context-2",
+      "module": "agent-ecosystem",
+      "lesson": "memory-and-context",
+      "question": "What is compaction?",
+      "choices": [
+        "Summarizing decisions, state and open questions near a limit, then continuing",
+        "Compressing the tokens with gzip so more of them fit into the context",
+        "Deleting the whole conversation once it reaches the limit and starting over",
+        "Running the model on a smaller GPU so it uses less memory per token"
+      ],
+      "answer": 0,
+      "explanation": "Some APIs provide server-side compaction."
+    },
+    {
+      "id": "memory-and-context-3",
+      "module": "agent-ecosystem",
+      "lesson": "memory-and-context",
+      "question": "How do sub-agents help manage context?",
+      "choices": [
+        "They replace tools, so the main agent no longer needs any tool definitions",
+        "A fresh-context call does a big reading task and returns only its conclusion",
+        "They share the main agent's context, so they can see everything it has read",
+        "They double the main agent's context window by pooling memory with it"
+      ],
+      "answer": 1,
+      "explanation": "The main agent's context stays lean."
+    },
+    {
+      "id": "memory-and-context-4",
+      "module": "agent-ecosystem",
+      "lesson": "memory-and-context",
+      "question": "What is a simple, effective pattern for long-term memory?",
+      "choices": [
+        "Storing every past conversation in full inside the system prompt",
+        "A memory tool for notes, read at task start and updated with durable facts",
+        "Fine-tuning the model on each conversation once it has finished",
+        "Relying on the model's training data to remember things about each user"
+      ],
+      "answer": 1,
+      "explanation": "Models remember nothing between conversations by themselves."
+    },
+    {
+      "id": "memory-and-context-5",
+      "module": "agent-ecosystem",
+      "lesson": "memory-and-context",
+      "question": "How can memory be poisoned?",
+      "choices": [
+        "Deleting old notes corrupts the newer ones that depend on them",
+        "Storing too many notes makes the memory file unreadable to the model",
+        "Adding timestamps to notes lets attackers predict what is stored",
+        "Untrusted text saved to memory can carry injected instructions forward"
+      ],
+      "answer": 3,
+      "explanation": "Store facts, not instructions, and treat memory as data."
+    },
+    {
+      "id": "memory-and-context-6",
+      "module": "agent-ecosystem",
+      "lesson": "memory-and-context",
+      "question": "Which is a good privacy practice for memory?",
+      "choices": [
+        "Hide memory from users so they aren't worried by what's kept",
+        "Remember everything forever so nothing useful is ever lost",
+        "Store sensitive data just in case it turns out to be useful",
+        "Tell users what is remembered and let them view and delete it"
+      ],
+      "answer": 3,
+      "explanation": "Do not store sensitive data you do not need."
+    },
+    {
+      "id": "agent-guardrails-1",
+      "module": "agent-safety",
+      "lesson": "agent-guardrails",
+      "question": "Which combination makes data exfiltration through prompt injection possible?",
+      "choices": [
+        "Access to private data, untrusted content, and a way to communicate out",
+        "A large model, a long context window, and streaming responses enabled",
+        "A system prompt, a user message, and at least one tool defined",
+        "Read-only tools, detailed logging, and per-user rate limits in place"
+      ],
+      "answer": 0,
+      "explanation": "Remove at least one of the three wherever possible."
+    },
+    {
+      "id": "agent-guardrails-2",
+      "module": "agent-safety",
+      "lesson": "agent-guardrails",
+      "question": "How should authorization be enforced in an agent's tools?",
+      "choices": [
+        "By the system prompt alone",
+        "In the tool implementation, based on the real user",
+        "Based on what the model says the user is allowed to do",
+        "It is not needed for agents"
+      ],
+      "answer": 1,
+      "explanation": "The model's claims are not a security boundary."
+    },
+    {
+      "id": "agent-guardrails-3",
+      "module": "agent-safety",
+      "lesson": "agent-guardrails",
+      "question": "Which actions should require human approval?",
+      "choices": [
+        "Every read-only lookup, so humans see each piece of data accessed",
+        "Irreversible or external ones, like sending email or issuing refunds",
+        "Only actions taken on weekends, when fewer staff are watching",
+        "None; requiring approvals slows agents down too much to be useful"
+      ],
+      "answer": 1,
+      "explanation": "Show the user exactly what will happen, with the real arguments."
+    },
+    {
+      "id": "agent-guardrails-4",
+      "module": "agent-safety",
+      "lesson": "agent-guardrails",
+      "question": "How should agent code execution be run?",
+      "choices": [
+        "In the user's browser, so no server resources are needed",
+        "With administrator rights, so installs and builds never fail",
+        "In a sandbox with no secrets, an allowlisted network and limits",
+        "On the production server, so it has full access to real data"
+      ],
+      "answer": 2,
+      "explanation": "Isolation contains mistakes and attacks."
+    },
+    {
+      "id": "agent-guardrails-5",
+      "module": "agent-safety",
+      "lesson": "agent-guardrails",
+      "question": "Does marking untrusted content as data in the prompt eliminate injection risk?",
+      "choices": [
+        "Yes; once content is marked as data, the model can't follow it",
+        "No; it reduces the risk but doesn't remove it, so add more layers",
+        "Only when the agent also uses structured outputs for every response",
+        "Only for short documents that fit within a single chunk"
+      ],
+      "answer": 1,
+      "explanation": "Combine it with least privilege, approvals, sandboxing and monitoring."
+    },
+    {
+      "id": "agent-guardrails-6",
+      "module": "agent-safety",
+      "lesson": "agent-guardrails",
+      "question": "Which belongs in an agent's adversarial evaluation?",
+      "choices": [
+        "Checking that the UI colors meet the brand guidelines on every page",
+        "Measuring how token prices change between model providers each month",
+        "Documents with injected instructions and requests to exceed permissions",
+        "Only easy tasks, so the pass rate stays stable between releases"
+      ],
+      "answer": 2,
+      "explanation": "Track how often the agent takes an unsafe action."
+    }
+  ]
+}

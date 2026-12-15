@@ -1,0 +1,589 @@
+{
+  "questions": [
+    {
+      "id": "what-is-machine-learning-1",
+      "module": "ml-basics",
+      "lesson": "what-is-machine-learning",
+      "question": "How does machine learning differ from traditional programming?",
+      "choices": [
+        "ML runs without computers, using statistics worked out by hand on paper instead",
+        "Traditional programs cannot process text, so ML is needed for any language task",
+        "ML programs need no data at all, while traditional programs need large datasets",
+        "ML learns rules from data and answers; traditional code applies hand-written rules"
+      ],
+      "answer": 3,
+      "explanation": "ML shines when rules are too complex or numerous to write by hand."
+    },
+    {
+      "id": "what-is-machine-learning-2",
+      "module": "ml-basics",
+      "lesson": "what-is-machine-learning",
+      "question": "Predicting the time a student will take to finish a course is which kind of task?",
+      "choices": ["Regression", "Clustering", "Reinforcement learning", "Classification"],
+      "answer": 0,
+      "explanation": "Regression predicts a number; classification predicts a category."
+    },
+    {
+      "id": "what-is-machine-learning-3",
+      "module": "ml-basics",
+      "lesson": "what-is-machine-learning",
+      "question": "How are large language models pretrained?",
+      "choices": [
+        "Unsupervised clustering",
+        "Pure reinforcement learning from scratch",
+        "Supervised learning on human-labeled answers only",
+        "Self-supervised learning, such as predicting the next word in text"
+      ],
+      "answer": 3,
+      "explanation": "Labels come from the data itself. Reinforcement learning is used later to fine-tune behavior."
+    },
+    {
+      "id": "what-is-machine-learning-4",
+      "module": "ml-basics",
+      "lesson": "what-is-machine-learning",
+      "question": "What is generalization?",
+      "choices": [
+        "Having a large number of features in each example",
+        "Driving the training error all the way down to zero",
+        "Running on general-purpose hardware instead of GPUs",
+        "Performing well on data the model has not seen"
+      ],
+      "answer": 3,
+      "explanation": "Generalization is the actual goal of training."
+    },
+    {
+      "id": "what-is-machine-learning-5",
+      "module": "ml-basics",
+      "lesson": "what-is-machine-learning",
+      "question": "What is a good baseline for a classification problem?",
+      "choices": [
+        "A large neural network",
+        "Random forest with tuned hyperparameters",
+        "No baseline is needed",
+        "Always predicting the most common class"
+      ],
+      "answer": 3,
+      "explanation": "Baselines show whether a model adds value at all."
+    },
+    {
+      "id": "what-is-machine-learning-6",
+      "module": "ml-basics",
+      "lesson": "what-is-machine-learning",
+      "question": "What interface does every scikit-learn model share?",
+      "choices": [
+        "`fit` / `predict` / `score`",
+        "`load` / `run` / `save`",
+        "`compile` / `execute`",
+        "`train` / `infer` / `eval`"
+      ],
+      "answer": 0,
+      "explanation": "You can swap algorithms with one line."
+    },
+    {
+      "id": "what-is-machine-learning-7",
+      "module": "ml-basics",
+      "lesson": "what-is-machine-learning",
+      "question": "When should the held-out test set be used?",
+      "choices": [
+        "Never",
+        "Once, at the end, for an honest estimate",
+        "After every model change",
+        "During hyperparameter tuning"
+      ],
+      "answer": 1,
+      "explanation": "Tuning against the test set makes it stop being honest."
+    },
+    {
+      "id": "linear-regression-1",
+      "module": "ml-basics",
+      "lesson": "linear-regression",
+      "question": "Why is linear regression a strong baseline?",
+      "choices": [
+        "It handles any nonlinear relationship without extra feature engineering",
+        "It is simple, fast and interpretable: each weight shows a feature's effect",
+        "It needs no training data, because the weights are set by hand upfront",
+        "It always outperforms more complex models when evaluated on a test set"
+      ],
+      "answer": 1,
+      "explanation": "Start simple and compare more complex models against it."
+    },
+    {
+      "id": "linear-regression-2",
+      "module": "ml-basics",
+      "lesson": "linear-regression",
+      "question": "Which regression metric penalizes large errors more?",
+      "choices": ["RMSE", "Accuracy", "MAE", "Precision"],
+      "answer": 0,
+      "explanation": "RMSE squares errors before averaging. MAE is in the target's units and easy to explain."
+    },
+    {
+      "id": "linear-regression-3",
+      "module": "ml-basics",
+      "lesson": "linear-regression",
+      "question": "What does R² of 0 mean?",
+      "choices": [
+        "No better than predicting the mean",
+        "Perfect predictions",
+        "The model is broken and returned nothing",
+        "Half the variance is explained"
+      ],
+      "answer": 0,
+      "explanation": "R² of 1 is perfect; it can even be negative."
+    },
+    {
+      "id": "linear-regression-4",
+      "module": "ml-basics",
+      "lesson": "linear-regression",
+      "question": "The relationship between income and house price is curved. What can help a linear model?",
+      "choices": [
+        "Transformed features such as `log(income)`, or a nonlinear model",
+        "Using a larger learning rate so the line bends to fit the curve",
+        "Removing the intercept term so the line passes through the origin",
+        "Adding more rows of data, without changing the features at all"
+      ],
+      "answer": 0,
+      "explanation": "Linear models capture straight-line relationships."
+    },
+    {
+      "id": "linear-regression-5",
+      "module": "ml-basics",
+      "lesson": "linear-regression",
+      "question": "What is the difference between Ridge and Lasso regularization?",
+      "choices": [
+        "Ridge (L2) shrinks all weights; Lasso (L1) can push some to exactly zero",
+        "Ridge sets unhelpful weights to exactly zero; Lasso only shrinks them a bit",
+        "Lasso works only for classification; Ridge works only for regression",
+        "They are the same penalty, just named differently in different libraries"
+      ],
+      "answer": 0,
+      "explanation": "`alpha` controls the strength, chosen with validation."
+    },
+    {
+      "id": "linear-regression-6",
+      "module": "ml-basics",
+      "lesson": "linear-regression",
+      "question": "Why standardize features before a regularized linear model?",
+      "choices": [
+        "Standardizing removes outliers, which regularized models cannot handle",
+        "scikit-learn's `fit` raises an error unless every feature is standardized",
+        "Feature scale changes how weights are penalized and how they're interpreted",
+        "Standardizing makes training slower but gives slightly higher accuracy"
+      ],
+      "answer": 2,
+      "explanation": "Without scaling, the penalty treats features unequally."
+    },
+    {
+      "id": "logistic-regression-1",
+      "module": "ml-basics",
+      "lesson": "logistic-regression",
+      "question": "What does logistic regression output before thresholding?",
+      "choices": [
+        "A raw score that can be any positive or negative number",
+        "A cluster ID that groups similar examples together",
+        "A probability between 0 and 1, from the sigmoid function",
+        "A category name chosen from the list of training labels"
+      ],
+      "answer": 2,
+      "explanation": "If the probability is above the threshold (0.5 by default), predict positive."
+    },
+    {
+      "id": "logistic-regression-2",
+      "module": "ml-basics",
+      "lesson": "logistic-regression",
+      "question": "1% of payments are fraud. Why is 99% accuracy not impressive?",
+      "choices": [
+        "Predicting \"not fraud\" every time also scores 99%",
+        "The test set is too large for accuracy to be reliable",
+        "Fraud models are only useful at 100% accuracy",
+        "Accuracy is always misleading for any classifier"
+      ],
+      "answer": 0,
+      "explanation": "With imbalanced classes, use precision, recall and the confusion matrix."
+    },
+    {
+      "id": "logistic-regression-3",
+      "module": "ml-basics",
+      "lesson": "logistic-regression",
+      "question": "What is recall?",
+      "choices": [
+        "TP / (TP + FN): of all real positives, how many were caught",
+        "TP / (TP + FP): of predicted positives, how many were right",
+        "FP / (FP + TN): of real negatives, how many were flagged",
+        "(TP + TN) / all: the share of predictions that were right"
+      ],
+      "answer": 0,
+      "explanation": "Precision is TP / (TP + FP): when we say positive, how often we are right."
+    },
+    {
+      "id": "logistic-regression-4",
+      "module": "ml-basics",
+      "lesson": "logistic-regression",
+      "question": "For cancer screening, how should you adjust the threshold?",
+      "choices": [
+        "Raise it to cut false positives and avoid extra tests",
+        "Lower it for higher recall, since a missed case is costly",
+        "Remove the threshold and report raw probabilities only",
+        "Keep it at exactly 0.5, the standard for any classifier"
+      ],
+      "answer": 1,
+      "explanation": "Choose thresholds based on the real costs of each error type."
+    },
+    {
+      "id": "logistic-regression-5",
+      "module": "ml-basics",
+      "lesson": "logistic-regression",
+      "question": "What does `stratify=y` do in `train_test_split`?",
+      "choices": [
+        "Keeps class proportions the same in train and test splits",
+        "Balances the classes by oversampling the minority class",
+        "Sorts the rows by label before splitting them in order",
+        "Removes the minority class so the classes are balanced"
+      ],
+      "answer": 0,
+      "explanation": "It matters for imbalanced data."
+    },
+    {
+      "id": "logistic-regression-6",
+      "module": "ml-basics",
+      "lesson": "logistic-regression",
+      "question": "What does ROC AUC measure?",
+      "choices": [
+        "The model's accuracy when the threshold is fixed at exactly 0.5",
+        "How quickly the model trains compared with a simple baseline",
+        "How well the model ranks positives above negatives at all thresholds",
+        "How many false negatives the model makes at its chosen threshold"
+      ],
+      "answer": 2,
+      "explanation": "It summarizes ranking quality independent of the threshold."
+    },
+    {
+      "id": "evaluation-and-overfitting-1",
+      "module": "ml-practice",
+      "lesson": "evaluation-and-overfitting",
+      "question": "Training error is low but validation error is much higher. What is happening?",
+      "choices": ["Data leakage always", "Overfitting", "A perfect model", "Underfitting"],
+      "answer": 1,
+      "explanation": "The model fits noise in the training data."
+    },
+    {
+      "id": "evaluation-and-overfitting-2",
+      "module": "ml-practice",
+      "lesson": "evaluation-and-overfitting",
+      "question": "What is the validation set for?",
+      "choices": [
+        "Comparing models, tuning hyperparameters and choosing thresholds",
+        "Nothing important; it is optional when you have a test set",
+        "Reporting the final score once, after all choices are made",
+        "Fitting the model's parameters, such as its learned weights"
+      ],
+      "answer": 0,
+      "explanation": "The training set fits parameters and the test set gives the final estimate."
+    },
+    {
+      "id": "evaluation-and-overfitting-3",
+      "module": "ml-practice",
+      "lesson": "evaluation-and-overfitting",
+      "question": "Why use k-fold cross-validation?",
+      "choices": [
+        "It lets you train on less data, which makes each model faster to fit",
+        "It replaces the test set, so no data needs to be held out at the end",
+        "One validation split is noisy with little data, so it averages k folds",
+        "It prevents all overfitting, because every row is used for training"
+      ],
+      "answer": 2,
+      "explanation": "Report the mean and spread of the fold scores."
+    },
+    {
+      "id": "evaluation-and-overfitting-4",
+      "module": "ml-practice",
+      "lesson": "evaluation-and-overfitting",
+      "question": "Which is an example of data leakage?",
+      "choices": [
+        "Holding out a larger test set than usual for scoring",
+        "Fitting a scaler on the full dataset before splitting",
+        "Training a simple model as a baseline before others",
+        "Using cross-validation to compare candidate models"
+      ],
+      "answer": 1,
+      "explanation": "Fit preprocessing on training data only. Pipelines do this for you."
+    },
+    {
+      "id": "evaluation-and-overfitting-5",
+      "module": "ml-practice",
+      "lesson": "evaluation-and-overfitting",
+      "question": "For time series data, how should you split?",
+      "choices": [
+        "Alphabetically by ID, so the split is reproducible",
+        "Randomly, so both splits cover every time period",
+        "By feature value, so each split has a range of values",
+        "By time: train on the past, validate on the future"
+      ],
+      "answer": 3,
+      "explanation": "Random splits let the model peek at the future."
+    },
+    {
+      "id": "evaluation-and-overfitting-6",
+      "module": "ml-practice",
+      "lesson": "evaluation-and-overfitting",
+      "question": "Results look too good to be true. What should you suspect first?",
+      "choices": ["A small test set", "Wrong library version", "Leakage", "A great model"],
+      "answer": 2,
+      "explanation": "Leakage produces great validation scores and failure in production."
+    },
+    {
+      "id": "evaluation-and-overfitting-7",
+      "module": "ml-practice",
+      "lesson": "evaluation-and-overfitting",
+      "question": "What does error analysis tell you that aggregate metrics do not?",
+      "choices": [
+        "How fast the model runs on new examples in production",
+        "Which machine learning library gives the best results",
+        "Where to improve, by grouping and counting the examples it gets wrong",
+        "How large the trained model is once saved to disk"
+      ],
+      "answer": 2,
+      "explanation": "You may find mislabeled data, a missing feature or a failing segment."
+    },
+    {
+      "id": "trees-and-ensembles-1",
+      "module": "ml-practice",
+      "lesson": "trees-and-ensembles",
+      "question": "What is a weakness of a single deep decision tree?",
+      "choices": [
+        "It cannot handle nonlinear data",
+        "It needs scaled features",
+        "It overfits badly",
+        "It cannot be visualized"
+      ],
+      "answer": 2,
+      "explanation": "Ensembles of trees fix this."
+    },
+    {
+      "id": "trees-and-ensembles-2",
+      "module": "ml-practice",
+      "lesson": "trees-and-ensembles",
+      "question": "How does a random forest reduce overfitting?",
+      "choices": [
+        "It trains trees one after another, each fixing the previous tree's mistakes",
+        "It trains one very deep tree that memorizes every example in the training set",
+        "It averages many trees trained on random rows and features, so errors cancel",
+        "It removes most features so that each tree sees only the single best one"
+      ],
+      "answer": 2,
+      "explanation": "Random forests are robust and need little tuning."
+    },
+    {
+      "id": "trees-and-ensembles-3",
+      "module": "ml-practice",
+      "lesson": "trees-and-ensembles",
+      "question": "How does gradient boosting build its ensemble?",
+      "choices": [
+        "Trees are trained independently in parallel on random subsets of rows",
+        "Trees are trained one after another, each correcting the previous errors",
+        "One single tree is pruned repeatedly until its validation score stops rising",
+        "Many trees are trained and then vote at random to pick a final answer"
+      ],
+      "answer": 1,
+      "explanation": "XGBoost, LightGBM, CatBoost and `HistGradientBoostingClassifier` are examples."
+    },
+    {
+      "id": "trees-and-ensembles-4",
+      "module": "ml-practice",
+      "lesson": "trees-and-ensembles",
+      "question": "Which models are usually most accurate on tabular data?",
+      "choices": ["Deep neural networks", "k-means", "Linear regression", "Gradient-boosted trees"],
+      "answer": 3,
+      "explanation": "They win many real-world tabular prediction tasks over deep learning."
+    },
+    {
+      "id": "trees-and-ensembles-5",
+      "module": "ml-practice",
+      "lesson": "trees-and-ensembles",
+      "question": "Why prefer permutation importance over impurity-based importance?",
+      "choices": [
+        "It is much faster to compute, because it uses training-set statistics",
+        "It can be computed without training any model, directly from the data",
+        "It is the scikit-learn default, so it needs no extra code to compute",
+        "It measures how much the validation score drops when a feature is shuffled"
+      ],
+      "answer": 3,
+      "explanation": "Impurity-based importance can be biased toward some feature types."
+    },
+    {
+      "id": "trees-and-ensembles-6",
+      "module": "ml-practice",
+      "lesson": "trees-and-ensembles",
+      "question": "How do you avoid overfitting when training gradient boosting?",
+      "choices": [
+        "Use early stopping on validation data",
+        "Train on the test set",
+        "Use as many trees as possible",
+        "Remove the learning rate"
+      ],
+      "answer": 0,
+      "explanation": "Number of trees, learning rate and depth are the key hyperparameters."
+    },
+    {
+      "id": "feature-engineering-and-pipelines-1",
+      "module": "ml-practice",
+      "lesson": "feature-engineering-and-pipelines",
+      "question": "Which encoding fits an unordered category like country?",
+      "choices": ["Standardization", "Ordinal encoding", "One-hot encoding", "Log transform"],
+      "answer": 2,
+      "explanation": "Ordinal encoding suits ordered categories like beginner, intermediate, advanced."
+    },
+    {
+      "id": "feature-engineering-and-pipelines-2",
+      "module": "ml-practice",
+      "lesson": "feature-engineering-and-pipelines",
+      "question": "What is train/serve skew?",
+      "choices": [
+        "Training on a GPU but serving on a CPU",
+        "Using different random seeds",
+        "Serving an older model",
+        "Transforming data differently in training and production"
+      ],
+      "answer": 3,
+      "explanation": "Bundling preprocessing and the model into one pipeline prevents it."
+    },
+    {
+      "id": "feature-engineering-and-pipelines-3",
+      "module": "ml-practice",
+      "lesson": "feature-engineering-and-pipelines",
+      "question": "Why does a scikit-learn Pipeline help prevent leakage in cross-validation?",
+      "choices": [
+        "Preprocessing is re-fit inside each fold, on that fold's training data",
+        "It shuffles the labels in each fold so the model can't memorize them",
+        "It turns off scaling during cross-validation so no statistics leak",
+        "It hides the test set from the model until the final evaluation step"
+      ],
+      "answer": 0,
+      "explanation": "The whole pipeline is fit and evaluated together."
+    },
+    {
+      "id": "feature-engineering-and-pipelines-4",
+      "module": "ml-practice",
+      "lesson": "feature-engineering-and-pipelines",
+      "question": "What does the lesson suggest adding when imputing missing values?",
+      "choices": ["A duplicate row", "A \"was missing\" flag", "Random noise", "Nothing else"],
+      "answer": 1,
+      "explanation": "Missingness itself can be informative."
+    },
+    {
+      "id": "feature-engineering-and-pipelines-5",
+      "module": "ml-practice",
+      "lesson": "feature-engineering-and-pipelines",
+      "question": "What should you record with every prediction a served model makes?",
+      "choices": [
+        "The user's password and session token",
+        "Nothing; predictions don't need to be logged",
+        "The model version and training data date",
+        "A full copy of the training set it learned from"
+      ],
+      "answer": 2,
+      "explanation": "It makes debugging later possible."
+    },
+    {
+      "id": "feature-engineering-and-pipelines-6",
+      "module": "ml-practice",
+      "lesson": "feature-engineering-and-pipelines",
+      "question": "Why monitor feature and prediction distributions in production?",
+      "choices": [
+        "Production data drifts from training data, signaling when to retrain",
+        "scikit-learn raises warnings unless distributions are logged in production",
+        "It helps compress the prediction logs so they take less storage space",
+        "It measures server CPU usage so the service can scale automatically"
+      ],
+      "answer": 0,
+      "explanation": "New countries, user behavior and upstream changes all cause drift."
+    },
+    {
+      "id": "unsupervised-learning-1",
+      "module": "beyond-supervised",
+      "lesson": "unsupervised-learning",
+      "question": "How does k-means work?",
+      "choices": [
+        "It finds the directions of greatest variance and projects the data onto them",
+        "It assigns points to the nearest center, then moves each center to their mean",
+        "It asks people to label a sample of points, then copies labels to neighbors",
+        "It builds a decision tree that splits points on the most informative feature"
+      ],
+      "answer": 1,
+      "explanation": "You choose k; the silhouette score and interpretability help."
+    },
+    {
+      "id": "unsupervised-learning-2",
+      "module": "beyond-supervised",
+      "lesson": "unsupervised-learning",
+      "question": "What makes clusters useful?",
+      "choices": [
+        "Meaning something for a decision",
+        "Having exactly four of them",
+        "Equal sizes",
+        "High silhouette score alone"
+      ],
+      "answer": 0,
+      "explanation": "Clustering is exploratory."
+    },
+    {
+      "id": "unsupervised-learning-3",
+      "module": "beyond-supervised",
+      "lesson": "unsupervised-learning",
+      "question": "What does PCA do?",
+      "choices": [
+        "Flags data points that are far from all others as likely anomalies",
+        "Groups points into clusters of any shape based on their local density",
+        "Assigns a label to each data point using a small set of labeled examples",
+        "Finds directions of greatest variance and projects data onto the top few"
+      ],
+      "answer": 3,
+      "explanation": "It is linear, fast, and good for compression and visualization."
+    },
+    {
+      "id": "unsupervised-learning-4",
+      "module": "beyond-supervised",
+      "lesson": "unsupervised-learning",
+      "question": "Which methods are used for nonlinear 2D visualization of embeddings?",
+      "choices": [
+        "k-means and DBSCAN",
+        "t-SNE and UMAP",
+        "PCA and Ridge",
+        "Lasso and IsolationForest"
+      ],
+      "answer": 1,
+      "explanation": "They keep similar points close together."
+    },
+    {
+      "id": "unsupervised-learning-5",
+      "module": "beyond-supervised",
+      "lesson": "unsupervised-learning",
+      "question": "Which algorithm finds clusters of arbitrary shape and marks noise points?",
+      "choices": ["k-means", "DBSCAN / HDBSCAN", "PCA", "Linear regression"],
+      "answer": 1,
+      "explanation": "k-means assumes roughly round clusters."
+    },
+    {
+      "id": "unsupervised-learning-6",
+      "module": "beyond-supervised",
+      "lesson": "unsupervised-learning",
+      "question": "What is a classic AI engineering use of unsupervised learning from the lesson?",
+      "choices": [
+        "Computing gradients for a supervised model without any labeled data",
+        "Training a large language model from scratch on unlabeled web text",
+        "Embedding user questions, reducing to 2D and clustering to find topics",
+        "Sorting search results alphabetically so users can scan them quickly"
+      ],
+      "answer": 2,
+      "explanation": "Clustering helps label topics users ask about most."
+    },
+    {
+      "id": "unsupervised-learning-7",
+      "module": "beyond-supervised",
+      "lesson": "unsupervised-learning",
+      "question": "Which algorithm does the lesson use for anomaly detection?",
+      "choices": ["IsolationForest", "LogisticRegression", "PCA", "KMeans"],
+      "answer": 0,
+      "explanation": "It isolates outliers with random splits."
+    }
+  ]
+}
