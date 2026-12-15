@@ -20,12 +20,12 @@
       "lesson": "linux-and-networking",
       "question": "What do the permissions `-rwxr-x---` mean?",
       "choices": [
-        "Owner can read, write and execute; group can read and execute; others have no access",
-        "Everyone can read and write",
-        "Only others can execute",
-        "The file is a directory"
+        "Owner: read only; group: read, write; others: read, write, execute",
+        "Everyone: read and write; only the owner can execute it",
+        "Owner: read, write, execute; group: read, execute; others: nothing",
+        "It is a directory that only others are allowed to enter"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The three triplets are owner, group, others."
     },
     {
@@ -80,12 +80,12 @@
       "lesson": "linux-and-networking",
       "question": "What does a reverse proxy like nginx or Caddy typically do?",
       "choices": [
+        "Replaces DNS for the domain it serves",
         "Terminates TLS and forwards requests to your app",
-        "Stores the database",
-        "Compiles your code",
-        "Replaces DNS"
+        "Compiles your code before each deploy",
+        "Stores the application's database files"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Load balancers spread traffic across servers; reverse proxies sit in front of apps."
     },
     {
@@ -94,10 +94,10 @@
       "lesson": "linux-and-networking",
       "question": "How should you log in to servers over SSH?",
       "choices": [
-        "With key-based authentication, and password login disabled",
-        "With a strong password",
-        "Through a web console only",
-        "As root with no password"
+        "With SSH keys, and password login disabled",
+        "As root, so you never need `sudo`",
+        "With a long, strong password for each user",
+        "Through the cloud provider's web console only"
       ],
       "answer": 0,
       "explanation": "Generate keys with `ssh-keygen -t ed25519`."
@@ -122,12 +122,12 @@
       "lesson": "containers-with-docker",
       "question": "Why copy `package*.json` and run `npm ci` before copying the rest of the source?",
       "choices": [
-        "To make the image smaller",
-        "npm requires it",
-        "To run tests",
-        "Layer caching: dependency installs are reused when only code changes"
+        "Layer caching: installs are reused when only code changes",
+        "So tests run before the source is copied",
+        "It makes the final image smaller",
+        "npm refuses to install without this order"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Docker reuses unchanged layers, so ordering steps from least to most frequently changed speeds up builds."
     },
     {
@@ -136,10 +136,10 @@
       "lesson": "containers-with-docker",
       "question": "What is the benefit of a multi-stage build?",
       "choices": [
-        "It runs multiple containers",
-        "You compile in one stage and copy only the output into a small final image",
-        "It builds for multiple CPUs",
-        "It enables Kubernetes"
+        "It runs several containers from one image",
+        "Build tools stay out of a small final image",
+        "It builds images for several CPU types",
+        "It is what enables Kubernetes support"
       ],
       "answer": 1,
       "explanation": "Build tools and dev dependencies stay out of the production image."
@@ -177,7 +177,12 @@
       "module": "runtime-environment",
       "lesson": "containers-with-docker",
       "question": "What belongs in `.dockerignore`?",
-      "choices": ["`package.json`", "`Dockerfile`", "`src/`", "`node_modules`, `.git` and `.env`"],
+      "choices": [
+        "The `src/` folder",
+        "The `Dockerfile` itself",
+        "`package.json` and `package-lock.json`",
+        "`node_modules`, `.git` and `.env`"
+      ],
       "answer": 3,
       "explanation": "Ignored files are not sent into the build context."
     },
@@ -187,12 +192,12 @@
       "lesson": "containers-with-docker",
       "question": "What does an orchestrator such as Kubernetes or Cloud Run do?",
       "choices": [
-        "Replaces Docker",
-        "Builds images",
-        "Restarts failed containers, scales them and rolls out new versions",
-        "Writes Dockerfiles"
+        "Replaces Docker as the image format",
+        "Restarts, scales and rolls out containers",
+        "Builds images from your source code",
+        "Writes Dockerfiles for your services"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Learn Docker first; orchestrators build on the same concepts."
     },
     {
@@ -201,12 +206,12 @@
       "lesson": "ci-cd-with-github-actions",
       "question": "What is continuous integration?",
       "choices": [
-        "Merging all branches daily without review",
-        "Deploying every Friday",
-        "Running tests manually before release",
-        "Automatically building and testing every push and pull request"
+        "Building and testing every push and PR automatically",
+        "Merging every branch daily without code review",
+        "Deploying to production every Friday afternoon",
+        "Running the tests by hand before each release"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Problems are found in minutes, not at release time."
     },
     {
@@ -229,12 +234,12 @@
       "lesson": "ci-cd-with-github-actions",
       "question": "What does `needs: test` on a deploy job do?",
       "choices": [
-        "Runs both jobs in parallel",
-        "Runs deploy only after the `test` job passes",
-        "Skips tests",
-        "Deploys the test environment"
+        "The deploy job skips the tests",
+        "It deploys the test environment",
+        "Both jobs run in parallel",
+        "Deploy runs only after `test` passes"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Jobs run in parallel by default; `needs` adds an ordering dependency."
     },
     {
@@ -243,12 +248,12 @@
       "lesson": "ci-cd-with-github-actions",
       "question": "Where should a deploy token used by a workflow be stored?",
       "choices": [
-        "In the YAML file",
-        "In a committed `.env`",
-        "In repository or environment secrets, referenced as `${{ secrets.DEPLOY_TOKEN }}`",
-        "In the README"
+        "In a `.env` file committed to the repo",
+        "In repository or environment secrets",
+        "In the workflow YAML file itself",
+        "In the README so the team can find it"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Secrets never go in the workflow file."
     },
     {
@@ -257,12 +262,12 @@
       "lesson": "ci-cd-with-github-actions",
       "question": "What does \"build once, deploy many\" mean?",
       "choices": [
-        "Build a new image for each environment",
-        "Build one image and promote the same image through staging and production",
-        "Build on the production server",
-        "Deploy only once per release"
+        "Promote one image through staging and production",
+        "Build the image on the production server",
+        "Build a fresh image for each environment",
+        "Deploy only once per release cycle"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Promoting the exact image you tested avoids differences between environments."
     },
     {
@@ -271,12 +276,12 @@
       "lesson": "ci-cd-with-github-actions",
       "question": "Why pin third-party actions to a version or commit SHA?",
       "choices": [
-        "GitHub requires it",
-        "To avoid unexpected or malicious changes in the action you run",
-        "It makes them faster",
-        "To enable caching"
+        "To avoid unexpected or malicious changes",
+        "GitHub refuses unpinned actions",
+        "Pinned actions run faster",
+        "Pinning turns on dependency caching"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Also grant workflows the minimum permissions they need."
     },
     {
@@ -285,10 +290,10 @@
       "lesson": "ci-cd-with-github-actions",
       "question": "What should you do with a red build that people ignore?",
       "choices": [
-        "Add more retries everywhere",
-        "Remove CI",
-        "Fix or quarantine the flaky tests quickly, because an ignored red build is worse than no build",
-        "Leave it; it is normal"
+        "Remove CI until it is reliable again",
+        "Add more automatic retries everywhere",
+        "Fix or quarantine flaky tests quickly",
+        "Leave it red; that is normal"
       ],
       "answer": 2,
       "explanation": "Reliable pipelines keep trust in CI."
@@ -299,12 +304,12 @@
       "lesson": "deploying-to-the-cloud",
       "question": "Where should a static React frontend be deployed?",
       "choices": [
-        "On a VM you manage",
-        "In a Lambda function",
-        "Inside the database",
-        "On a static host with a CDN, uploading the built `dist/` folder"
+        "A virtual machine you patch yourself",
+        "A Lambda function that renders each page",
+        "A static host with a CDN, serving `dist/`",
+        "Inside the database as binary blobs"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Static files are cheap and fast to serve from a CDN."
     },
     {
@@ -313,10 +318,10 @@
       "lesson": "deploying-to-the-cloud",
       "question": "Why must twelve-factor processes be stateless?",
       "choices": [
-        "Docker forbids writing files",
-        "Stateless apps use less CPU",
-        "It is required for HTTPS",
-        "The container's disk disappears on redeploy, so uploads and sessions must live elsewhere"
+        "Docker does not allow containers to write any files",
+        "HTTPS only works with stateless servers",
+        "Stateless apps use much less CPU than stateful ones",
+        "The container disk vanishes on redeploy, so state lives elsewhere"
       ],
       "answer": 3,
       "explanation": "Store uploads in object storage and sessions in a database or Redis."
@@ -327,12 +332,12 @@
       "lesson": "deploying-to-the-cloud",
       "question": "During a rolling deploy, what must be true of database migrations?",
       "choices": [
-        "They run first and stay backward compatible, so the old version of the app still works",
-        "They are not allowed",
-        "They must run after the new app is live",
-        "They must drop old columns immediately"
+        "Drop old columns immediately to save space",
+        "They are not allowed during a rolling deploy",
+        "Run first and stay backward compatible with the old app",
+        "Run after the new app is fully live"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Old and new app versions run side by side during rollout."
     },
     {
@@ -341,12 +346,12 @@
       "lesson": "deploying-to-the-cloud",
       "question": "What is the purpose of a `/health` endpoint?",
       "choices": [
-        "To collect metrics",
-        "So the platform only sends traffic to working instances",
-        "To show users the app version",
-        "To run migrations"
+        "To run database migrations on startup",
+        "To collect CPU and memory metrics",
+        "So traffic only goes to working instances",
+        "To show users the current app version"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Health checks let the platform detect and route around broken instances."
     },
     {
@@ -355,12 +360,12 @@
       "lesson": "deploying-to-the-cloud",
       "question": "Why define infrastructure as code with Terraform, Pulumi or CDK?",
       "choices": [
-        "Cloud consoles are deprecated",
-        "Clicking through consoles is not repeatable; code can be reviewed in pull requests",
+        "It always costs less to run",
+        "Cloud consoles are being deprecated",
         "It removes the need for secrets",
-        "It is cheaper"
+        "It is repeatable and reviewable in pull requests"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Infrastructure becomes versioned and reviewable."
     },
     {
@@ -383,12 +388,12 @@
       "lesson": "deploying-to-the-cloud",
       "question": "What do feature flags let you do?",
       "choices": [
-        "Avoid code review",
-        "Skip tests",
-        "Roll back databases",
-        "Ship code turned off, then enable it gradually"
+        "Merge code without any code review",
+        "Roll back database migrations instantly",
+        "Ship code turned off, then enable it gradually",
+        "Skip tests for experimental features"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Flags separate deploying code from releasing features."
     },
     {
@@ -411,10 +416,10 @@
       "lesson": "observability",
       "question": "Why log JSON instead of free text?",
       "choices": [
-        "Free text is not allowed",
-        "It is smaller",
-        "Structured logs can be searched and aggregated by field",
-        "JSON logs are encrypted"
+        "JSON logs are encrypted by default",
+        "Free-text logs are not allowed in production",
+        "Logs can be searched and aggregated by field",
+        "JSON logs are always smaller on disk"
       ],
       "answer": 2,
       "explanation": "Include a request ID in every line so you can follow one request."
@@ -425,10 +430,10 @@
       "lesson": "observability",
       "question": "Which latency measure does the lesson recommend tracking?",
       "choices": [
-        "Percentiles such as p50, p95 and p99",
-        "Only the maximum",
-        "Only the average",
-        "The minimum"
+        "Percentiles such as p95 and p99",
+        "Only the average latency",
+        "Only the minimum latency",
+        "Only the maximum latency"
       ],
       "answer": 0,
       "explanation": "Averages hide slow outliers that real users feel."
@@ -448,12 +453,12 @@
       "lesson": "observability",
       "question": "What is OpenTelemetry?",
       "choices": [
-        "A vendor-neutral standard for traces, metrics and logs",
         "A paid monitoring product",
-        "A logging library for Python only",
-        "A dashboard tool"
+        "A dashboard tool for metrics",
+        "A vendor-neutral standard for telemetry",
+        "A Python-only logging library"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Instrument once and send data to any backend."
     },
     {
@@ -462,10 +467,10 @@
       "lesson": "observability",
       "question": "What should alerts be based on?",
       "choices": [
-        "Every log line at `warn`",
-        "Deploy events",
-        "Every CPU spike",
-        "Symptoms users feel, such as an elevated error rate, with a linked runbook"
+        "Every log line at `warn` level",
+        "Every deploy and config change",
+        "Every spike in CPU usage",
+        "Symptoms users feel, with a runbook"
       ],
       "answer": 3,
       "explanation": "Alerts must be actionable; SLOs help decide what is worth waking someone."
@@ -476,12 +481,12 @@
       "lesson": "observability",
       "question": "What is a blameless postmortem?",
       "choices": [
-        "A legal document",
-        "A write-up of what happened, why, and what will prevent it, without blaming individuals",
         "A report naming who caused the incident",
-        "A deleted incident record"
+        "An incident record that is deleted afterwards",
+        "What happened and how to prevent it, without blame",
+        "A legal document for the company's lawyers"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Blamelessness encourages honest analysis and real fixes."
     },
     {
@@ -489,8 +494,13 @@
       "module": "operations",
       "lesson": "observability",
       "question": "Which data must never appear in logs?",
-      "choices": ["Secrets, passwords and tokens", "Request IDs", "Durations", "Course slugs"],
-      "answer": 0,
+      "choices": [
+        "Request durations in milliseconds",
+        "Secrets, passwords and tokens",
+        "Course slugs and lesson slugs",
+        "Request IDs and trace IDs"
+      ],
+      "answer": 1,
       "explanation": "Also avoid unnecessary personal data."
     },
     {
@@ -508,10 +518,10 @@
       "lesson": "security-essentials",
       "question": "An API key was committed to Git. What must you do?",
       "choices": [
-        "Delete the commit",
-        "Make the repository private",
-        "Add the file to `.gitignore`",
-        "Rotate the key, since deleting the commit is not enough"
+        "Delete the commit and force-push the branch",
+        "Add the file to `.gitignore` from now on",
+        "Make the repository private right away",
+        "Rotate the key; deleting the commit is not enough"
       ],
       "answer": 3,
       "explanation": "Bots find exposed keys within minutes; assume it is compromised."
@@ -522,12 +532,12 @@
       "lesson": "security-essentials",
       "question": "What is server-side request forgery (SSRF)?",
       "choices": [
-        "Injecting SQL into a request",
-        "Forging a user's login cookie",
-        "Tricking your server into fetching internal URLs through a user-supplied URL",
+        "Injecting SQL through a request parameter",
+        "Tricking your server into fetching internal URLs",
+        "Forging a user's session cookie",
         "Overloading a server with requests"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Allowlist destinations and block private IP ranges, including for AI agents with web-fetch tools."
     },
     {
@@ -536,10 +546,10 @@
       "lesson": "security-essentials",
       "question": "Why are AI-suggested package names a supply-chain risk?",
       "choices": [
-        "AI tools install packages automatically",
-        "Assistants sometimes suggest packages that do not exist, and attackers register those names",
-        "AI packages are always outdated",
-        "Package managers block AI suggestions"
+        "Package managers block AI-suggested names",
+        "Attackers register package names that AI tools invent",
+        "AI tools install packages without asking you",
+        "AI-suggested packages are always outdated"
       ],
       "answer": 1,
       "explanation": "Verify that a package exists and is well maintained before installing it."
@@ -550,12 +560,12 @@
       "lesson": "security-essentials",
       "question": "How does React help with XSS by default?",
       "choices": [
-        "It blocks all scripts",
-        "It disables JavaScript in user browsers",
-        "It sanitizes the database",
-        "It escapes output, unless you use `dangerouslySetInnerHTML`"
+        "It escapes output unless you bypass it",
+        "It disables JavaScript for untrusted users",
+        "It blocks every `<script>` tag on the page",
+        "It sanitizes data before it reaches the database"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Avoid `innerHTML` and `dangerouslySetInnerHTML` with untrusted data."
     },
     {
@@ -564,12 +574,12 @@
       "lesson": "security-essentials",
       "question": "What does the principle of least privilege say?",
       "choices": [
-        "Give admins every permission",
-        "Every user, service, key and job should have only the permissions it needs",
-        "Use one shared account for simplicity",
-        "Remove all permissions from users"
+        "Everyone and everything gets only the permissions it needs",
+        "One shared account keeps permissions simple",
+        "Admins get every permission, so nothing is blocked",
+        "Users get no permissions at all by default, forever"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "When something is compromised, least privilege limits the damage."
     },
     {
@@ -578,12 +588,12 @@
       "lesson": "security-essentials",
       "question": "Which is an example of security misconfiguration?",
       "choices": [
-        "Argon2id password hashing",
-        "Parameterized queries",
-        "Permissive CORS (`*` with credentials) or a public storage bucket",
-        "Rate-limited logins"
+        "Permissive CORS or a public storage bucket",
+        "Hashing passwords with Argon2id",
+        "Using parameterized SQL queries",
+        "Rate-limiting login attempts"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Secure defaults and reviewed configuration prevent these."
     }
   ]

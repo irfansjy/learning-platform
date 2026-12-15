@@ -6,12 +6,12 @@
       "lesson": "node-runtime",
       "question": "What does Node.js give JavaScript that the browser does not?",
       "choices": [
-        "Access to files, the network, processes and environment variables",
-        "A different language syntax",
-        "The DOM",
-        "Multiple threads for all code by default"
+        "Multiple threads that run all your code in parallel",
+        "A different language syntax designed for servers",
+        "The DOM, rendered without a visible window",
+        "Access to files, the network, processes and env variables"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Node uses the same V8 engine as Chrome, but replaces the DOM with server-side APIs."
     },
     {
@@ -29,12 +29,12 @@
       "lesson": "node-runtime",
       "question": "What is the difference between `dependencies` and `devDependencies`?",
       "choices": [
-        "`devDependencies` are installed globally",
-        "There is none",
-        "`dependencies` are needed at runtime; `devDependencies` only during development",
-        "`dependencies` are optional"
+        "`dependencies` are optional; `devDependencies` are always installed",
+        "`dependencies` are needed at runtime; `devDependencies` only to develop",
+        "`devDependencies` install globally; `dependencies` install per project",
+        "There is no difference; they are aliases for the same list"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Tools like TypeScript and type packages belong in `devDependencies`."
     },
     {
@@ -43,10 +43,10 @@
       "lesson": "node-runtime",
       "question": "Why is Node good at handling many concurrent connections?",
       "choices": [
-        "It caches every response",
-        "It runs JavaScript on one thread and hands slow I/O to the system, queuing callbacks when it finishes",
-        "It uses a compiled language",
-        "It creates a thread per request"
+        "It creates a new operating system thread for every request",
+        "One thread runs JavaScript while slow I/O is handed off to the system",
+        "It caches every response so most requests never reach your code",
+        "It compiles JavaScript to machine code before the server starts"
       ],
       "answer": 1,
       "explanation": "Requests that mostly wait on I/O can be interleaved efficiently."
@@ -57,12 +57,12 @@
       "lesson": "node-runtime",
       "question": "Why is `readFileSync` a bad idea in a server request handler?",
       "choices": [
-        "It cannot read JSON",
-        "It only works on Windows",
-        "It blocks the whole process, so no other requests are served until it finishes",
-        "It is deprecated"
+        "It only works on Windows file systems",
+        "It was removed from recent Node versions",
+        "It cannot read JSON files, only plain text",
+        "It blocks the whole process until the file is read"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Use `await readFile(...)` from `node:fs/promises` instead."
     },
     {
@@ -71,12 +71,12 @@
       "lesson": "node-runtime",
       "question": "Where should CPU-heavy computation go in a Node service?",
       "choices": [
-        "In the request handler",
-        "In a `setTimeout`",
-        "In worker threads, a separate service or a background job queue",
-        "In middleware"
+        "Directly in the request handler that needs it",
+        "Inside a `setTimeout` so it runs later",
+        "In middleware that runs before every route",
+        "Worker threads, a separate service or a job queue"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Synchronous CPU work blocks everyone on the event loop."
     },
     {
@@ -122,12 +122,12 @@
       "lesson": "building-an-http-api",
       "question": "What is middleware in Express?",
       "choices": [
-        "A type of route parameter",
-        "A database driver",
-        "The HTML template engine",
-        "Functions that run in order for each request and can modify it, end the response, or call `next()`"
+        "The database driver that sits between Express and PostgreSQL",
+        "The template engine that turns data into HTML pages",
+        "Functions run in order per request that can respond or call `next()`",
+        "A special kind of route parameter parsed from the URL path"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Logging, authentication, parsing and error handling are all middleware."
     },
     {
@@ -136,10 +136,10 @@
       "lesson": "building-an-http-api",
       "question": "Why is `req.body as Course` flagged as unsafe in the first version of the API?",
       "choices": [
-        "The cast does nothing at runtime, so invalid data is accepted",
-        "Express cannot parse JSON",
-        "It makes the request slower",
-        "`as` is not valid TypeScript"
+        "The cast does nothing at runtime, so bad data gets in",
+        "Express cannot parse JSON request bodies",
+        "Casting makes every request noticeably slower",
+        "`as` is not valid syntax in TypeScript files"
       ],
       "answer": 0,
       "explanation": "TypeScript types vanish at runtime. The validation lesson fixes this with Zod."
@@ -150,12 +150,12 @@
       "lesson": "building-an-http-api",
       "question": "In the suggested project layout, where does business logic belong?",
       "choices": [
-        "In `server.ts`",
-        "In `db/`",
-        "In `services/`, with no HTTP concerns",
-        "In route handlers"
+        "In `server.ts`, next to `app.listen`",
+        "In route handlers, next to `res.json`",
+        "In `db/`, alongside the SQL queries",
+        "In `services/`, free of HTTP concerns"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Routes handle HTTP; services hold logic you can test without HTTP; `db/` handles data access."
     },
     {
@@ -164,12 +164,12 @@
       "lesson": "building-an-http-api",
       "question": "How does the API pick its port?",
       "choices": [
-        "`Number(process.env.PORT ?? 3000)`",
-        "It picks a random port",
-        "From `package.json`",
-        "It is hard-coded to 80"
+        "From the `port` field in `package.json`",
+        "From `process.env.PORT`, defaulting to 3000",
+        "It is hard-coded to port 80",
+        "It picks a random free port on startup"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Configuration comes from the environment, with a sensible default."
     },
     {
@@ -210,12 +210,12 @@
       "lesson": "rest-api-design",
       "question": "Why prefer cursor pagination over offset pagination on large, changing tables?",
       "choices": [
-        "It does not need an index",
-        "It returns more items",
-        "It stays fast and does not skip or repeat items when data changes",
-        "It is simpler to implement"
+        "It is simpler to implement than offset pagination",
+        "It returns more items per page than offsets do",
+        "It works without any index on the sorted column",
+        "It stays fast and does not skip or repeat items as data changes"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Offsets slow down on deep pages and shift when rows are inserted or deleted."
     },
     {
@@ -238,12 +238,12 @@
       "lesson": "rest-api-design",
       "question": "What does an `Idempotency-Key` header allow?",
       "choices": [
-        "Skipping authentication",
-        "Versioning the API",
-        "Caching GET responses",
-        "Clients can safely retry a critical `POST`, such as a payment, after a network failure"
+        "Caching `GET` responses at the CDN",
+        "Safe retries of a critical `POST`, like a payment",
+        "Choosing which API version handles the request",
+        "Skipping authentication for trusted clients"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The server recognizes a repeated key and returns the original result instead of creating a duplicate."
     },
     {
@@ -252,10 +252,10 @@
       "lesson": "rest-api-design",
       "question": "How should you evolve a public API without breaking clients?",
       "choices": [
-        "Version it and add fields rather than renaming or removing them",
-        "Rename fields freely",
-        "Remove old endpoints immediately",
-        "Change status codes as needed"
+        "Version it, and add fields instead of renaming or removing them",
+        "Remove old endpoints as soon as new ones exist",
+        "Rename fields whenever a clearer name comes along",
+        "Change status codes as needed between releases"
       ],
       "answer": 0,
       "explanation": "Version in the path or a header, and document with OpenAPI."
@@ -294,10 +294,10 @@
       "lesson": "validation-and-errors",
       "question": "What does `CreateCourse.safeParse(req.body)` return?",
       "choices": [
-        "The parsed data or throws",
-        "A boolean",
-        "A Promise",
-        "An object with `success`, and either `data` or `error`"
+        "A boolean that is true when the body is valid",
+        "A Promise that resolves to the parsed data",
+        "The parsed data, or it throws a `ZodError`",
+        "An object with `success` and either `data` or `error`"
       ],
       "answer": 3,
       "explanation": "`safeParse` does not throw, so the handler can return a 400 with the issues."
@@ -308,12 +308,12 @@
       "lesson": "validation-and-errors",
       "question": "What is a benefit of defining the validation schema with Zod?",
       "choices": [
-        "It replaces authentication",
-        "The same schema can be shared with the frontend form, and `z.infer` gives the TypeScript type",
-        "It makes the database faster",
-        "It removes the need for error handling"
+        "Zod removes the need for any error handling",
+        "Zod schemas make database queries run faster",
+        "Validation with Zod replaces the need for authentication",
+        "One schema serves the form and the API, and `z.infer` gives the type"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Client and server agree on the rules."
     },
     {
@@ -322,10 +322,10 @@
       "lesson": "validation-and-errors",
       "question": "How does Express 5 handle an error thrown in an async handler?",
       "choices": [
-        "It retries the request",
-        "It returns 200",
-        "It forwards the error to error-handling middleware registered last",
-        "It crashes the process"
+        "It crashes the Node.js process",
+        "It responds with 200 and an empty body",
+        "It forwards it to error-handling middleware registered last",
+        "It retries the request with the same body"
       ],
       "answer": 2,
       "explanation": "Error-handling middleware has four parameters `(err, req, res, next)`."
@@ -350,10 +350,10 @@
       "lesson": "validation-and-errors",
       "question": "Why validate environment variables at startup?",
       "choices": [
-        "To encrypt them",
-        "Because `process.env` is read-only",
-        "To make startup faster",
-        "So a missing setting crashes immediately with a clear message instead of failing on the first request at 3 a.m."
+        "To make the server start faster",
+        "So the values are encrypted before use",
+        "Because `process.env` cannot be read later",
+        "A missing setting fails at startup with a clear message"
       ],
       "answer": 3,
       "explanation": "Fail fast on configuration."
@@ -364,10 +364,10 @@
       "lesson": "persistence-with-postgres",
       "question": "Why does the code use `$1`, `$2` placeholders in `pool.query`?",
       "choices": [
-        "They are parameters, which protect against SQL injection",
-        "For readability only",
+        "They are parameters, which prevent SQL injection",
         "They make the query run in parallel",
-        "They are required for `SELECT *`"
+        "They make the SQL easier to read, nothing more",
+        "PostgreSQL requires them for `SELECT *`"
       ],
       "answer": 0,
       "explanation": "Never build SQL by string concatenation."
@@ -378,12 +378,12 @@
       "lesson": "persistence-with-postgres",
       "question": "What does PostgreSQL error code `23505` mean in the lesson?",
       "choices": [
-        "Deadlock",
-        "Unique violation, mapped to a 409 conflict",
-        "Syntax error",
-        "Connection refused"
+        "Syntax error (mapped to 500)",
+        "Deadlock detected (mapped to 503)",
+        "Connection refused (mapped to 502)",
+        "Unique violation (mapped to 409)"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Map constraint violations to meaningful API errors."
     },
     {
@@ -392,12 +392,12 @@
       "lesson": "persistence-with-postgres",
       "question": "In the transaction example, what must always happen in the `finally` block?",
       "choices": [
-        "`pool.end()`",
-        "`client.release()`, returning the connection to the pool",
-        "`ROLLBACK`",
-        "`COMMIT`"
+        "`pool.end()`, closing every connection",
+        "`ROLLBACK`, undoing the transaction",
+        "`client.release()`, returning the connection",
+        "`COMMIT`, saving the transaction"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Otherwise the pool leaks connections. `ROLLBACK` happens in `catch`."
     },
     {
@@ -406,10 +406,10 @@
       "lesson": "persistence-with-postgres",
       "question": "Where should `DATABASE_URL` with the password live during local development?",
       "choices": [
-        "In `package.json`",
-        "In the migration file",
+        "In the first migration file",
+        "Hard-coded in `src/db/pool.ts`",
         "In a `.env` file listed in `.gitignore`",
-        "In `src/db/pool.ts`"
+        "In `package.json` under a `config` key"
       ],
       "answer": 2,
       "explanation": "Secrets stay out of Git."
@@ -420,12 +420,12 @@
       "lesson": "persistence-with-postgres",
       "question": "What is the main benefit of a typed query builder such as Drizzle or Kysely?",
       "choices": [
-        "It makes queries faster",
-        "It removes the need for SQL knowledge",
-        "Types are inferred from the schema, so a renamed column becomes a compile error",
-        "It runs migrations automatically in production"
+        "Migrations run automatically in production",
+        "Queries run faster than hand-written SQL",
+        "You no longer need to know any SQL",
+        "Types come from the schema, so a renamed column fails to compile"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "You should still read the SQL it generates for important queries."
     },
     {
@@ -434,12 +434,12 @@
       "lesson": "persistence-with-postgres",
       "question": "What does `RETURNING *` do at the end of an `INSERT`?",
       "choices": [
-        "Returns the inserted row, including generated columns like `id`",
-        "Inserts the row twice",
-        "Returns all rows in the table",
-        "Rolls back the insert"
+        "Returns every row in the table",
+        "Returns the inserted row, including its new `id`",
+        "Inserts the row twice for safety",
+        "Rolls back the insert if it fails"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "It saves a second query to read what was just created."
     },
     {
@@ -462,12 +462,12 @@
       "lesson": "authentication-and-authorization",
       "question": "How should passwords be stored?",
       "choices": [
-        "In plain text in a separate table",
-        "Hashed with a slow, salted algorithm such as Argon2id or bcrypt",
-        "Hashed with SHA-256",
-        "Encrypted with AES"
+        "Hashed once with fast SHA-256",
+        "Encrypted with AES using a server key",
+        "In plain text in a separate locked table",
+        "With a slow, salted hash such as Argon2id"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Fast hashes are easy to brute-force. Avoiding passwords altogether (OAuth, passkeys) is even better."
     },
     {
@@ -476,12 +476,12 @@
       "lesson": "authentication-and-authorization",
       "question": "What does the `httpOnly` cookie flag do?",
       "choices": [
-        "Sends the cookie over HTTP only, not HTTPS",
-        "Prevents JavaScript from reading the cookie, limiting XSS damage",
-        "Makes the cookie expire on close",
-        "Encrypts the cookie"
+        "Stops JavaScript reading the cookie, limiting XSS damage",
+        "Encrypts the cookie's value before sending it",
+        "Makes the cookie expire when the browser closes",
+        "Sends the cookie only over HTTP, never over HTTPS"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "`secure` limits it to HTTPS and `sameSite` limits cross-site request forgery."
     },
     {
@@ -490,12 +490,12 @@
       "lesson": "authentication-and-authorization",
       "question": "What is a drawback of JWTs compared with session cookies?",
       "choices": [
-        "They only work in browsers",
-        "They cannot hold a user ID",
-        "They are hard to revoke before they expire, so they should be short-lived",
-        "They require a database lookup on every request"
+        "They cannot carry a user ID",
+        "They are hard to revoke before they expire",
+        "They need a database lookup on every request",
+        "They only work in web browsers"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Sessions can be deleted server-side; signed tokens stay valid until expiry."
     },
     {
@@ -504,10 +504,10 @@
       "lesson": "authentication-and-authorization",
       "question": "What is broken object-level authorization?",
       "choices": [
-        "An endpoint that loads a record by ID without checking it belongs to the caller",
-        "A login page with no rate limit",
-        "Missing HTTPS",
-        "A weak password policy"
+        "Loading a record by ID without checking the caller owns it",
+        "Allowing short, weak passwords at sign-up",
+        "A login page that has no rate limit on attempts",
+        "Serving the API over HTTP instead of HTTPS"
       ],
       "answer": 0,
       "explanation": "It is the most common real-world API vulnerability. Test for it explicitly."
@@ -518,12 +518,12 @@
       "lesson": "authentication-and-authorization",
       "question": "Why does the enrollment endpoint return 404 instead of 403 when the user does not own it?",
       "choices": [
-        "Express cannot send 403",
-        "404 is faster",
-        "To avoid revealing that the resource exists",
-        "403 is deprecated"
+        "To avoid revealing that the record exists",
+        "The 403 status code is deprecated",
+        "Express cannot send a 403 status",
+        "A 404 response is faster to send"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Returning 404 hides the existence of other users' records."
     },
     {
@@ -532,10 +532,10 @@
       "lesson": "authentication-and-authorization",
       "question": "Why use a generic message like \"email or password is incorrect\"?",
       "choices": [
-        "It avoids revealing which emails are registered",
-        "It is shorter",
-        "It is required by OAuth",
-        "It improves SEO"
+        "It does not reveal which emails are registered",
+        "It is shorter than a specific message",
+        "OAuth requires this exact wording",
+        "It improves the page's search ranking"
       ],
       "answer": 0,
       "explanation": "Specific messages let attackers enumerate accounts."
@@ -546,12 +546,12 @@
       "lesson": "background-jobs-and-caching",
       "question": "Why send a welcome email from a background job instead of inside the request?",
       "choices": [
-        "Emails cannot be sent from Express",
-        "Slow or unreliable work should not delay the response; a worker handles it separately",
-        "It avoids the need for retries",
-        "Background jobs are free"
+        "Slow, unreliable work should not delay the response",
+        "Background jobs cost nothing to run",
+        "Background jobs never need retries",
+        "Express is not able to send emails directly"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The handler enqueues the job and responds immediately."
     },
     {
@@ -560,12 +560,12 @@
       "lesson": "background-jobs-and-caching",
       "question": "Why must background jobs be idempotent?",
       "choices": [
-        "Jobs may run more than once after a retry, so running twice must be harmless",
-        "Queues delete jobs after one attempt",
-        "It makes jobs faster",
-        "Workers cannot read the database"
+        "Workers are not allowed to read the database",
+        "A retry may run a job twice, so twice must be harmless",
+        "Queues delete every job after its first attempt",
+        "Idempotent jobs run faster than other jobs"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Check \"already sent\" before sending."
     },
     {
@@ -574,12 +574,12 @@
       "lesson": "background-jobs-and-caching",
       "question": "Why pass IDs rather than whole objects into a job?",
       "choices": [
-        "Queues only accept numbers",
-        "So the worker loads fresh data and job payloads stay small",
-        "Objects cannot be serialized",
-        "IDs are encrypted"
+        "IDs are encrypted automatically by the queue",
+        "Objects cannot be serialized to JSON",
+        "Queues can only store numbers in a payload",
+        "The worker loads fresh data and payloads stay small"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The data may change between enqueue and processing."
     },
     {
@@ -588,12 +588,12 @@
       "lesson": "background-jobs-and-caching",
       "question": "In the cache-aside pattern, what happens on a cache miss?",
       "choices": [
-        "Load from the database, store the result in the cache with an expiry, and return it",
-        "The request fails",
-        "Return `null`",
-        "Wait for the cache to fill"
+        "Fail the request and let the client retry later",
+        "Load from the database, cache it with an expiry, return it",
+        "Return `null` until a background job fills the cache",
+        "Block until another request fills the cache"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "On update, delete the cache key to invalidate it."
     },
     {
@@ -602,12 +602,12 @@
       "lesson": "background-jobs-and-caching",
       "question": "What is a risk of caching per-user private data under a shared key?",
       "choices": [
-        "Slower reads",
-        "One user can be served another user's private data",
-        "The cache never expires",
-        "Higher memory use"
+        "One user can see another user's private data",
+        "Reads become slower for every user",
+        "The cache uses more memory",
+        "The cache entry never expires"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Every cache can serve stale or wrong data; key design matters."
     },
     {
@@ -616,12 +616,12 @@
       "lesson": "background-jobs-and-caching",
       "question": "How should a rate-limited API respond?",
       "choices": [
-        "503 with a stack trace",
-        "400 with no headers",
-        "429 Too Many Requests with a `Retry-After` header",
-        "500"
+        "500 with a generic error message",
+        "503 with a stack trace in the body",
+        "400 with no headers at all",
+        "429 with a `Retry-After` header"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Rate limiting protects your API and your bill, especially for endpoints that call paid LLM APIs."
     },
     {
@@ -630,10 +630,10 @@
       "lesson": "background-jobs-and-caching",
       "question": "Which alternative to Redis-backed queues does the lesson mention?",
       "choices": [
-        "Storing jobs in `localStorage`",
-        "PostgreSQL-backed queues such as pg-boss or Graphile Worker",
-        "Cron jobs in the browser",
-        "WebSockets"
+        "WebSockets that push jobs to clients",
+        "PostgreSQL-backed queues like pg-boss",
+        "Cron jobs that run inside the browser",
+        "Jobs stored in the browser's `localStorage`"
       ],
       "answer": 1,
       "explanation": "They avoid running Redis. Managed queues like AWS SQS are another option."

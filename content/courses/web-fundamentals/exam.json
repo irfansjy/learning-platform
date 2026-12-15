@@ -6,12 +6,12 @@
       "lesson": "http-and-the-web",
       "question": "When you visit a URL, what happens first?",
       "choices": [
-        "The browser downloads CSS",
-        "A DNS lookup finds the IP address for the host name",
-        "The server sends a 200 response",
-        "The browser renders the HTML"
+        "The browser parses and renders the HTML",
+        "The browser requests the page's CSS files",
+        "The server sends a 200 OK response",
+        "A DNS lookup finds the server's IP address"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The order is DNS lookup, TCP connection and TLS handshake, HTTP request, HTTP response, then rendering."
     },
     {
@@ -20,10 +20,10 @@
       "lesson": "http-and-the-web",
       "question": "What does the TLS handshake provide in HTTPS?",
       "choices": [
-        "Faster page loads through compression",
-        "The IP address of the server",
-        "Caching of static files",
-        "Encrypted traffic, with the server proving its identity using a certificate"
+        "Caching of static files close to the user",
+        "Compression that makes pages load faster",
+        "The IP address of the server for the host name",
+        "Encryption, and proof of the server's identity"
       ],
       "answer": 3,
       "explanation": "TLS is the \"s\" in https: it encrypts traffic and authenticates the server."
@@ -61,12 +61,12 @@
       "lesson": "http-and-the-web",
       "question": "What does it mean that HTTP is stateless?",
       "choices": [
-        "Only GET requests are allowed",
-        "Each request stands alone, so logins work by sending a cookie or token with every request",
-        "Servers cannot store data",
-        "Responses never include headers"
+        "Each request stands alone; clients resend a cookie or token",
+        "Only GET requests are allowed over plain HTTP",
+        "Responses never include headers, only a body",
+        "Servers cannot store any data between deploys"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The server does not remember previous requests by itself; clients resend identity with each request."
     },
     {
@@ -75,12 +75,12 @@
       "lesson": "http-and-the-web",
       "question": "What is the difference between 401 and 403?",
       "choices": [
-        "They are identical",
-        "401 means not authenticated; 403 means authenticated but not allowed",
-        "401 is a server error; 403 is a client error",
-        "401 means not found; 403 means rate-limited"
+        "401 means not found; 403 means rate limited",
+        "They mean the same thing and are interchangeable",
+        "401 is not authenticated; 403 is authenticated but not allowed",
+        "401 is a server error; 403 is a client error"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Both are 4xx client errors. 401 Unauthorized asks for credentials; 403 Forbidden refuses access even with them."
     },
     {
@@ -117,12 +117,12 @@
       "lesson": "html-essentials",
       "question": "Why use a `<button>` instead of a clickable `<div>`?",
       "choices": [
-        "`<div>` elements cannot have click handlers",
-        "Buttons load faster",
-        "A real button is keyboard-focusable, announced correctly by screen readers, and works with Enter and Space",
-        "`<div>` cannot be styled"
+        "It is keyboard-focusable and announced correctly by screen readers",
+        "A `<div>` cannot be styled to look like a button",
+        "A `<div>` cannot have a click handler attached in JavaScript",
+        "Buttons load faster because browsers cache them"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Native elements give you accessibility for free; a `<div>` needs all of it added by hand."
     },
     {
@@ -144,7 +144,12 @@
       "module": "how-the-web-works",
       "lesson": "html-essentials",
       "question": "What should the `alt` text of a purely decorative image be?",
-      "choices": ["An empty string, `alt=\"\"`", "Omitted entirely", "\"image\"", "The file name"],
+      "choices": [
+        "An empty string, `alt=\"\"`",
+        "Leave the attribute out entirely",
+        "The image's file name",
+        "The word \"image\""
+      ],
       "answer": 0,
       "explanation": "Meaningful images need descriptive alt text; decorative ones use `alt=\"\"` so screen readers skip them."
     },
@@ -154,10 +159,10 @@
       "lesson": "html-essentials",
       "question": "Why use `<input type=\"email\">` rather than `type=\"text\"` for an email field?",
       "choices": [
-        "It sends a confirmation email",
-        "It gives built-in validation and a better mobile keyboard",
-        "It encrypts the email",
-        "It is required by HTTP"
+        "It encrypts the address before submitting",
+        "Built-in validation and a better mobile keyboard",
+        "HTTP requires typed inputs for form posts",
+        "It sends a confirmation email to the address"
       ],
       "answer": 1,
       "explanation": "Specific input types add validation and appropriate on-screen keyboards for free."
@@ -168,10 +173,10 @@
       "lesson": "html-essentials",
       "question": "Which practice does the lesson recommend for headings?",
       "choices": [
-        "Use `<div class=\"heading\">`",
-        "Use proper heading levels (`h1` to `h6`) in order",
-        "Use only `h1`",
-        "Pick heading levels by font size"
+        "Use `<div class=\"heading\">` for flexibility",
+        "Use heading levels in order, `h1` to `h6`",
+        "Use only `h1` so every heading stands out",
+        "Choose heading levels by the font size you want"
       ],
       "answer": 1,
       "explanation": "Ordered headings form an outline that screen readers and search engines rely on."
@@ -182,12 +187,12 @@
       "lesson": "css-essentials",
       "question": "Two rules set the color of the same element: `.card p` and `#intro`. Which usually wins?",
       "choices": [
-        "`#intro`, because id selectors are more specific than class selectors",
         "`.card p`, because it has two parts",
+        "`#intro`, because ids are more specific",
         "Neither; the browser default applies",
-        "Whichever appears first"
+        "Whichever rule appears first in the file"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Specificity: id beats class beats element. Among equal specificity, the later rule wins."
     },
     {
@@ -196,10 +201,10 @@
       "lesson": "css-essentials",
       "question": "What does `box-sizing: border-box` change?",
       "choices": [
-        "An element's width includes its padding and border",
-        "It disables margins",
-        "It removes all borders",
-        "It adds a border to every box"
+        "Width includes padding and border",
+        "It adds a default border to every box",
+        "It disables margins on the element",
+        "It removes all borders from the element"
       ],
       "answer": 0,
       "explanation": "It makes sizes behave intuitively, which is why the lesson suggests adding it to every project."
@@ -252,10 +257,10 @@
       "lesson": "css-essentials",
       "question": "What does \"mobile first\" mean in responsive CSS?",
       "choices": [
-        "Hide everything on desktop",
-        "Write base styles for small screens, then add `min-width` media queries for larger ones",
-        "Build a separate mobile site",
-        "Use only `px` units"
+        "A separate mobile website on its own subdomain",
+        "Base styles for small screens, then `min-width` queries",
+        "Hiding most content on desktop screens",
+        "Using only `px` units so sizes stay fixed"
       ],
       "answer": 1,
       "explanation": "Start small and progressively enhance with media queries."
@@ -266,10 +271,10 @@
       "lesson": "css-essentials",
       "question": "What does `var(--color-primary)` refer to?",
       "choices": [
-        "A JavaScript variable",
-        "A Sass variable",
-        "A CSS custom property defined elsewhere, for example on `:root`",
-        "A browser default color"
+        "A Sass variable compiled at build time",
+        "A JavaScript variable read by the stylesheet",
+        "A CSS custom property, for example set on `:root`",
+        "A browser default color named `primary`"
       ],
       "answer": 2,
       "explanation": "Custom properties keep values like colors and radii consistent across a design."
@@ -297,8 +302,8 @@
       "module": "javascript",
       "lesson": "javascript-basics",
       "question": "Unlike Python, which value is truthy in JavaScript?",
-      "choices": ["`null`", "`0`", "`[]` (an empty array)", "`''`"],
-      "answer": 2,
+      "choices": ["`0`", "`''` (an empty string)", "`null`", "`[]` (an empty array)"],
+      "answer": 3,
       "explanation": "Empty arrays are truthy in JavaScript but falsy in Python."
     },
     {
@@ -307,12 +312,12 @@
       "lesson": "javascript-basics",
       "question": "What does `lessons.reduce((sum, l) => sum + l.minutes, 0)` compute?",
       "choices": [
+        "The number of lessons in the array",
         "The total minutes across all lessons",
-        "The longest lesson",
-        "A list of minutes",
-        "The number of lessons"
+        "A new array of each lesson's minutes",
+        "The minutes of the longest lesson"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "`reduce` folds the array into one value, starting from `0`."
     },
     {
@@ -321,12 +326,12 @@
       "lesson": "javascript-basics",
       "question": "What does `{ ...lessons[0], minutes: 18 }` create?",
       "choices": [
-        "A syntax error",
-        "It mutates `lessons[0]`",
-        "A new object copying `lessons[0]` with `minutes` changed to 18",
-        "An array of two objects"
+        "A new object: a copy with `minutes` set to 18",
+        "A syntax error, because `...` needs an array",
+        "An array holding the old and new objects",
+        "It changes `minutes` on `lessons[0]` in place"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Spread copies properties into a new object; the later `minutes` overrides the copied one."
     },
     {
@@ -353,10 +358,10 @@
       "lesson": "the-dom-and-events",
       "question": "What is the DOM?",
       "choices": [
-        "A tree of objects the browser builds from HTML, which JavaScript can read and change",
-        "A JavaScript framework",
-        "The server's database",
-        "A CSS layout engine"
+        "A tree of objects built from HTML that JavaScript can change",
+        "The server-side database that stores page content",
+        "A JavaScript framework for building user interfaces",
+        "The CSS layout engine that positions elements"
       ],
       "answer": 0,
       "explanation": "The Document Object Model represents every element; changing it updates the page immediately."
@@ -381,12 +386,12 @@
       "lesson": "the-dom-and-events",
       "question": "Why call `event.preventDefault()` in a form's submit handler?",
       "choices": [
-        "To validate the inputs",
-        "To clear the form",
-        "To stop the browser reloading the page on submit",
-        "To stop other listeners"
+        "To stop the page reloading",
+        "To clear the form fields",
+        "To stop other listeners",
+        "To validate every input"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Forms navigate by default; `preventDefault` keeps the page in place so JavaScript can handle it."
     },
     {
@@ -395,12 +400,12 @@
       "lesson": "the-dom-and-events",
       "question": "What is event delegation?",
       "choices": [
-        "Removing listeners after the first event",
-        "Passing events to a web worker",
-        "Adding a listener to every child element",
-        "Putting one listener on a parent and checking `event.target`, which also works for children added later"
+        "Passing events to a web worker for processing",
+        "A separate listener added to every child element",
+        "One listener on a parent that checks `event.target`",
+        "Removing each listener after its first event"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "One parent listener handles all current and future items."
     },
     {
@@ -409,12 +414,12 @@
       "lesson": "the-dom-and-events",
       "question": "What can `localStorage` store directly?",
       "choices": [
-        "Only numbers",
-        "Files up to 1 GB",
-        "Strings, so objects are saved with `JSON.stringify` and read with `JSON.parse`",
-        "Any JavaScript object"
+        "Only numbers and booleans",
+        "Files of any size up to 1 GB",
+        "Any JavaScript object, including functions",
+        "Strings, so objects go through `JSON.stringify`"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "`localStorage` holds strings that survive reloads, so structured data is serialized to JSON."
     },
     {
@@ -423,12 +428,12 @@
       "lesson": "the-dom-and-events",
       "question": "How does React change the approach compared with manual DOM code?",
       "choices": [
-        "It replaces events with polling",
-        "You describe what the UI should look like for given data, and React updates the DOM",
-        "It removes the need for HTML",
-        "It runs JavaScript on the server only"
+        "You describe the UI for the data; React updates the DOM",
+        "It replaces browser events with periodic polling",
+        "It removes the need for HTML elements entirely",
+        "It runs all JavaScript on the server instead"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Manual DOM code spends a lot of effort keeping the page in sync with data; React does that for you."
     },
     {
@@ -437,12 +442,12 @@
       "lesson": "async-javascript",
       "question": "Why does JavaScript run network requests asynchronously?",
       "choices": [
-        "Because HTTP requires it",
-        "To use more CPU cores",
-        "To encrypt requests",
-        "So the page does not freeze while waiting"
+        "So the page does not freeze while waiting",
+        "Because the HTTP protocol requires it",
+        "To spread requests across CPU cores",
+        "To encrypt requests before sending"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Slow operations run in the background while JavaScript continues, and your callback runs when the result arrives."
     },
     {
@@ -465,10 +470,10 @@
       "lesson": "async-javascript",
       "question": "`fetch('/api/missing')` returns a 404 response. What does the Promise do?",
       "choices": [
-        "Rejects with a 404 error",
-        "Retries automatically",
-        "Returns `null`",
-        "Resolves normally, so you must check `response.ok`"
+        "It retries automatically three times",
+        "It resolves to `null` instead of a response",
+        "It rejects with a 404 error you can catch",
+        "It resolves, so you must check `response.ok`"
       ],
       "answer": 3,
       "explanation": "`fetch` only rejects on network failures. HTTP error statuses still resolve."
@@ -479,12 +484,12 @@
       "lesson": "async-javascript",
       "question": "What does `await` pause?",
       "choices": [
-        "Only the current `async` function",
-        "The whole page",
-        "The event loop",
-        "All network requests"
+        "The event loop and all its callbacks",
+        "Every other network request in flight",
+        "The whole page until the result arrives",
+        "Only the current `async` function"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "`await` pauses this function, not the page. An `async` function always returns a Promise."
     },
     {
@@ -516,12 +521,12 @@
       "lesson": "async-javascript",
       "question": "Why does a long synchronous loop freeze the page?",
       "choices": [
-        "Loops block the network",
-        "The browser limits loops to one second",
-        "JavaScript runs on a single thread, so the event loop cannot run other callbacks until the loop finishes",
-        "The DOM is locked during loops"
+        "One thread runs it, so no other callbacks can run until it ends",
+        "Loops block the network card until they finish",
+        "The DOM is locked whenever a loop is running",
+        "Browsers cap every loop at one second of runtime"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The event loop only runs queued callbacks when the current code finishes."
     },
     {
@@ -572,12 +577,12 @@
       "lesson": "typescript-essentials",
       "question": "What is a discriminated union useful for?",
       "choices": [
-        "Generating random IDs",
-        "Modeling states such as loading, error and success, where a shared field like `status` decides which other fields exist",
-        "Making all properties optional",
-        "Merging two objects"
+        "Making every property of a type optional at once",
+        "Generating unique random IDs for objects at runtime",
+        "Merging two object types into one larger type",
+        "Modeling states where a field like `status` decides the other fields"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Checking `state.status === 'success'` makes `state.data` available only where it exists."
     },
     {
@@ -586,10 +591,10 @@
       "lesson": "typescript-essentials",
       "question": "What does the generic `function first<T>(items: T[]): T | undefined` give you?",
       "choices": [
-        "A runtime type check",
-        "A function that works with any element type while keeping the return type precise",
-        "A function that only works on numbers",
-        "A function that returns `any`"
+        "It returns `any`, so callers lose type information",
+        "It works with any element type and keeps the return type precise",
+        "It checks the element types at runtime before returning",
+        "It only works on arrays of numbers"
       ],
       "answer": 1,
       "explanation": "Generics let one function work with many types without losing type safety."

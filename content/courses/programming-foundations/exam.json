@@ -20,12 +20,12 @@
       "lesson": "how-programs-run",
       "question": "What is the key difference between a compiled and an interpreted language?",
       "choices": [
-        "Compiled languages are always typed; interpreted languages are never typed",
-        "Interpreted languages cannot have bugs at runtime",
-        "A compiler translates the whole program to machine code ahead of time; an interpreter carries the program out as it goes",
-        "Compiled languages run in the browser; interpreted languages run on servers"
+        "Compiled languages are always statically typed; interpreted languages never have types",
+        "Compiled languages run only in the browser; interpreted languages run only on servers",
+        "Interpreted programs cannot crash at runtime because each line is checked before it runs",
+        "A compiler translates the whole program ahead of time; an interpreter runs it as it goes"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Compilers (C, Rust, Go) produce an executable ahead of time. Interpreters (Python, JavaScript) read the program and execute it as they go, which is why you can change a line and rerun immediately."
     },
     {
@@ -34,12 +34,12 @@
       "lesson": "how-programs-run",
       "question": "When you run `python hello.py`, what does the interpreter do first with your source file?",
       "choices": [
-        "Converts it to an internal form called bytecode, then executes it",
-        "Sends it to the CPU unchanged",
-        "Translates it to JavaScript",
-        "Compiles it to a standalone `.exe` file"
+        "Compiles it into a standalone `.exe` file on disk",
+        "Translates the whole file into JavaScript first",
+        "Converts it to bytecode, then executes it",
+        "Sends the source text straight to the CPU"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Python reads the file, converts it to **bytecode**, and executes that. The CPU itself only understands machine code, so something always has to translate."
     },
     {
@@ -48,12 +48,12 @@
       "lesson": "how-programs-run",
       "question": "A program stores a list of users in a variable. What happens to that data when the program exits?",
       "choices": [
-        "It is moved to the database",
-        "It stays in the CPU cache until reboot",
-        "It is lost, because variables live in memory (RAM), which is cleared when the program ends",
-        "It is saved to disk automatically"
+        "It is copied into the operating system's database",
+        "It stays in the CPU cache until the computer reboots",
+        "It is written to disk automatically when the program exits",
+        "It is lost, because RAM is cleared when the program ends"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Variables live in **memory**, which is fast but temporary. To keep data after the program ends you must write it to **storage**, for example a file or a database."
     },
     {
@@ -85,12 +85,12 @@
       "lesson": "setup-python",
       "question": "What is `uv` used for in the setup lesson?",
       "choices": [
-        "It is a code editor",
-        "It is a terminal emulator for Windows",
-        "It is a replacement for the Python language",
-        "It installs Python versions, creates virtual environments and manages packages"
+        "Emulating a Linux terminal on Windows machines",
+        "Editing code with syntax highlighting and a debugger",
+        "Installing Python, creating virtual environments and managing packages",
+        "Replacing the Python language with a faster dialect"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "`uv` is a single fast tool that installs Python versions, creates virtual environments and manages packages. You still need an editor and a terminal."
     },
     {
@@ -99,12 +99,12 @@
       "lesson": "setup-python",
       "question": "You install Python, but your already-open terminal says `python3: command not found`. What is the most likely fix?",
       "choices": [
-        "Run the command with `sudo`",
-        "Reinstall your operating system",
-        "Close and reopen the terminal so it picks up the updated PATH",
-        "Rename the file to `hello.py`"
+        "Close and reopen the terminal so it sees the new PATH",
+        "Reinstall your operating system to reset the PATH",
+        "Rename your script so it ends in `.python`",
+        "Run the same command again with `sudo` in front"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Installers change your **PATH**, the list of folders the terminal searches for programs. A terminal that was already open does not see the change until you reopen it."
     },
     {
@@ -173,12 +173,12 @@
       "lesson": "first-program",
       "question": "The user types `abc` as the bill amount and the program stops with a traceback. Where should you look first?",
       "choices": [
-        "The last line, which says what went wrong (here `ValueError: could not convert string to float: 'abc'`)",
-        "The first line of the traceback",
-        "The middle line",
-        "The Python installation log"
+        "The first line, which shows where Python started",
+        "The middle line, which shows the function call",
+        "The last line, which names the error",
+        "The Python installation log in your home folder"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Read tracebacks **from the bottom up**: the last line says what went wrong, the lines above say where it happened."
     },
     {
@@ -215,10 +215,10 @@
       "lesson": "variables-and-types",
       "question": "What does \"Python is dynamically typed\" mean?",
       "choices": [
-        "Python has no types at all",
-        "Variables must be declared with a type before use",
-        "Types are checked when the program is compiled",
-        "The type belongs to the value, not to the name, so a variable can be reassigned to a different type"
+        "Python values have no types, only names",
+        "Every variable must be declared with its type before it is used",
+        "Types are checked once when the program is compiled to bytecode",
+        "The type belongs to the value, so a name can later hold a different type"
       ],
       "answer": 3,
       "explanation": "In Python the **value** carries the type. You can assign `x = 1` and later `x = \"one\"` without an error."
@@ -283,12 +283,7 @@
       "module": "core-language",
       "lesson": "variables-and-types",
       "question": "What does `\"42\" + 1` do?",
-      "choices": [
-        "Returns `43`",
-        "Raises a `TypeError`, because you cannot add a string and an int",
-        "Returns `\"421\"`",
-        "Returns `\"43\"`"
-      ],
+      "choices": ["Returns `\"43\"`", "Raises a `TypeError`", "Returns `43`", "Returns `\"421\"`"],
       "answer": 1,
       "explanation": "`\"42\"` is text and `1` is a number, so Python refuses to add them. Cast first: `int(\"42\") + 1` gives `43`."
     },
@@ -334,12 +329,12 @@
       "lesson": "control-flow",
       "question": "When is a `while` loop a better choice than a `for` loop?",
       "choices": [
-        "Never; `while` loops are deprecated",
-        "When you need the index of each item",
-        "When iterating over a list",
-        "When you do not know in advance how many times to repeat"
+        "When you do not know in advance how many repetitions you need",
+        "When you need the index of each item in a list",
+        "When iterating over every item in a list or string",
+        "Never; `while` loops are deprecated in Python 3"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "A `while` loop repeats as long as a condition stays true, like waiting for a balance to double. A `for` loop runs once per item in a known sequence."
     },
     {
@@ -362,12 +357,12 @@
       "lesson": "control-flow",
       "question": "In FizzBuzz, why must the `n % 15 == 0` check come before `n % 3 == 0`?",
       "choices": [
-        "Because `%` only works with the first condition",
-        "Because the `if`/`elif` chain stops at the first true condition, so 15 would print \"Fizz\" if the `% 3` check came first",
-        "It does not matter; the order of `elif` checks is irrelevant",
-        "Because 15 is the largest number"
+        "Order does not matter; Python checks every `elif` anyway",
+        "Python requires conditions to be sorted from largest to smallest",
+        "The `%` operator only works inside the first condition of a chain",
+        "The chain stops at the first true condition, so 15 would print \"Fizz\""
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Order matters in `if`/`elif` chains. Multiples of 15 are also multiples of 3, so the more specific check has to run first."
     },
     {
@@ -422,12 +417,12 @@
       "lesson": "functions",
       "question": "Are Python type hints like `def average(numbers: list[float]) -> float` enforced when the code runs?",
       "choices": [
-        "No, they are not enforced at runtime, but editors and tools like `mypy` use them to catch mistakes",
-        "Yes, Python raises a `TypeError` on a mismatch",
-        "Only if you run Python with the `--strict` flag",
-        "Only inside classes"
+        "Only for methods defined inside classes",
+        "No; tools like `mypy` check them, but Python does not",
+        "Only when Python runs with the `--strict` flag",
+        "Yes; Python raises a `TypeError` on any mismatch"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Type hints document intent and power static checking, but the interpreter does not enforce them."
     },
     {
@@ -435,13 +430,8 @@
       "module": "core-language",
       "lesson": "functions",
       "question": "A function creates `total = 10` inside its body. What happens if you `print(total)` outside the function?",
-      "choices": [
-        "It raises `NameError`, because `total` is local to the function",
-        "It prints `10`",
-        "It prints `0`",
-        "It prints `None`"
-      ],
-      "answer": 0,
+      "choices": ["It prints `0`", "It prints `None`", "It prints `10`", "It raises `NameError`"],
+      "answer": 3,
       "explanation": "Variables created inside a function are **local** and only exist while the function runs."
     },
     {
@@ -450,10 +440,10 @@
       "lesson": "functions",
       "question": "What makes a function \"pure\"?",
       "choices": [
-        "Its result depends only on its inputs, and it does not read or change outside state",
-        "It never returns a value",
-        "It has a docstring",
-        "It has type hints on every parameter"
+        "Its result depends only on its inputs, with no side effects",
+        "It has a docstring describing every parameter",
+        "It never returns a value, so it cannot cause bugs",
+        "It has type hints on every parameter and return"
       ],
       "answer": 0,
       "explanation": "Pure functions depend only on their inputs, which makes them the easiest to test and reason about."
@@ -519,12 +509,12 @@
       "lesson": "collections",
       "question": "After `b = a` where `a` is a list, you run `b.append(4)`. What happens to `a`?",
       "choices": [
-        "Nothing; `b` is a copy",
-        "`a` becomes empty",
-        "Python raises an error",
-        "`a` also contains `4`, because both names refer to the same list"
+        "Nothing; assignment made `b` an independent copy",
+        "`a` becomes empty because `b` took its items",
+        "`a` also gets `4`; both names refer to one list",
+        "Python raises an error about shared references"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Assignment does not copy a list. Use `a.copy()` or `list(a)` when you need an independent copy."
     },
     {
@@ -579,12 +569,12 @@
       "lesson": "errors-and-exceptions",
       "question": "Why does the lesson warn against wrapping large blocks in a bare `except:`?",
       "choices": [
-        "It hides bugs you did not anticipate, including typos",
-        "Python 3 does not allow it",
-        "It makes the code slower",
-        "It only catches `ValueError`"
+        "Python 3 no longer allows a bare `except:`",
+        "It makes every `try` block run more slowly",
+        "It hides unexpected bugs, including typos",
+        "It catches only `ValueError`, missing the rest"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Catch the **specific** exceptions you expect and can handle. A broad catch swallows unexpected errors and makes them invisible."
     },
     {
@@ -593,10 +583,10 @@
       "lesson": "errors-and-exceptions",
       "question": "When should a function handle an exception rather than let it propagate?",
       "choices": [
-        "Never; exceptions should always crash the program",
-        "Only where it can do something useful about it, such as retry, ask again or use a default",
-        "Always, so the program never crashes",
-        "Only in the `__main__` block"
+        "Never; every exception should crash the program",
+        "Where it can do something useful, like retry or use a default",
+        "Always, so the program can never crash",
+        "Only inside the `if __name__ == \"__main__\":` block"
       ],
       "answer": 1,
       "explanation": "Handle an exception where you can respond usefully. Otherwise let it propagate so the problem stays visible."
@@ -621,10 +611,10 @@
       "lesson": "errors-and-exceptions",
       "question": "What is `assert` meant for?",
       "choices": [
-        "Catching exceptions",
-        "Validating user input in production",
-        "Defining custom exception classes",
-        "Checking something you believe must be true, as a debugging aid"
+        "Validating user input in production code",
+        "Catching exceptions raised by other functions",
+        "Defining a new custom exception class",
+        "Checking an internal assumption while debugging"
       ],
       "answer": 3,
       "explanation": "`assert` is a debugging aid for internal invariants, not input validation. Assertions can be disabled when Python runs with optimizations."
@@ -635,10 +625,10 @@
       "lesson": "files-and-json",
       "question": "Why use `with open(...) as f:` instead of plain `open()`?",
       "choices": [
-        "It is required for writing files",
-        "It automatically parses JSON",
-        "The file is always closed, even if an error happens",
-        "It reads the file faster"
+        "It parses JSON content automatically",
+        "It reads the whole file into memory faster",
+        "The file is closed even if an error happens",
+        "It is the only way to open a file for writing"
       ],
       "answer": 2,
       "explanation": "The `with` block closes the file when the block ends, whether it ends normally or with an exception."
@@ -663,12 +653,12 @@
       "lesson": "files-and-json",
       "question": "Why does the lesson say to always pass `encoding=\"utf-8\"`?",
       "choices": [
-        "UTF-8 files are smaller",
-        "The default encoding varies by operating system, causing bugs with non-English text",
-        "It enables JSON parsing",
-        "Python cannot read files without it"
+        "UTF-8 files take less disk space than others",
+        "`json.load` cannot parse files without it",
+        "Python refuses to open files without an encoding",
+        "The default encoding differs between operating systems"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Without an explicit encoding, the result depends on the OS default, so the same program can break on another machine."
     },
     {
@@ -714,12 +704,12 @@
       "lesson": "modules-and-packages",
       "question": "What does `if __name__ == \"__main__\":` let you do?",
       "choices": [
-        "Make a function private",
-        "Import a module only once",
-        "Run code only when the file is executed directly, not when it is imported",
-        "Mark the file as a package"
+        "Make every function in the file private",
+        "Mark the folder as an importable package",
+        "Make sure the module is imported only once",
+        "Run code only when the file is executed directly"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Top-level code runs on import. The `__main__` guard keeps a script's entry point from running when another module imports it."
     },
     {
@@ -728,12 +718,12 @@
       "lesson": "modules-and-packages",
       "question": "Why install third-party packages inside a virtual environment?",
       "choices": [
-        "It is required to use the standard library",
-        "It makes Python run faster",
-        "It isolates each project's packages so different projects do not conflict",
-        "Packages only work inside one"
+        "To keep each project's packages isolated",
+        "Because the standard library needs one",
+        "Because packages only install inside one",
+        "To make Python code run faster"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "A **virtual environment** is an isolated folder of packages per project, so project A's versions cannot break project B."
     },
     {
@@ -751,12 +741,12 @@
       "lesson": "modules-and-packages",
       "question": "What does `uv add requests` do in a uv project?",
       "choices": [
-        "Downloads Python",
-        "Runs `requests` as a script",
+        "Creates a new project called `requests`",
         "Installs `requests` and records it as a dependency",
-        "Creates a new project"
+        "Downloads a new Python version named requests",
+        "Runs the `requests` package as a script"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "`uv add` installs the package into the project's environment and records it in `pyproject.toml`."
     },
     {
@@ -765,10 +755,10 @@
       "lesson": "modules-and-packages",
       "question": "Before installing a package from PyPI, what does the lesson advise you to check?",
       "choices": [
-        "Whether it has a logo",
-        "Whether it supports Python 2",
-        "Whether it is written in C",
-        "Whether the standard library already does what you need"
+        "Whether the package still supports Python 2",
+        "Whether the package has a logo and a website",
+        "Whether the package is written in C for speed",
+        "Whether the standard library already covers it"
       ],
       "answer": 3,
       "explanation": "Python ships with a large standard library (`pathlib`, `json`, `datetime`, `collections`, ...). Check it first."
@@ -779,12 +769,12 @@
       "lesson": "modules-and-packages",
       "question": "What is a Python package?",
       "choices": [
-        "Any single `.py` file",
-        "A compiled binary",
-        "A virtual environment",
-        "A folder of modules, imported with dotted paths like `app.services.billing`"
+        "A folder of modules, imported with dotted paths",
+        "A compiled binary installed by pip",
+        "The `.venv` folder of a project",
+        "Any single `.py` file you can import"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "A single `.py` file is a **module**; a folder of modules is a **package**."
     },
     {
@@ -821,12 +811,12 @@
       "lesson": "classes-and-objects",
       "question": "What does `__repr__` control?",
       "choices": [
-        "How the object is saved to disk",
-        "How objects are compared",
-        "How the object is displayed when printed or inspected, which helps debugging",
-        "Which attributes are private"
+        "Which attributes are hidden from other code",
+        "How the object is saved to disk with `pickle`",
+        "How two objects are compared with `==`",
+        "How the object is displayed when printed or inspected"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "`__repr__` returns the developer-facing text for the object, such as `BankAccount(owner='Ada', balance=50)`."
     },
     {
@@ -849,12 +839,12 @@
       "lesson": "classes-and-objects",
       "question": "Why does a dataclass use `tags: list[str] = field(default_factory=list)` instead of `= []`?",
       "choices": [
-        "It sorts the list automatically",
-        "`[]` is not valid Python",
-        "So each object gets its own new list instead of all objects sharing one",
-        "`field` makes the list immutable"
+        "So each object gets its own list instead of sharing one",
+        "Because `[]` is not valid as a default value in Python",
+        "Because `field` makes the list immutable after creation",
+        "So the list is sorted automatically on every append"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "A mutable default would be shared between instances. `default_factory` creates a fresh list for each object."
     },
     {
@@ -877,12 +867,12 @@
       "lesson": "classes-and-objects",
       "question": "When is a class a good choice over plain functions and dicts?",
       "choices": [
-        "Always; everything should be an object",
-        "When you have data plus rules that must stay consistent, like a balance that must never go negative",
-        "Only when you need inheritance",
-        "Only for code that reads files"
+        "Always; every piece of data should be wrapped in a class",
+        "Only for code that reads from or writes to files",
+        "Only when you need inheritance between several types",
+        "When data has rules that must stay consistent, like a non-negative balance"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Classes bundle data with the rules that protect it. For simple transformations, plain functions and dicts are fine."
     }
   ]
