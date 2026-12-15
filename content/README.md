@@ -17,10 +17,11 @@ Both tracks share five foundation courses, then split, and both end with Career 
 | 7     | Backend Development with Node.js    | Deep Learning and Transformers      |
 | 8     | Testing and Code Quality            | Building LLM Applications           |
 | 9     | DevOps and Cloud Deployment         | RAG and Retrieval                   |
-| 10    | System Design                       | AI Agents and Tool Use              |
-| 11    | Career Launch                       | Evals and LLMOps                    |
-| 12    |                                     | DevOps and Cloud Deployment         |
-| 13    |                                     | Career Launch                       |
+| 10    | Modern Engineering Practices        | AI Agents and Tool Use              |
+| 11    | System Design                       | Evals and LLMOps                    |
+| 12    | Career Launch                       | DevOps and Cloud Deployment         |
+| 13    |                                     | Modern Engineering Practices        |
+| 14    |                                     | Career Launch                       |
 
 There are 19 courses and 136 lessons in total. Modern Engineering Practices ties the earlier tool-focused courses into team habits (quality gates, CI, trunk-based development, feature flags, security and observability by default, ADRs, AI-assisted development, documentation) and links back to the deeper lessons. Python is the first language because it is the main language of AI work. The Software Engineer track moves to TypeScript from Web Fundamentals onward. The AI track uses Python throughout, with LLM examples written against the Claude API (Anthropic Python SDK).
 
