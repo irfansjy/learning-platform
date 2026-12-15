@@ -22,6 +22,10 @@ export const router = createBrowserRouter([
       { path: 'courses', element: <CatalogPage /> },
       { path: 'courses/:courseSlug', element: <CoursePage /> },
       {
+        path: 'courses/:courseSlug/exam',
+        lazy: () => import('./pages/ExamPage').then((m) => ({ Component: m.ExamPage })),
+      },
+      {
         path: 'courses/:courseSlug/:lessonSlug',
         // Markdown + syntax highlighting are heavy, so lesson pages load on demand.
         lazy: () => import('./pages/LessonPage').then((m) => ({ Component: m.LessonPage })),

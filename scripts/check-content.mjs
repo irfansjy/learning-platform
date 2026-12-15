@@ -64,6 +64,8 @@ for (const dir of courseSlugs) {
     }
     for (const l of m.lessons) {
       if (!slugRe.test(l.slug ?? '')) errors.push(`${where}: bad lesson slug "${l.slug}"`)
+      if (l.slug === 'exam')
+        errors.push(`${where}: lesson slug "exam" is reserved for the exam page`)
       if (lessonSlugs.has(l.slug)) errors.push(`${where}: duplicate lesson slug "${l.slug}"`)
       lessonSlugs.add(l.slug)
       if (!isStr(l.title)) errors.push(`${where}: lesson "${l.slug}" missing title`)
@@ -81,6 +83,47 @@ for (const dir of courseSlugs) {
     if (!lessonSlugs.has(f.slice(0, -3)))
       warnings.push(`content/courses/${dir}/${f}: not listed in course.json`)
   }
+}
+
+// Optional question bank: content/courses/<slug>/exam.json
+let questionCount = 0
+for (const [slug, c] of courses) {
+  const path = join(coursesDir, slug, 'exam.json')
+  if (!existsSync(path)) continue
+  const where = `content/courses/${slug}/exam.json`
+  const exam = readJson(path)
+  if (!exam) continue
+  if (!Array.isArray(exam.questions)) {
+    errors.push(`${where}: questions must be an array`)
+    continue
+  }
+  const modules = new Map((c.modules ?? []).map((m) => [m.slug, m]))
+  const ids = new Set()
+  for (const [i, q] of exam.questions.entries()) {
+    const at = `${where}: question ${q?.id ?? `#${i + 1}`}`
+    if (!slugRe.test(q?.id ?? '')) errors.push(`${at}: id must be kebab-case`)
+    if (ids.has(q.id)) errors.push(`${at}: duplicate id`)
+    ids.add(q.id)
+    const mod = modules.get(q.module)
+    if (!mod) errors.push(`${at}: unknown module "${q.module}"`)
+    else if (q.lesson !== undefined && !mod.lessons.some((l) => l.slug === q.lesson))
+      errors.push(`${at}: lesson "${q.lesson}" is not in module "${q.module}"`)
+    if (!isStr(q.question)) errors.push(`${at}: missing question`)
+    if (!isStr(q.explanation)) errors.push(`${at}: missing explanation`)
+    if (
+      !Array.isArray(q.choices) ||
+      q.choices.length < 2 ||
+      q.choices.length > 6 ||
+      !q.choices.every(isStr)
+    )
+      errors.push(`${at}: choices must be 2-6 non-empty strings`)
+    else {
+      if (new Set(q.choices).size !== q.choices.length) errors.push(`${at}: duplicate choices`)
+      if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices.length)
+        errors.push(`${at}: answer must index into choices`)
+    }
+  }
+  questionCount += exam.questions.length
 }
 
 for (const [slug, c] of courses) {
@@ -118,4 +161,6 @@ const lessons = [...courses.values()].reduce(
   (n, c) => n + c.modules.reduce((m, mod) => m + mod.lessons.length, 0),
   0,
 )
-console.log(`Content OK: ${courses.size} courses, ${lessons} lessons.`)
+console.log(
+  `Content OK: ${courses.size} courses, ${lessons} lessons, ${questionCount} exam questions.`,
+)

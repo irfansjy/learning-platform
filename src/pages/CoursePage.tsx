@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router'
-import { getCourse, getCourseTracks, lessonKey } from '../content'
+import { getCourse, getCourseTracks, hasExam, lessonKey } from '../content'
+import { examKey, useExamResults } from '../exams/store'
 import { LevelBadge } from '../components/LevelBadge'
 import { ProgressBar } from '../components/ProgressBar'
 import { useProgress } from '../progress/store'
@@ -10,11 +11,14 @@ export function CoursePage() {
   const { courseSlug } = useParams()
   const course = getCourse(courseSlug)
   const { progress, isComplete } = useProgress()
+  const examResults = useExamResults()
   if (!course) return <NotFoundPage />
 
   const stats = courseStats(course, progress)
   const next = nextLesson(course, progress)
   const courseTracks = getCourseTracks(course.slug)
+  const withExam = hasExam(course.slug)
+  const examBest = examResults[examKey(course.slug)]?.best
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -95,6 +99,19 @@ export function CoursePage() {
                       )
                     })}
                   </ul>
+                  {withExam && (
+                    <Link
+                      to={`/courses/${course.slug}/exam?module=${m.slug}`}
+                      className="flex items-center gap-3 border-t border-slate-100 px-5 py-3 text-sm font-medium text-indigo-600 hover:bg-slate-50"
+                    >
+                      <span className="flex-1">Module quiz</span>
+                      {examResults[examKey(course.slug, m.slug)] && (
+                        <span className="text-xs text-slate-500">
+                          Best {examResults[examKey(course.slug, m.slug)].best}%
+                        </span>
+                      )}
+                    </Link>
+                  )}
                 </div>
               ))}
             </div>
@@ -130,6 +147,19 @@ export function CoursePage() {
                   : stats.done === stats.total
                     ? 'Review course'
                     : 'Continue learning'}
+              </Link>
+            )}
+            {withExam && (
+              <Link
+                to={`/courses/${course.slug}/exam`}
+                className="mt-3 block rounded-lg border border-indigo-200 px-4 py-3 text-center font-semibold text-indigo-700 hover:bg-indigo-50"
+              >
+                Take the exam
+                <span className="block text-xs font-normal text-slate-500">
+                  {examBest !== undefined
+                    ? `Best score ${examBest}%`
+                    : 'Multiple choice, with explanations'}
+                </span>
               </Link>
             )}
             {course.prerequisites.length > 0 && (
