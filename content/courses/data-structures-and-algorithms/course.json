@@ -1,0 +1,93 @@
+{
+  "slug": "data-structures-and-algorithms",
+  "title": "Data Structures and Algorithms",
+  "summary": "Reason about performance and solve problems with the right data structure.",
+  "description": "Data structures and algorithms are how you reason about whether code will still work when the input is a million times bigger, and they remain a core part of technical interviews. This course covers complexity analysis, the essential structures, recursion, graphs, and a set of reusable problem-solving patterns, all in Python.",
+  "level": "intermediate",
+  "estimatedHours": 30,
+  "prerequisites": [
+    "programming-foundations"
+  ],
+  "outcomes": [
+    "Analyze time and space complexity with Big-O notation",
+    "Pick between arrays, hash maps, stacks, queues, trees and graphs",
+    "Write recursive solutions and know when to avoid them",
+    "Traverse trees and graphs with BFS and DFS",
+    "Apply common interview patterns such as two pointers and sliding window"
+  ],
+  "modules": [
+    {
+      "slug": "analysis",
+      "title": "Analysis and core structures",
+      "summary": "Measure cost and meet the workhorse structures.",
+      "lessons": [
+        {
+          "slug": "big-o",
+          "title": "Big-O and complexity",
+          "minutes": 30
+        },
+        {
+          "slug": "arrays-and-hash-maps",
+          "title": "Arrays and hash maps",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "linear-structures",
+      "title": "Linear structures and recursion",
+      "summary": "Ordered data and self-similar problems.",
+      "lessons": [
+        {
+          "slug": "stacks-and-queues",
+          "title": "Stacks and queues",
+          "minutes": 25
+        },
+        {
+          "slug": "linked-lists",
+          "title": "Linked lists",
+          "minutes": 25
+        },
+        {
+          "slug": "recursion",
+          "title": "Recursion",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "nonlinear-structures",
+      "title": "Trees and graphs",
+      "summary": "Hierarchies and networks.",
+      "lessons": [
+        {
+          "slug": "trees-and-bsts",
+          "title": "Trees and binary search trees",
+          "minutes": 35
+        },
+        {
+          "slug": "graphs-bfs-dfs",
+          "title": "Graphs, BFS and DFS",
+          "minutes": 35
+        }
+      ]
+    },
+    {
+      "slug": "techniques",
+      "title": "Techniques",
+      "summary": "Sorting, searching and patterns.",
+      "lessons": [
+        {
+          "slug": "sorting-and-searching",
+          "title": "Sorting and binary search",
+          "minutes": 30
+        },
+        {
+          "slug": "problem-solving-patterns",
+          "title": "Interview problem-solving patterns",
+          "minutes": 35
+        }
+      ]
+    }
+  ]
+}

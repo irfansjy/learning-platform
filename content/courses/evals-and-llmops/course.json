@@ -1,0 +1,69 @@
+{
+  "slug": "evals-and-llmops",
+  "title": "Evals and LLMOps",
+  "summary": "Measure, monitor, deploy and secure LLM systems in production.",
+  "description": "What separates an AI demo from an AI product is evaluation and operations. You will build eval sets, use automated and model-graded scoring, trace and monitor LLM apps, deploy them, defend against prompt injection and data leaks, and learn when fine-tuning is worth it.",
+  "level": "advanced",
+  "estimatedHours": 20,
+  "prerequisites": [
+    "llm-applications"
+  ],
+  "outcomes": [
+    "Build an eval set and use it as a regression test",
+    "Grade outputs with code checks and LLM-as-judge",
+    "Trace and monitor LLM apps in production",
+    "Deploy an AI service with sensible cost and reliability controls",
+    "Defend against prompt injection and protect user data"
+  ],
+  "modules": [
+    {
+      "slug": "evals",
+      "title": "Evals",
+      "summary": "Know whether a change helped.",
+      "lessons": [
+        {
+          "slug": "why-evals-come-first",
+          "title": "Why evals come first",
+          "minutes": 25
+        },
+        {
+          "slug": "building-an-eval-set",
+          "title": "Building an eval set",
+          "minutes": 35
+        },
+        {
+          "slug": "llm-as-judge",
+          "title": "LLM-as-judge",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "llmops",
+      "title": "Operations",
+      "summary": "Run it for real users.",
+      "lessons": [
+        {
+          "slug": "observability-for-llm-apps",
+          "title": "Observability for LLM apps",
+          "minutes": 30
+        },
+        {
+          "slug": "deploying-ai-services",
+          "title": "Deploying AI services",
+          "minutes": 30
+        },
+        {
+          "slug": "ai-security-and-safety",
+          "title": "Prompt injection, privacy and safety",
+          "minutes": 30
+        },
+        {
+          "slug": "when-to-fine-tune",
+          "title": "When to fine-tune",
+          "minutes": 25
+        }
+      ]
+    }
+  ]
+}

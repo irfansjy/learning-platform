@@ -1,0 +1,71 @@
+{
+  "slug": "ai-agents",
+  "title": "AI Agents and Tool Use",
+  "summary": "Give models tools, build agent loops, connect them with MCP, and keep them safe.",
+  "description": "Agents are LLM systems that decide which actions to take, call tools, and loop until a task is done. This course covers tool use, the agent loop, the Model Context Protocol, when to use a fixed workflow instead of an agent, context and memory management, and the guardrails that make agents safe to deploy.",
+  "level": "advanced",
+  "estimatedHours": 25,
+  "prerequisites": [
+    "llm-applications"
+  ],
+  "outcomes": [
+    "Define tools and handle tool calls from a model",
+    "Write a robust agent loop with limits and error handling",
+    "Expose and consume tools with the Model Context Protocol",
+    "Choose between workflows and autonomous agents",
+    "Add permissions, human review and other guardrails"
+  ],
+  "modules": [
+    {
+      "slug": "tools",
+      "title": "Tools",
+      "summary": "Let the model act.",
+      "lessons": [
+        {
+          "slug": "tool-use-fundamentals",
+          "title": "Tool use fundamentals",
+          "minutes": 35
+        },
+        {
+          "slug": "the-agent-loop",
+          "title": "The agent loop",
+          "minutes": 35
+        }
+      ]
+    },
+    {
+      "slug": "agent-ecosystem",
+      "title": "Ecosystem and design",
+      "summary": "Protocols and patterns.",
+      "lessons": [
+        {
+          "slug": "model-context-protocol",
+          "title": "Model Context Protocol (MCP)",
+          "minutes": 30
+        },
+        {
+          "slug": "workflows-vs-agents",
+          "title": "Workflows vs agents: design patterns",
+          "minutes": 30
+        },
+        {
+          "slug": "memory-and-context",
+          "title": "Memory and context management",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "agent-safety",
+      "title": "Safety",
+      "summary": "Agents you can trust.",
+      "lessons": [
+        {
+          "slug": "agent-guardrails",
+          "title": "Guardrails, permissions and human review",
+          "minutes": 30
+        }
+      ]
+    }
+  ]
+}

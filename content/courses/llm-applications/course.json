@@ -1,0 +1,76 @@
+{
+  "slug": "llm-applications",
+  "title": "Building LLM Applications",
+  "summary": "Call LLM APIs, write effective prompts, get structured output and ship a real LLM-backed service.",
+  "description": "This is the core of AI engineering: turning a model into a reliable product feature. You will learn how LLMs behave from a builder's point of view, call a model API, write and iterate on prompts, get structured data back, stream responses, manage cost and latency, and build an end-to-end project.",
+  "level": "intermediate",
+  "estimatedHours": 25,
+  "prerequisites": [
+    "programming-foundations"
+  ],
+  "outcomes": [
+    "Explain tokens, context windows and why model output varies",
+    "Call an LLM API with system prompts, multi-turn history and error handling",
+    "Write clear, testable prompts and iterate on them",
+    "Get validated structured output from a model",
+    "Ship an LLM-backed API with streaming and cost controls"
+  ],
+  "modules": [
+    {
+      "slug": "llm-foundations",
+      "title": "Foundations",
+      "summary": "What you are actually calling.",
+      "lessons": [
+        {
+          "slug": "how-llms-work-for-builders",
+          "title": "How LLMs work, for builders",
+          "minutes": 30
+        },
+        {
+          "slug": "calling-llm-apis",
+          "title": "Calling an LLM API",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "prompting",
+      "title": "Prompting and output",
+      "summary": "Get the behavior and format you need.",
+      "lessons": [
+        {
+          "slug": "prompt-engineering",
+          "title": "Prompt engineering",
+          "minutes": 35
+        },
+        {
+          "slug": "structured-outputs",
+          "title": "Structured outputs",
+          "minutes": 30
+        },
+        {
+          "slug": "streaming-and-conversations",
+          "title": "Streaming and conversation state",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "llm-production",
+      "title": "Production",
+      "summary": "Make it fast, cheap and real.",
+      "lessons": [
+        {
+          "slug": "cost-latency-and-reliability",
+          "title": "Cost, latency and reliability",
+          "minutes": 30
+        },
+        {
+          "slug": "project-study-assistant",
+          "title": "Project: an AI study assistant API",
+          "minutes": 45
+        }
+      ]
+    }
+  ]
+}

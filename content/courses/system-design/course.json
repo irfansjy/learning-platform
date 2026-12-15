@@ -1,0 +1,72 @@
+{
+  "slug": "system-design",
+  "title": "System Design",
+  "summary": "Design systems that scale, stay available and are easy to evolve.",
+  "description": "As you grow past junior level, you are expected to reason about whole systems, not just functions. This course covers design principles, scalability, caching, asynchronous processing, data at scale, and a repeatable approach to system design interviews.",
+  "level": "advanced",
+  "estimatedHours": 20,
+  "prerequisites": [
+    "backend-nodejs",
+    "databases-and-sql"
+  ],
+  "outcomes": [
+    "Apply core design principles to keep modules small and decoupled",
+    "Estimate load and choose between vertical and horizontal scaling",
+    "Use caches, CDNs and queues appropriately",
+    "Explain replication, sharding and consistency trade-offs",
+    "Lead a structured system design discussion"
+  ],
+  "modules": [
+    {
+      "slug": "design-principles",
+      "title": "Principles",
+      "summary": "Good structure at every scale.",
+      "lessons": [
+        {
+          "slug": "design-principles-and-patterns",
+          "title": "Design principles and patterns",
+          "minutes": 30
+        },
+        {
+          "slug": "scalability-basics",
+          "title": "Scalability basics",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "building-blocks",
+      "title": "Building blocks",
+      "summary": "The parts most systems are made of.",
+      "lessons": [
+        {
+          "slug": "caching-and-cdns",
+          "title": "Caching and CDNs",
+          "minutes": 25
+        },
+        {
+          "slug": "queues-and-async-processing",
+          "title": "Queues and asynchronous processing",
+          "minutes": 25
+        },
+        {
+          "slug": "data-at-scale",
+          "title": "Replication, sharding and consistency",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "practice",
+      "title": "Practice",
+      "summary": "Put it together.",
+      "lessons": [
+        {
+          "slug": "system-design-interviews",
+          "title": "System design interviews",
+          "minutes": 35
+        }
+      ]
+    }
+  ]
+}

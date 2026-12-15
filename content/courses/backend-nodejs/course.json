@@ -1,0 +1,84 @@
+{
+  "slug": "backend-nodejs",
+  "title": "Backend Development with Node.js",
+  "summary": "Design and build secure, reliable HTTP APIs with Node.js, TypeScript and PostgreSQL.",
+  "description": "The backend is where business rules, data and security live. You will build a typed HTTP API on Node.js, design clean REST endpoints, validate input, persist data in PostgreSQL, add authentication and authorization, and offload slow work to background jobs and caches.",
+  "level": "intermediate",
+  "estimatedHours": 30,
+  "prerequisites": [
+    "web-fundamentals",
+    "databases-and-sql"
+  ],
+  "outcomes": [
+    "Explain the Node.js event loop and write non-blocking code",
+    "Build a REST API with routing, validation and consistent errors",
+    "Persist data in PostgreSQL with migrations",
+    "Implement authentication and role-based authorization",
+    "Use caching and background jobs to keep requests fast"
+  ],
+  "modules": [
+    {
+      "slug": "node-basics",
+      "title": "Node.js basics",
+      "summary": "The runtime and a first API.",
+      "lessons": [
+        {
+          "slug": "node-runtime",
+          "title": "The Node.js runtime",
+          "minutes": 25
+        },
+        {
+          "slug": "building-an-http-api",
+          "title": "Building an HTTP API",
+          "minutes": 35
+        }
+      ]
+    },
+    {
+      "slug": "api-design",
+      "title": "API design",
+      "summary": "Endpoints people enjoy using.",
+      "lessons": [
+        {
+          "slug": "rest-api-design",
+          "title": "REST API design",
+          "minutes": 30
+        },
+        {
+          "slug": "validation-and-errors",
+          "title": "Validation and error handling",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "data-and-auth",
+      "title": "Data and auth",
+      "summary": "Persistence and security.",
+      "lessons": [
+        {
+          "slug": "persistence-with-postgres",
+          "title": "Persistence with PostgreSQL",
+          "minutes": 35
+        },
+        {
+          "slug": "authentication-and-authorization",
+          "title": "Authentication and authorization",
+          "minutes": 35
+        }
+      ]
+    },
+    {
+      "slug": "backend-production",
+      "title": "Production concerns",
+      "summary": "Speed and resilience.",
+      "lessons": [
+        {
+          "slug": "background-jobs-and-caching",
+          "title": "Background jobs and caching",
+          "minutes": 30
+        }
+      ]
+    }
+  ]
+}

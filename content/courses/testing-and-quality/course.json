@@ -1,0 +1,71 @@
+{
+  "slug": "testing-and-quality",
+  "title": "Testing and Code Quality",
+  "summary": "Write tests that catch regressions, and keep code easy to change.",
+  "description": "Tests are what let a team, or an AI assistant, change code with confidence. This course covers what to test, unit tests with Vitest, integration tests, end-to-end tests with Playwright, refactoring, and how to review code critically, including code written by AI.",
+  "level": "intermediate",
+  "estimatedHours": 15,
+  "prerequisites": [
+    "web-fundamentals"
+  ],
+  "outcomes": [
+    "Decide what to test at the unit, integration and end-to-end level",
+    "Write fast, readable unit tests with Vitest",
+    "Test an API against a real database and a UI in a real browser",
+    "Refactor safely in small steps",
+    "Review pull requests, including AI-generated changes, for real risks"
+  ],
+  "modules": [
+    {
+      "slug": "testing-foundations",
+      "title": "Testing foundations",
+      "summary": "Why and how to test.",
+      "lessons": [
+        {
+          "slug": "why-we-test",
+          "title": "Why and what to test",
+          "minutes": 20
+        },
+        {
+          "slug": "unit-testing-with-vitest",
+          "title": "Unit testing with Vitest",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "beyond-unit-tests",
+      "title": "Beyond unit tests",
+      "summary": "Test the system as users see it.",
+      "lessons": [
+        {
+          "slug": "integration-testing",
+          "title": "Integration testing",
+          "minutes": 30
+        },
+        {
+          "slug": "end-to-end-with-playwright",
+          "title": "End-to-end testing with Playwright",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "craft",
+      "title": "Craft",
+      "summary": "Keep the codebase healthy.",
+      "lessons": [
+        {
+          "slug": "refactoring-and-clean-code",
+          "title": "Refactoring and clean code",
+          "minutes": 25
+        },
+        {
+          "slug": "reviewing-code",
+          "title": "Reviewing code, including AI-written code",
+          "minutes": 25
+        }
+      ]
+    }
+  ]
+}

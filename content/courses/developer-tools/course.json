@@ -1,0 +1,74 @@
+{
+  "slug": "developer-tools",
+  "title": "Developer Tools and Workflow",
+  "summary": "The terminal, Git, GitHub, debugging and AI coding assistants: the daily toolkit of a working engineer.",
+  "description": "Professional engineers spend as much time in their tools as in their code. This course teaches the command line, version control with Git, collaborating through pull requests on GitHub, a methodical approach to debugging, and how to use AI coding assistants productively without losing understanding of your own code.",
+  "level": "beginner",
+  "estimatedHours": 12,
+  "prerequisites": [],
+  "outcomes": [
+    "Navigate and manipulate files confidently from the terminal",
+    "Track work with Git commits and branches, and resolve merge conflicts",
+    "Open, review and merge pull requests on GitHub",
+    "Debug systematically with a hypothesis-driven process and a debugger",
+    "Use AI coding assistants while still owning and verifying the result"
+  ],
+  "modules": [
+    {
+      "slug": "terminal",
+      "title": "The terminal",
+      "summary": "Talk to your computer directly.",
+      "lessons": [
+        {
+          "slug": "the-command-line",
+          "title": "The command line",
+          "minutes": 25
+        },
+        {
+          "slug": "files-and-processes",
+          "title": "Working with files and processes",
+          "minutes": 20
+        }
+      ]
+    },
+    {
+      "slug": "git",
+      "title": "Version control with Git",
+      "summary": "Save, share and combine work safely.",
+      "lessons": [
+        {
+          "slug": "git-fundamentals",
+          "title": "Git fundamentals",
+          "minutes": 30
+        },
+        {
+          "slug": "branches-and-merging",
+          "title": "Branches and merging",
+          "minutes": 25
+        },
+        {
+          "slug": "github-collaboration",
+          "title": "Pull requests and code review on GitHub",
+          "minutes": 25
+        }
+      ]
+    },
+    {
+      "slug": "productivity",
+      "title": "Working effectively",
+      "summary": "Find bugs fast and work well with AI tools.",
+      "lessons": [
+        {
+          "slug": "debugging-methodically",
+          "title": "Debugging methodically",
+          "minutes": 25
+        },
+        {
+          "slug": "ai-coding-assistants",
+          "title": "Working with AI coding assistants",
+          "minutes": 25
+        }
+      ]
+    }
+  ]
+}
