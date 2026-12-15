@@ -43,14 +43,25 @@ export const pool = new pg.Pool({ connectionString: env.DATABASE_URL, max: 10 })
 // src/db/courses.ts
 import { pool } from './pool.js'
 
-export type CourseRow = { id: number; slug: string; title: string; level: string; estimated_hours: number }
+export type CourseRow = {
+  id: number
+  slug: string
+  title: string
+  level: string
+  estimated_hours: number
+}
 
 export async function findCourseBySlug(slug: string): Promise<CourseRow | null> {
   const { rows } = await pool.query<CourseRow>('SELECT * FROM courses WHERE slug = $1', [slug])
   return rows[0] ?? null
 }
 
-export async function insertCourse(c: { slug: string; title: string; level: string; estimatedHours: number }) {
+export async function insertCourse(c: {
+  slug: string
+  title: string
+  level: string
+  estimatedHours: number
+}) {
   const { rows } = await pool.query<CourseRow>(
     `INSERT INTO courses (slug, title, level, estimated_hours)
      VALUES ($1, $2, $3, $4)
@@ -71,7 +82,8 @@ Map constraint violations to API errors:
 try {
   return await insertCourse(input)
 } catch (err) {
-  if (err instanceof Error && 'code' in err && err.code === '23505') {   // unique_violation
+  if (err instanceof Error && 'code' in err && err.code === '23505') {
+    // unique_violation
     throw new ConflictError(`course ${input.slug} already exists`)
   }
   throw err
@@ -84,8 +96,13 @@ try {
 const client = await pool.connect()
 try {
   await client.query('BEGIN')
-  await client.query('INSERT INTO enrollments (student_id, course_id) VALUES ($1, $2)', [studentId, courseId])
-  await client.query('UPDATE courses SET enrollment_count = enrollment_count + 1 WHERE id = $1', [courseId])
+  await client.query('INSERT INTO enrollments (student_id, course_id) VALUES ($1, $2)', [
+    studentId,
+    courseId,
+  ])
+  await client.query('UPDATE courses SET enrollment_count = enrollment_count + 1 WHERE id = $1', [
+    courseId,
+  ])
   await client.query('COMMIT')
 } catch (err) {
   await client.query('ROLLBACK')

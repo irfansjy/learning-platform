@@ -15,12 +15,12 @@ An **eval** (evaluation) is a repeatable test of your AI system's behavior on a 
 
 Traditional tests check exact outputs. LLM outputs vary and many different answers can be correct, so scoring needs more judgment:
 
-| Scoring method | Example | Cost | Use for |
-| --- | --- | --- | --- |
-| Code checks | Valid JSON? Contains a citation? Under 200 words? Exact label match? | Free, instant | Anything objectively checkable |
-| Reference comparison | Does the answer contain the key facts from the reference? | Low | Factual Q&A, extraction |
-| LLM-as-judge | Does the answer follow the rubric? Is it grounded in the sources? | Moderate | Subjective qualities, at scale |
-| Human review | Expert reads and grades | High | Calibration, high-stakes decisions, building the dataset |
+| Scoring method       | Example                                                              | Cost          | Use for                                                  |
+| -------------------- | -------------------------------------------------------------------- | ------------- | -------------------------------------------------------- |
+| Code checks          | Valid JSON? Contains a citation? Under 200 words? Exact label match? | Free, instant | Anything objectively checkable                           |
+| Reference comparison | Does the answer contain the key facts from the reference?            | Low           | Factual Q&A, extraction                                  |
+| LLM-as-judge         | Does the answer follow the rubric? Is it grounded in the sources?    | Moderate      | Subjective qualities, at scale                           |
+| Human review         | Expert reads and grades                                              | High          | Calibration, high-stakes decisions, building the dataset |
 
 Use the cheapest method that measures what you care about, and combine them.
 

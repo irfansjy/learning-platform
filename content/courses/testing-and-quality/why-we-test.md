@@ -6,11 +6,11 @@ Tests also act as executable documentation: they show exactly how code is meant 
 
 ## The testing pyramid
 
-| Level | What it tests | Speed | How many |
-| --- | --- | --- | --- |
-| Unit | One function or component in isolation | Milliseconds | Many |
-| Integration | Several parts together: API + database, component + hooks | Seconds | Some |
-| End-to-end (E2E) | The whole app through a real browser | Many seconds | Few, for critical journeys |
+| Level            | What it tests                                             | Speed        | How many                   |
+| ---------------- | --------------------------------------------------------- | ------------ | -------------------------- |
+| Unit             | One function or component in isolation                    | Milliseconds | Many                       |
+| Integration      | Several parts together: API + database, component + hooks | Seconds      | Some                       |
+| End-to-end (E2E) | The whole app through a real browser                      | Many seconds | Few, for critical journeys |
 
 Lower levels are fast and precise; higher levels are slower but give more confidence that the system really works. Some teams prefer a "testing trophy" with more integration tests. The point is the same: a balanced mix, weighted toward what gives the most confidence per second of run time.
 

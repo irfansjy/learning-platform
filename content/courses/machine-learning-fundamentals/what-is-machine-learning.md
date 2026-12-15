@@ -18,16 +18,16 @@ ML:           data + answers --> rules (a model)
 
 ## The vocabulary
 
-| Term | Meaning |
-| --- | --- |
-| Example / sample | One row of data |
-| Features | The inputs describing an example (X) |
-| Label / target | What we want to predict (y) |
-| Model | A function with learnable parameters that maps features to predictions |
-| Training | Adjusting parameters to reduce error on training data |
-| Loss | A number measuring prediction error |
-| Inference | Using a trained model to predict on new data |
-| Generalization | Performing well on data the model has not seen |
+| Term             | Meaning                                                                |
+| ---------------- | ---------------------------------------------------------------------- |
+| Example / sample | One row of data                                                        |
+| Features         | The inputs describing an example (X)                                   |
+| Label / target   | What we want to predict (y)                                            |
+| Model            | A function with learnable parameters that maps features to predictions |
+| Training         | Adjusting parameters to reduce error on training data                  |
+| Loss             | A number measuring prediction error                                    |
+| Inference        | Using a trained model to predict on new data                           |
+| Generalization   | Performing well on data the model has not seen                         |
 
 ## The workflow
 

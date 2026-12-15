@@ -18,7 +18,14 @@ log.info({ userId: user.id, courseSlug, durationMs }, 'lesson completed')
 ```
 
 ```json
-{"level":30,"time":1765795200000,"userId":42,"courseSlug":"backend-nodejs","durationMs":31,"msg":"lesson completed"}
+{
+  "level": 30,
+  "time": 1765795200000,
+  "userId": 42,
+  "courseSlug": "backend-nodejs",
+  "durationMs": 31,
+  "msg": "lesson completed"
+}
 ```
 
 Guidelines:

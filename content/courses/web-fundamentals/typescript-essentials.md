@@ -13,7 +13,7 @@ let published: boolean = true
 let tags: string[] = ['web', 'beginner']
 
 // Usually you let TypeScript infer:
-const minutes = 30   // inferred as number
+const minutes = 30 // inferred as number
 ```
 
 ## Object types
@@ -23,7 +23,7 @@ type Lesson = {
   slug: string
   title: string
   minutes: number
-  completed?: boolean   // optional
+  completed?: boolean // optional
 }
 
 function totalMinutes(lessons: Lesson[]): number {
@@ -53,7 +53,7 @@ function badge(level: Level): string {
 
 function formatName(name: string | null): string {
   if (name === null) return 'Anonymous'
-  return name.toUpperCase()   // TypeScript knows name is a string here
+  return name.toUpperCase() // TypeScript knows name is a string here
 }
 ```
 
@@ -63,13 +63,11 @@ A common pattern for modeling states:
 
 ```ts
 type RequestState<T> =
-  | { status: 'loading' }
-  | { status: 'error'; message: string }
-  | { status: 'success'; data: T }
+  { status: 'loading' } | { status: 'error'; message: string } | { status: 'success'; data: T }
 
 function render(state: RequestState<Lesson[]>) {
   if (state.status === 'success') {
-    console.log(state.data.length)   // data is only available here
+    console.log(state.data.length) // data is only available here
   }
 }
 ```
@@ -83,7 +81,7 @@ function first<T>(items: T[]): T | undefined {
   return items[0]
 }
 
-const l = first([{ slug: 'a', title: 'A', minutes: 5 }])  // Lesson-like | undefined
+const l = first([{ slug: 'a', title: 'A', minutes: 5 }]) // Lesson-like | undefined
 ```
 
 ## Typing data from outside
@@ -100,7 +98,7 @@ const LessonSchema = z.object({
 })
 type Lesson = z.infer<typeof LessonSchema>
 
-const lesson = LessonSchema.parse(await res.json())  // throws if the shape is wrong
+const lesson = LessonSchema.parse(await res.json()) // throws if the shape is wrong
 ```
 
 ## Setting up

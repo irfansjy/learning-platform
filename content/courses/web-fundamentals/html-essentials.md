@@ -51,8 +51,18 @@ Choose elements by meaning, not appearance. `<header>`, `<nav>`, `<main>`, `<art
 <a href="https://developer.mozilla.org" target="_blank" rel="noopener">MDN</a>
 
 <table>
-  <thead><tr><th>Course</th><th>Lessons</th></tr></thead>
-  <tbody><tr><td>Python</td><td>11</td></tr></tbody>
+  <thead>
+    <tr>
+      <th>Course</th>
+      <th>Lessons</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Python</td>
+      <td>11</td>
+    </tr>
+  </tbody>
 </table>
 ```
 

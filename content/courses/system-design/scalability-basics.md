@@ -10,14 +10,14 @@ A single well-written server with a good database handles that. Estimating stops
 
 Useful numbers to remember:
 
-| Operation | Rough latency |
-| --- | --- |
-| Memory read | ~100 ns |
-| SSD random read | ~100 µs |
-| Database query on an indexed table (same region) | ~1 to 5 ms |
-| Network round trip within a region | ~1 ms |
-| Round trip across continents | ~150 ms |
-| LLM API call | ~0.5 to 30 s |
+| Operation                                        | Rough latency |
+| ------------------------------------------------ | ------------- |
+| Memory read                                      | ~100 ns       |
+| SSD random read                                  | ~100 µs       |
+| Database query on an indexed table (same region) | ~1 to 5 ms    |
+| Network round trip within a region               | ~1 ms         |
+| Round trip across continents                     | ~150 ms       |
+| LLM API call                                     | ~0.5 to 30 s  |
 
 ## Vertical vs horizontal scaling
 

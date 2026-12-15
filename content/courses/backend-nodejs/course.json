@@ -5,10 +5,7 @@
   "description": "The backend is where business rules, data and security live. You will build a typed HTTP API on Node.js, design clean REST endpoints, validate input, persist data in PostgreSQL, add authentication and authorization, and offload slow work to background jobs and caches.",
   "level": "intermediate",
   "estimatedHours": 30,
-  "prerequisites": [
-    "web-fundamentals",
-    "databases-and-sql"
-  ],
+  "prerequisites": ["web-fundamentals", "databases-and-sql"],
   "outcomes": [
     "Explain the Node.js event loop and write non-blocking code",
     "Build a REST API with routing, validation and consistent errors",

@@ -14,7 +14,7 @@ const courses: Course[] = [
 ]
 
 const app = express()
-app.use(express.json())          // parse JSON request bodies
+app.use(express.json()) // parse JSON request bodies
 
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok' })
@@ -36,7 +36,7 @@ app.get('/courses/:slug', (req, res) => {
 })
 
 app.post('/courses', (req, res) => {
-  const course = req.body as Course          // unsafe! fixed in the validation lesson
+  const course = req.body as Course // unsafe! fixed in the validation lesson
   courses.push(course)
   res.status(201).json(course)
 })
@@ -61,7 +61,9 @@ curl -X POST localhost:3000/courses -H 'Content-Type: application/json' \
 app.use((req, _res, next) => {
   const start = performance.now()
   _res.on('finish', () => {
-    console.log(`${req.method} ${req.originalUrl} ${_res.statusCode} ${(performance.now() - start).toFixed(1)}ms`)
+    console.log(
+      `${req.method} ${req.originalUrl} ${_res.statusCode} ${(performance.now() - start).toFixed(1)}ms`,
+    )
   })
   next()
 })

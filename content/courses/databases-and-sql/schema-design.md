@@ -6,10 +6,10 @@ A good schema makes correct data easy and incorrect data impossible. Start from 
 
 **Normalization** removes duplication so each fact is stored once. Consider this table:
 
-| enrollment_id | student_name | student_email | course_title | course_level |
-| --- | --- | --- | --- | --- |
-| 1 | Ada | ada@example.com | Databases and SQL | intermediate |
-| 2 | Ada | ada@example.com | Deep Learning | intermediate |
+| enrollment_id | student_name | student_email   | course_title      | course_level |
+| ------------- | ------------ | --------------- | ----------------- | ------------ |
+| 1             | Ada          | ada@example.com | Databases and SQL | intermediate |
+| 2             | Ada          | ada@example.com | Deep Learning     | intermediate |
 
 If Ada changes her email, you must update many rows, and if you miss one the data contradicts itself. The fix is to split it:
 

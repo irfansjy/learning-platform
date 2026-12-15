@@ -12,13 +12,13 @@ You can reassign a variable at any time, even to a different type. Python is **d
 
 ## The core types
 
-| Type | Example | Used for |
-| --- | --- | --- |
-| `int` | `42`, `-7` | Whole numbers |
-| `float` | `3.14`, `0.1` | Decimal numbers |
-| `str` | `"hello"` | Text |
-| `bool` | `True`, `False` | Yes/no facts |
-| `NoneType` | `None` | "No value yet" |
+| Type       | Example         | Used for        |
+| ---------- | --------------- | --------------- |
+| `int`      | `42`, `-7`      | Whole numbers   |
+| `float`    | `3.14`, `0.1`   | Decimal numbers |
+| `str`      | `"hello"`       | Text            |
+| `bool`     | `True`, `False` | Yes/no facts    |
+| `NoneType` | `None`          | "No value yet"  |
 
 Check any value's type with `type()`:
 

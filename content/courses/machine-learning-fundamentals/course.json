@@ -5,9 +5,7 @@
   "description": "Modern AI engineering builds on classic machine learning ideas: features, loss, generalization, validation and error analysis. This course teaches those ideas through regression, classification, tree ensembles and clustering, with a strong focus on honest evaluation.",
   "level": "intermediate",
   "estimatedHours": 30,
-  "prerequisites": [
-    "math-and-data-for-ai"
-  ],
+  "prerequisites": ["math-and-data-for-ai"],
   "outcomes": [
     "Frame a problem as supervised or unsupervised learning",
     "Train regression and classification models with scikit-learn",

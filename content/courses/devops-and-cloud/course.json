@@ -5,9 +5,7 @@
   "description": "Code only creates value once it is running for users. This course covers Linux and networking basics, containers with Docker, continuous integration and delivery with GitHub Actions, deploying to a cloud platform, observability, and the application security essentials every engineer is expected to know.",
   "level": "intermediate",
   "estimatedHours": 20,
-  "prerequisites": [
-    "developer-tools"
-  ],
+  "prerequisites": ["developer-tools"],
   "outcomes": [
     "Containerize an application with Docker",
     "Build a CI pipeline that tests and deploys on every merge",

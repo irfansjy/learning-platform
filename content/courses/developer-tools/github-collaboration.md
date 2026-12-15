@@ -16,17 +16,21 @@ Reviewers are busy. Make their job easy:
 
 ```markdown
 ## What
+
 Show a clear error message when login fails instead of a blank page.
 
 ## Why
+
 Users reported being stuck with no feedback (issue #42).
 
 ## How to test
+
 1. Run `npm run dev`
 2. Log in with a wrong password
 3. You should see "Email or password is incorrect"
 
 ## Screenshots
+
 (before / after)
 ```
 

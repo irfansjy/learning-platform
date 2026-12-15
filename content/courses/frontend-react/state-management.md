@@ -2,13 +2,13 @@
 
 Most "state management" problems are solved by putting state in the right place:
 
-| Kind of state | Where it belongs |
-| --- | --- |
-| Local UI state (is this dropdown open?) | `useState` in the component |
-| Shared by a few nearby components | Lift to the common parent |
-| Server data (courses, user profile) | A data-fetching cache such as TanStack Query |
-| Shareable view state (filters, page, tab) | The URL |
-| App-wide client state (theme, signed-in user, preferences) | Context or a small store |
+| Kind of state                                              | Where it belongs                             |
+| ---------------------------------------------------------- | -------------------------------------------- |
+| Local UI state (is this dropdown open?)                    | `useState` in the component                  |
+| Shared by a few nearby components                          | Lift to the common parent                    |
+| Server data (courses, user profile)                        | A data-fetching cache such as TanStack Query |
+| Shareable view state (filters, page, tab)                  | The URL                                      |
+| App-wide client state (theme, signed-in user, preferences) | Context or a small store                     |
 
 Before reaching for a library, ask which row your state is in.
 
@@ -46,9 +46,7 @@ When state has many related fields and transitions, a **reducer** centralizes th
 ```tsx
 type QuizState = { index: number; answers: Record<string, string>; finished: boolean }
 type Action =
-  | { type: 'answer'; questionId: string; choice: string }
-  | { type: 'next' }
-  | { type: 'reset' }
+  { type: 'answer'; questionId: string; choice: string } | { type: 'next' } | { type: 'reset' }
 
 function quizReducer(state: QuizState, action: Action): QuizState {
   switch (action.type) {

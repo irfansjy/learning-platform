@@ -26,9 +26,9 @@ function LikeButton() {
 ```tsx
 const [tasks, setTasks] = useState<string[]>([])
 
-setTasks([...tasks, 'New task'])                       // add
-setTasks(tasks.filter((t) => t !== 'Old task'))        // remove
-setUser({ ...user, name: 'Ada' })                      // update a field
+setTasks([...tasks, 'New task']) // add
+setTasks(tasks.filter((t) => t !== 'Old task')) // remove
+setUser({ ...user, name: 'Ada' }) // update a field
 ```
 
 - When the next value depends on the previous one, use the **updater form**, which is safe even if several updates happen at once:
@@ -50,11 +50,7 @@ function SearchBox() {
   return (
     <div>
       <label htmlFor="search">Search lessons</label>
-      <input
-        id="search"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
+      <input id="search" value={query} onChange={(e) => setQuery(e.target.value)} />
       <p>Searching for: {query}</p>
     </div>
   )
@@ -84,7 +80,12 @@ function LessonList() {
     <>
       <ProgressBar done={completed.size} total={lessons.length} />
       {lessons.map((l) => (
-        <LessonRow key={l.slug} lesson={l} done={completed.has(l.slug)} onToggle={() => toggle(l.slug)} />
+        <LessonRow
+          key={l.slug}
+          lesson={l}
+          done={completed.has(l.slug)}
+          onToggle={() => toggle(l.slug)}
+        />
       ))}
     </>
   )

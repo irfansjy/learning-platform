@@ -5,9 +5,7 @@
   "description": "Agents are LLM systems that decide which actions to take, call tools, and loop until a task is done. This course covers tool use, the agent loop, the Model Context Protocol, when to use a fixed workflow instead of an agent, context and memory management, and the guardrails that make agents safe to deploy.",
   "level": "advanced",
   "estimatedHours": 25,
-  "prerequisites": [
-    "llm-applications"
-  ],
+  "prerequisites": ["llm-applications"],
   "outcomes": [
     "Define tools and handle tool calls from a model",
     "Write a robust agent loop with limits and error handling",

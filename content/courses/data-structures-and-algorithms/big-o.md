@@ -4,14 +4,14 @@ Two programs can give the same answer while one finishes in a millisecond and th
 
 ## The common growth rates
 
-| Big-O | Name | Example | n = 1,000,000 |
-| --- | --- | --- | --- |
-| O(1) | Constant | Dict lookup, list index | 1 step |
-| O(log n) | Logarithmic | Binary search | ~20 steps |
-| O(n) | Linear | Loop over a list | 1,000,000 steps |
-| O(n log n) | Linearithmic | Efficient sorting | ~20,000,000 steps |
-| O(n²) | Quadratic | Nested loops over the same list | 10¹² steps (hours) |
-| O(2ⁿ) | Exponential | Trying every subset | never finishes |
+| Big-O      | Name         | Example                         | n = 1,000,000      |
+| ---------- | ------------ | ------------------------------- | ------------------ |
+| O(1)       | Constant     | Dict lookup, list index         | 1 step             |
+| O(log n)   | Logarithmic  | Binary search                   | ~20 steps          |
+| O(n)       | Linear       | Loop over a list                | 1,000,000 steps    |
+| O(n log n) | Linearithmic | Efficient sorting               | ~20,000,000 steps  |
+| O(n²)      | Quadratic    | Nested loops over the same list | 10¹² steps (hours) |
+| O(2ⁿ)      | Exponential  | Trying every subset             | never finishes     |
 
 ## Reading complexity from code
 
@@ -54,12 +54,12 @@ Memory counts too. Building a new list of size n is O(n) space; using a few vari
 
 ## Know your built-ins
 
-| Python operation | Cost |
-| --- | --- |
-| `lst[i]`, `lst.append(x)`, `lst.pop()` | O(1) |
-| `x in lst`, `lst.insert(0, x)`, `lst.pop(0)` | O(n) |
-| `x in my_set`, `my_dict[key]` | O(1) average |
-| `sorted(lst)` | O(n log n) |
+| Python operation                             | Cost         |
+| -------------------------------------------- | ------------ |
+| `lst[i]`, `lst.append(x)`, `lst.pop()`       | O(1)         |
+| `x in lst`, `lst.insert(0, x)`, `lst.pop(0)` | O(n)         |
+| `x in my_set`, `my_dict[key]`                | O(1) average |
+| `sorted(lst)`                                | O(n log n)   |
 
 A surprising number of slow programs come from `x in some_list` inside a loop. Switch the list to a set.
 

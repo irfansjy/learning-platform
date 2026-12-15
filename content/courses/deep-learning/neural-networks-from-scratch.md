@@ -74,5 +74,5 @@ Each layer builds features out of the previous layer's features. In image models
 
 ## Further reading
 
-- 3Blue1Brown, *Neural Networks* video series.
-- Andrej Karpathy, *Neural Networks: Zero to Hero*.
+- 3Blue1Brown, _Neural Networks_ video series.
+- Andrej Karpathy, _Neural Networks: Zero to Hero_.

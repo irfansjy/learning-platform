@@ -25,7 +25,7 @@ jobs:
         image: postgres:17
         env:
           POSTGRES_PASSWORD: test
-        ports: ["5432:5432"]
+        ports: ['5432:5432']
         options: >-
           --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     env:
@@ -49,16 +49,16 @@ Make CI required on `main` through branch protection, so nothing merges without 
 ## A deploy job
 
 ```yaml
-  deploy:
-    needs: test
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment: production
-    steps:
-      - uses: actions/checkout@v4
-      - run: ./scripts/deploy.sh
-        env:
-          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+deploy:
+  needs: test
+  if: github.ref == 'refs/heads/main'
+  runs-on: ubuntu-latest
+  environment: production
+  steps:
+    - uses: actions/checkout@v4
+    - run: ./scripts/deploy.sh
+      env:
+        DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
 ```
 
 - `needs: test` runs deploy only after tests pass.

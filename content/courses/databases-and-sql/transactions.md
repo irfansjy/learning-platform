@@ -40,11 +40,11 @@ Fixes, from simplest:
 
 ## Isolation levels
 
-| Level | Prevents |
-| --- | --- |
-| Read committed (PostgreSQL default) | Reading uncommitted data |
-| Repeatable read | Rows changing under you within a transaction |
-| Serializable | All anomalies; transactions behave as if run one at a time, but may fail and need retrying |
+| Level                               | Prevents                                                                                   |
+| ----------------------------------- | ------------------------------------------------------------------------------------------ |
+| Read committed (PostgreSQL default) | Reading uncommitted data                                                                   |
+| Repeatable read                     | Rows changing under you within a transaction                                               |
+| Serializable                        | All anomalies; transactions behave as if run one at a time, but may fail and need retrying |
 
 ## Keep transactions short
 

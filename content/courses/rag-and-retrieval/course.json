@@ -5,10 +5,7 @@
   "description": "Retrieval-augmented generation (RAG) lets a model answer from documents it was never trained on, with citations. You will learn embeddings and similarity, vector databases, chunking, a full RAG pipeline, hybrid search with reranking, and how to measure retrieval and answer quality.",
   "level": "intermediate",
   "estimatedHours": 20,
-  "prerequisites": [
-    "llm-applications",
-    "databases-and-sql"
-  ],
+  "prerequisites": ["llm-applications", "databases-and-sql"],
   "outcomes": [
     "Embed text and search it by meaning",
     "Store and query vectors with pgvector or a vector database",

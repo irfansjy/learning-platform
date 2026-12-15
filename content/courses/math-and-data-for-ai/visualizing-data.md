@@ -27,13 +27,13 @@ pandas has quick plotting built in: `df["progress"].hist(bins=20)` or `df.plot.s
 
 ## Choosing a chart
 
-| Question | Chart |
-| --- | --- |
-| How is one variable distributed? | Histogram, box plot |
-| How do two numeric variables relate? | Scatter plot |
-| How does something change over time? | Line chart |
-| How do categories compare? | Bar chart (sorted) |
-| How do many variables correlate? | Heatmap of the correlation matrix |
+| Question                             | Chart                             |
+| ------------------------------------ | --------------------------------- |
+| How is one variable distributed?     | Histogram, box plot               |
+| How do two numeric variables relate? | Scatter plot                      |
+| How does something change over time? | Line chart                        |
+| How do categories compare?           | Bar chart (sorted)                |
+| How do many variables correlate?     | Heatmap of the correlation matrix |
 
 Seaborn builds on Matplotlib with good defaults for statistical plots:
 

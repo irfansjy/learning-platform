@@ -4,12 +4,12 @@ Comparing a query against every vector (brute force) is fine for thousands of do
 
 ## Options
 
-| Option | When it fits |
-| --- | --- |
-| In-memory NumPy or FAISS | Prototypes, small static datasets |
-| **pgvector** (PostgreSQL extension) | You already use PostgreSQL; want vectors next to relational data with transactions and filters |
-| Dedicated vector databases (Qdrant, Weaviate, Pinecone, Milvus, Chroma) | Very large scale, specialized features, managed service |
-| Search engines with vector support (OpenSearch, Elasticsearch) | Combining full-text and vector search at scale |
+| Option                                                                  | When it fits                                                                                   |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| In-memory NumPy or FAISS                                                | Prototypes, small static datasets                                                              |
+| **pgvector** (PostgreSQL extension)                                     | You already use PostgreSQL; want vectors next to relational data with transactions and filters |
+| Dedicated vector databases (Qdrant, Weaviate, Pinecone, Milvus, Chroma) | Very large scale, specialized features, managed service                                        |
+| Search engines with vector support (OpenSearch, Elasticsearch)          | Combining full-text and vector search at scale                                                 |
 
 For most applications, **pgvector is an excellent default**: one database to run, SQL filters, joins with your other tables.
 

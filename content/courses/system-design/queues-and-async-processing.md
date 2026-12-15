@@ -15,10 +15,10 @@ Benefits:
 
 ## Queues vs event streams
 
-| | Job queue (SQS, RabbitMQ, BullMQ) | Event stream (Kafka, Kinesis, Redis Streams) |
-| --- | --- | --- |
-| Model | Each message handled by one consumer, then deleted | Append-only log; many consumer groups read independently |
-| Use for | Background tasks | Event-driven architectures, analytics pipelines, replaying history |
+|         | Job queue (SQS, RabbitMQ, BullMQ)                  | Event stream (Kafka, Kinesis, Redis Streams)                       |
+| ------- | -------------------------------------------------- | ------------------------------------------------------------------ |
+| Model   | Each message handled by one consumer, then deleted | Append-only log; many consumer groups read independently           |
+| Use for | Background tasks                                   | Event-driven architectures, analytics pipelines, replaying history |
 
 ## Delivery guarantees
 
@@ -31,7 +31,7 @@ async function handleIssueCertificate(msg: { enrollmentId: string }) {
      ON CONFLICT (enrollment_id) DO NOTHING RETURNING id`,
     [msg.enrollmentId],
   )
-  if (inserted.rowCount === 0) return        // already processed
+  if (inserted.rowCount === 0) return // already processed
   await renderAndEmail(inserted.rows[0].id)
 }
 ```

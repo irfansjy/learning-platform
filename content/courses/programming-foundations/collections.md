@@ -1,11 +1,11 @@
 ## Four built-in collections
 
-| Collection | Syntax | Ordered | Mutable | Duplicates | Best for |
-| --- | --- | --- | --- | --- | --- |
-| List | `[1, 2, 3]` | yes | yes | yes | Ordered sequences you change |
-| Tuple | `(1, 2, 3)` | yes | no | yes | Fixed groups of values |
-| Dict | `{"a": 1}` | yes (insertion) | yes | unique keys | Looking things up by key |
-| Set | `{1, 2, 3}` | no | yes | no | Membership and uniqueness |
+| Collection | Syntax      | Ordered         | Mutable | Duplicates  | Best for                     |
+| ---------- | ----------- | --------------- | ------- | ----------- | ---------------------------- |
+| List       | `[1, 2, 3]` | yes             | yes     | yes         | Ordered sequences you change |
+| Tuple      | `(1, 2, 3)` | yes             | no      | yes         | Fixed groups of values       |
+| Dict       | `{"a": 1}`  | yes (insertion) | yes     | unique keys | Looking things up by key     |
+| Set        | `{1, 2, 3}` | no              | yes     | no          | Membership and uniqueness    |
 
 ## Lists
 

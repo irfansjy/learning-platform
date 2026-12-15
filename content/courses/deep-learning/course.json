@@ -5,9 +5,7 @@
   "description": "This course opens the black box. You will build a neural network from scratch, learn how training works, write PyTorch training loops, and then study embeddings, attention and the transformer, finishing with how large language models are pretrained and aligned.",
   "level": "intermediate",
   "estimatedHours": 30,
-  "prerequisites": [
-    "machine-learning-fundamentals"
-  ],
+  "prerequisites": ["machine-learning-fundamentals"],
   "outcomes": [
     "Implement a small neural network and its training step from scratch",
     "Explain backpropagation, loss functions and optimizers",

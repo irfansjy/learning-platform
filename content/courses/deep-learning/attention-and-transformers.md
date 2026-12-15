@@ -66,5 +66,5 @@ Because attention has no built-in sense of order, **positional information** is 
 
 ## Further reading
 
-- Vaswani et al., *Attention Is All You Need* (2017).
-- Jay Alammar, *The Illustrated Transformer*.
+- Vaswani et al., _Attention Is All You Need_ (2017).
+- Jay Alammar, _The Illustrated Transformer_.

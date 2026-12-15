@@ -8,12 +8,12 @@ FROM enrollments AS e
 JOIN students AS s ON s.id = e.student_id;
 ```
 
-| Join | Returns |
-| --- | --- |
-| `INNER JOIN` (or `JOIN`) | Only rows with a match on both sides |
-| `LEFT JOIN` | All rows from the left table, with `NULL`s where the right has no match |
-| `RIGHT JOIN` | Mirror of left join (rarely used) |
-| `FULL OUTER JOIN` | All rows from both sides |
+| Join                     | Returns                                                                 |
+| ------------------------ | ----------------------------------------------------------------------- |
+| `INNER JOIN` (or `JOIN`) | Only rows with a match on both sides                                    |
+| `LEFT JOIN`              | All rows from the left table, with `NULL`s where the right has no match |
+| `RIGHT JOIN`             | Mirror of left join (rarely used)                                       |
+| `FULL OUTER JOIN`        | All rows from both sides                                                |
 
 Find students who have not enrolled in anything:
 

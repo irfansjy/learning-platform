@@ -2,15 +2,15 @@
 
 REST APIs model **resources** (nouns) and use HTTP methods as the verbs:
 
-| Action | Method and path | Success status |
-| --- | --- | --- |
-| List courses | `GET /courses` | 200 |
-| Get one course | `GET /courses/{slug}` | 200 |
-| Create a course | `POST /courses` | 201 + `Location` header |
-| Replace | `PUT /courses/{slug}` | 200 |
-| Partially update | `PATCH /courses/{slug}` | 200 |
-| Delete | `DELETE /courses/{slug}` | 204 |
-| A student's enrollments | `GET /students/{id}/enrollments` | 200 |
+| Action                  | Method and path                  | Success status          |
+| ----------------------- | -------------------------------- | ----------------------- |
+| List courses            | `GET /courses`                   | 200                     |
+| Get one course          | `GET /courses/{slug}`            | 200                     |
+| Create a course         | `POST /courses`                  | 201 + `Location` header |
+| Replace                 | `PUT /courses/{slug}`            | 200                     |
+| Partially update        | `PATCH /courses/{slug}`          | 200                     |
+| Delete                  | `DELETE /courses/{slug}`         | 204                     |
+| A student's enrollments | `GET /students/{id}/enrollments` | 200                     |
 
 Avoid verbs in paths (`/getCourses`, `/createEnrollment`). For true actions that do not fit, a sub-resource reads well: `POST /enrollments/{id}/complete`.
 

@@ -5,9 +5,7 @@
   "description": "This is the core of AI engineering: turning a model into a reliable product feature. You will learn how LLMs behave from a builder's point of view, call a model API, write and iterate on prompts, get structured data back, stream responses, manage cost and latency, and build an end-to-end project.",
   "level": "intermediate",
   "estimatedHours": 25,
-  "prerequisites": [
-    "programming-foundations"
-  ],
+  "prerequisites": ["programming-foundations"],
   "outcomes": [
     "Explain tokens, context windows and why model output varies",
     "Call an LLM API with system prompts, multi-turn history and error handling",

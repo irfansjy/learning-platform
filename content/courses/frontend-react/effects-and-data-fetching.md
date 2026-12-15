@@ -8,17 +8,17 @@ import { useEffect, useState } from 'react'
 function DocumentTitle({ title }: { title: string }) {
   useEffect(() => {
     document.title = `${title} | Learning Platform`
-  }, [title])          // re-run only when title changes
+  }, [title]) // re-run only when title changes
   return null
 }
 ```
 
 The **dependency array** controls when the effect runs:
 
-| Array | Runs |
-| --- | --- |
-| omitted | after every render (rarely what you want) |
-| `[]` | once after the first render |
+| Array    | Runs                                                   |
+| -------- | ------------------------------------------------------ |
+| omitted  | after every render (rarely what you want)              |
+| `[]`     | once after the first render                            |
 | `[a, b]` | after the first render and whenever `a` or `b` changes |
 
 ## Cleanup
@@ -57,12 +57,18 @@ function CourseList() {
       .catch((err) => {
         if (err.name !== 'AbortError') setStatus('error')
       })
-    return () => controller.abort()     // cancel if the component unmounts
+    return () => controller.abort() // cancel if the component unmounts
   }, [])
 
   if (status === 'loading') return <p>Loading courses...</p>
   if (status === 'error') return <p role="alert">Could not load courses.</p>
-  return <ul>{courses.map((c) => <li key={c.slug}>{c.title}</li>)}</ul>
+  return (
+    <ul>
+      {courses.map((c) => (
+        <li key={c.slug}>{c.title}</li>
+      ))}
+    </ul>
+  )
 }
 ```
 
@@ -80,7 +86,13 @@ function CourseList() {
   })
   if (isPending) return <p>Loading...</p>
   if (error) return <p role="alert">Could not load courses.</p>
-  return <ul>{data.map((c) => <li key={c.slug}>{c.title}</li>)}</ul>
+  return (
+    <ul>
+      {data.map((c) => (
+        <li key={c.slug}>{c.title}</li>
+      ))}
+    </ul>
+  )
 }
 ```
 

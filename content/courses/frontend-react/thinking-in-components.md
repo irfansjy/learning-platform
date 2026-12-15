@@ -81,7 +81,7 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
   )
 }
 
-<Card title="Progress">
+;<Card title="Progress">
   <p>4 of 11 lessons complete</p>
 </Card>
 ```

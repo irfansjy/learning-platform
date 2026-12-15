@@ -37,11 +37,11 @@ print(coefs)
 
 ## Regression metrics
 
-| Metric | Meaning | Notes |
-| --- | --- | --- |
-| MAE | Average absolute error | Same units as the target; easy to explain |
-| RMSE | Square root of the average squared error | Penalizes large errors more |
-| R² | Fraction of variance explained (1 is perfect, 0 is no better than predicting the mean) | Unitless; can be negative |
+| Metric | Meaning                                                                                | Notes                                     |
+| ------ | -------------------------------------------------------------------------------------- | ----------------------------------------- |
+| MAE    | Average absolute error                                                                 | Same units as the target; easy to explain |
+| RMSE   | Square root of the average squared error                                               | Penalizes large errors more               |
+| R²     | Fraction of variance explained (1 is perfect, 0 is no better than predicting the mean) | Unitless; can be negative                 |
 
 Always compare against a **baseline** such as predicting the training mean.
 

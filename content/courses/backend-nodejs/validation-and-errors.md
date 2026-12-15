@@ -25,7 +25,7 @@ app.post('/courses', async (req, res) => {
     })
     return
   }
-  const course = await courseService.create(parsed.data)   // fully typed and checked
+  const course = await courseService.create(parsed.data) // fully typed and checked
   res.status(201).location(`/courses/${course.slug}`).json(course)
 })
 ```
@@ -66,7 +66,7 @@ const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {
     res.status(err.status).json({ error: { code: err.code, message: err.message } })
     return
   }
-  req.log?.error({ err }, 'unhandled error')     // log full details server-side
+  req.log?.error({ err }, 'unhandled error') // log full details server-side
   res.status(500).json({ error: { code: 'internal_error', message: 'Something went wrong' } })
 }
 

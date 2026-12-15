@@ -2,14 +2,14 @@
 
 When Python hits a problem it cannot continue from, it **raises an exception**. If nothing handles it, the program stops and prints a traceback. Common ones:
 
-| Exception | Typical cause |
-| --- | --- |
-| `ValueError` | Right type, wrong value: `int("abc")` |
-| `TypeError` | Wrong type: `"a" + 1` |
-| `KeyError` | Missing dict key |
-| `IndexError` | List index out of range |
-| `FileNotFoundError` | Opening a file that does not exist |
-| `ZeroDivisionError` | Dividing by zero |
+| Exception           | Typical cause                         |
+| ------------------- | ------------------------------------- |
+| `ValueError`        | Right type, wrong value: `int("abc")` |
+| `TypeError`         | Wrong type: `"a" + 1`                 |
+| `KeyError`          | Missing dict key                      |
+| `IndexError`        | List index out of range               |
+| `FileNotFoundError` | Opening a file that does not exist    |
+| `ZeroDivisionError` | Dividing by zero                      |
 
 ## Handling exceptions with `try`
 

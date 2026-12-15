@@ -2,14 +2,14 @@
 
 The big three cloud providers (AWS, Google Cloud, Azure) offer hundreds of services, but most applications use a handful of the same building blocks:
 
-| Need | Typical service |
-| --- | --- |
-| Run containers | AWS ECS/Fargate, Google Cloud Run, Azure Container Apps |
-| Run functions on demand | AWS Lambda, Cloud Functions, Azure Functions |
-| Managed PostgreSQL | AWS RDS, Cloud SQL, Azure Database, Neon, Supabase |
-| Store files | Amazon S3, Google Cloud Storage, Azure Blob Storage |
-| Static sites and CDNs | CloudFront, Cloudflare, Vercel, Netlify |
-| Secrets | AWS Secrets Manager, Google Secret Manager, Azure Key Vault |
+| Need                    | Typical service                                             |
+| ----------------------- | ----------------------------------------------------------- |
+| Run containers          | AWS ECS/Fargate, Google Cloud Run, Azure Container Apps     |
+| Run functions on demand | AWS Lambda, Cloud Functions, Azure Functions                |
+| Managed PostgreSQL      | AWS RDS, Cloud SQL, Azure Database, Neon, Supabase          |
+| Store files             | Amazon S3, Google Cloud Storage, Azure Blob Storage         |
+| Static sites and CDNs   | CloudFront, Cloudflare, Vercel, Netlify                     |
+| Secrets                 | AWS Secrets Manager, Google Secret Manager, Azure Key Vault |
 
 Platform-as-a-service providers (Render, Fly.io, Railway, Vercel) wrap these into a simpler experience and are excellent for portfolio projects and many startups.
 

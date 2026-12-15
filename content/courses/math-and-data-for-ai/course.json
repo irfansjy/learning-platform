@@ -5,9 +5,7 @@
   "description": "You do not need a math degree to be an AI engineer, but you do need working intuition for vectors, probability and gradients, plus fluency with the Python data stack. This course teaches the math through code and finishes with NumPy, pandas and plotting.",
   "level": "beginner",
   "estimatedHours": 25,
-  "prerequisites": [
-    "programming-foundations"
-  ],
+  "prerequisites": ["programming-foundations"],
   "outcomes": [
     "Use vectors, dot products and matrices, and explain what they mean geometrically",
     "Reason with probability, distributions and basic statistics",

@@ -6,21 +6,21 @@ Lesson content for the learning platform. The file format (tracks.json, course.j
 
 Both tracks share five foundation courses, then split, and both end with Career Launch.
 
-| Order | Software Engineer | AI Engineer |
-| --- | --- | --- |
-| 1 | Programming Foundations with Python | Programming Foundations with Python |
-| 2 | Developer Tools and Workflow | Developer Tools and Workflow |
-| 3 | Web Fundamentals | Data Structures and Algorithms |
-| 4 | Data Structures and Algorithms | Databases and SQL |
-| 5 | Databases and SQL | Math and Data for AI |
-| 6 | Frontend Development with React | Machine Learning Fundamentals |
-| 7 | Backend Development with Node.js | Deep Learning and Transformers |
-| 8 | Testing and Code Quality | Building LLM Applications |
-| 9 | DevOps and Cloud Deployment | RAG and Retrieval |
-| 10 | System Design | AI Agents and Tool Use |
-| 11 | Career Launch | Evals and LLMOps |
-| 12 | | DevOps and Cloud Deployment |
-| 13 | | Career Launch |
+| Order | Software Engineer                   | AI Engineer                         |
+| ----- | ----------------------------------- | ----------------------------------- |
+| 1     | Programming Foundations with Python | Programming Foundations with Python |
+| 2     | Developer Tools and Workflow        | Developer Tools and Workflow        |
+| 3     | Web Fundamentals                    | Data Structures and Algorithms      |
+| 4     | Data Structures and Algorithms      | Databases and SQL                   |
+| 5     | Databases and SQL                   | Math and Data for AI                |
+| 6     | Frontend Development with React     | Machine Learning Fundamentals       |
+| 7     | Backend Development with Node.js    | Deep Learning and Transformers      |
+| 8     | Testing and Code Quality            | Building LLM Applications           |
+| 9     | DevOps and Cloud Deployment         | RAG and Retrieval                   |
+| 10    | System Design                       | AI Agents and Tool Use              |
+| 11    | Career Launch                       | Evals and LLMOps                    |
+| 12    |                                     | DevOps and Cloud Deployment         |
+| 13    |                                     | Career Launch                       |
 
 There are 18 courses and 127 lessons in total. Python is the first language because it is the main language of AI work. The Software Engineer track moves to TypeScript from Web Fundamentals onward. The AI track uses Python throughout, with LLM examples written against the Claude API (Anthropic Python SDK).
 

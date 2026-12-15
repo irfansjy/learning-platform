@@ -13,25 +13,31 @@ An AI study assistant that answers questions about course material with citation
 ![Screenshot](docs/screenshot.png)
 
 ## What it does
+
 - Answers questions grounded in 127 lessons, citing the exact sections used
 - Admits when the material does not cover a question
 - Generates practice quizzes per lesson
 
 ## How it works
+
 Architecture diagram and a short explanation of the main components and data flow.
 
 ## Key decisions
+
 - Hybrid search with reranking: improved top-3 retrieval from 71% to 89% on a 60-question eval
 - pgvector instead of a separate vector database to keep operations simple
 - Prompt caching cut cost per question by 60%
 
 ## Running locally
+
 Exact commands to install, configure and run.
 
 ## Testing and evaluation
+
 How to run tests and evals; latest results.
 
 ## What I would do next
+
 Honest limitations and next steps.
 ```
 

@@ -12,11 +12,11 @@ Frameworks build a **computational graph** of every operation during the forward
 
 ## Loss functions
 
-| Task | Output layer | Loss |
-| --- | --- | --- |
-| Regression | Linear | Mean squared error |
-| Binary classification | Sigmoid | Binary cross-entropy |
-| Multiclass classification, next-token prediction | Softmax | Cross-entropy |
+| Task                                             | Output layer | Loss                 |
+| ------------------------------------------------ | ------------ | -------------------- |
+| Regression                                       | Linear       | Mean squared error   |
+| Binary classification                            | Sigmoid      | Binary cross-entropy |
+| Multiclass classification, next-token prediction | Softmax      | Cross-entropy        |
 
 ## Optimizers
 
@@ -38,12 +38,12 @@ The learning rate is the most important hyperparameter.
 
 ## Training problems and fixes
 
-| Symptom | Likely cause | Fix |
-| --- | --- | --- |
-| Loss becomes NaN | Learning rate too high, exploding gradients | Lower LR, gradient clipping |
-| Loss stuck from the start | LR too low, bug in data or labels, dead activations | Overfit a single batch to test the pipeline |
-| Training loss falls, validation rises | Overfitting | More data, augmentation, dropout, weight decay, early stopping |
-| Both losses high | Underfitting | Bigger model, train longer, better features |
+| Symptom                               | Likely cause                                        | Fix                                                            |
+| ------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------- |
+| Loss becomes NaN                      | Learning rate too high, exploding gradients         | Lower LR, gradient clipping                                    |
+| Loss stuck from the start             | LR too low, bug in data or labels, dead activations | Overfit a single batch to test the pipeline                    |
+| Training loss falls, validation rises | Overfitting                                         | More data, augmentation, dropout, weight decay, early stopping |
+| Both losses high                      | Underfitting                                        | Bigger model, train longer, better features                    |
 
 > **Tip:** Before a long training run, check that your model can drive the loss near zero on one tiny batch. If it cannot, there is a bug.
 

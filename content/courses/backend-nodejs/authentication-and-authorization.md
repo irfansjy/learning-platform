@@ -12,7 +12,7 @@ Never store passwords in plain text, and never with a fast hash like SHA-256. Us
 ```ts
 import argon2 from 'argon2'
 
-const hash = await argon2.hash(password)               // store this
+const hash = await argon2.hash(password) // store this
 const ok = await argon2.verify(hash, attemptedPassword)
 ```
 
@@ -26,9 +26,9 @@ After login, the server must recognize later requests.
 
 ```ts
 res.cookie('sid', sessionId, {
-  httpOnly: true,       // JavaScript cannot read it, which limits XSS damage
-  secure: true,         // HTTPS only
-  sameSite: 'lax',      // limits cross-site request forgery
+  httpOnly: true, // JavaScript cannot read it, which limits XSS damage
+  secure: true, // HTTPS only
+  sameSite: 'lax', // limits cross-site request forgery
   maxAge: 1000 * 60 * 60 * 24 * 7,
 })
 ```
@@ -61,7 +61,7 @@ Check permissions for **every** request that touches protected data. Two common 
 app.get('/enrollments/:id', requireUser, async (req, res) => {
   const enrollment = await enrollments.findById(req.params.id)
   if (!enrollment || (enrollment.studentId !== req.user.id && req.user.role !== 'admin')) {
-    throw new NotFoundError('enrollment')      // 404 avoids revealing that it exists
+    throw new NotFoundError('enrollment') // 404 avoids revealing that it exists
   }
   res.json(enrollment)
 })

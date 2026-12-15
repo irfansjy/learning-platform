@@ -31,10 +31,10 @@ pred = clf.predict(X_test)
 
 Accuracy alone misleads when classes are imbalanced. If 1% of payments are fraud, predicting "not fraud" always is 99% accurate and useless. Use the **confusion matrix**:
 
-|  | Predicted positive | Predicted negative |
-| --- | --- | --- |
-| Actually positive | True positive (TP) | False negative (FN) |
-| Actually negative | False positive (FP) | True negative (TN) |
+|                   | Predicted positive  | Predicted negative  |
+| ----------------- | ------------------- | ------------------- |
+| Actually positive | True positive (TP)  | False negative (FN) |
+| Actually negative | False positive (FP) | True negative (TN)  |
 
 - **Precision** = TP / (TP + FP): when we say positive, how often are we right?
 - **Recall** = TP / (TP + FN): of all real positives, how many did we catch?

@@ -5,10 +5,7 @@
   "description": "As you grow past junior level, you are expected to reason about whole systems, not just functions. This course covers design principles, scalability, caching, asynchronous processing, data at scale, and a repeatable approach to system design interviews.",
   "level": "advanced",
   "estimatedHours": 20,
-  "prerequisites": [
-    "backend-nodejs",
-    "databases-and-sql"
-  ],
+  "prerequisites": ["backend-nodejs", "databases-and-sql"],
   "outcomes": [
     "Apply core design principles to keep modules small and decoupled",
     "Estimate load and choose between vertical and horizontal scaling",

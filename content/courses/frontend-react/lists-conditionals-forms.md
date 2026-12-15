@@ -15,9 +15,13 @@ Transform arrays into elements with `.map()`. Each item needs a stable, unique `
 ## Conditional rendering
 
 ```tsx
-{isLoading && <Spinner />}
+{
+  isLoading && <Spinner />
+}
 
-{error ? <ErrorMessage error={error} /> : <LessonList lessons={lessons} />}
+{
+  error ? <ErrorMessage error={error} /> : <LessonList lessons={lessons} />
+}
 
 if (lessons.length === 0) {
   return <EmptyState message="No lessons match your search." />
@@ -56,7 +60,9 @@ function FeedbackForm({ onSubmit }: { onSubmit: (f: Feedback) => void }) {
       <label htmlFor="rating">Rating</label>
       <select id="rating" value={rating} onChange={(e) => setRating(Number(e.target.value))}>
         {[5, 4, 3, 2, 1].map((n) => (
-          <option key={n} value={n}>{n}</option>
+          <option key={n} value={n}>
+            {n}
+          </option>
         ))}
       </select>
 
@@ -68,7 +74,11 @@ function FeedbackForm({ onSubmit }: { onSubmit: (f: Feedback) => void }) {
         aria-invalid={error !== null}
         aria-describedby={error ? 'comment-error' : undefined}
       />
-      {error && <p id="comment-error" role="alert">{error}</p>}
+      {error && (
+        <p id="comment-error" role="alert">
+          {error}
+        </p>
+      )}
 
       <button type="submit">Send feedback</button>
     </form>

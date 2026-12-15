@@ -5,9 +5,7 @@
   "description": "Tests are what let a team, or an AI assistant, change code with confidence. This course covers what to test, unit tests with Vitest, integration tests, end-to-end tests with Playwright, refactoring, and how to review code critically, including code written by AI.",
   "level": "intermediate",
   "estimatedHours": 15,
-  "prerequisites": [
-    "web-fundamentals"
-  ],
+  "prerequisites": ["web-fundamentals"],
   "outcomes": [
     "Decide what to test at the unit, integration and end-to-end level",
     "Write fast, readable unit tests with Vitest",

@@ -31,11 +31,11 @@ In practice, most AI engineering problems are solved first with better prompts, 
 
 ## Model choices
 
-| Option | Pros | Cons |
-| --- | --- | --- |
-| Hosted frontier models via API | Most capable, no infrastructure | Per-token cost, data leaves your infrastructure (check provider terms), dependency on a vendor |
-| Open-weight models, self-hosted | Control, privacy, customizable | You run GPUs, usually less capable at the top end |
-| Small models | Cheap and fast | Lower quality on complex tasks |
+| Option                          | Pros                            | Cons                                                                                           |
+| ------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Hosted frontier models via API  | Most capable, no infrastructure | Per-token cost, data leaves your infrastructure (check provider terms), dependency on a vendor |
+| Open-weight models, self-hosted | Control, privacy, customizable  | You run GPUs, usually less capable at the top end                                              |
+| Small models                    | Cheap and fast                  | Lower quality on complex tasks                                                                 |
 
 Many production systems mix them: a capable model for hard steps and a smaller, faster one for simple classification or extraction.
 

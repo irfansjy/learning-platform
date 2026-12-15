@@ -43,14 +43,14 @@ Single responsibility, open/closed (extend without modifying), Liskov substituti
 
 ## Patterns you will meet
 
-| Pattern | Problem it solves | Example |
-| --- | --- | --- |
-| Strategy | Swap algorithms at runtime | Different grading strategies per quiz type |
-| Adapter | Make an external API fit your interface | Wrap each LLM provider behind one `ModelClient` |
-| Observer / pub-sub | Notify many listeners of events | "Lesson completed" triggers progress, email, analytics |
-| Repository | Hide data access behind a collection-like interface | `courses.findBySlug(slug)` |
-| Factory | Centralize complex object creation | Build configured clients from environment settings |
-| Decorator / middleware | Add behavior around a call | Logging, caching, retries |
+| Pattern                | Problem it solves                                   | Example                                                |
+| ---------------------- | --------------------------------------------------- | ------------------------------------------------------ |
+| Strategy               | Swap algorithms at runtime                          | Different grading strategies per quiz type             |
+| Adapter                | Make an external API fit your interface             | Wrap each LLM provider behind one `ModelClient`        |
+| Observer / pub-sub     | Notify many listeners of events                     | "Lesson completed" triggers progress, email, analytics |
+| Repository             | Hide data access behind a collection-like interface | `courses.findBySlug(slug)`                             |
+| Factory                | Centralize complex object creation                  | Build configured clients from environment settings     |
+| Decorator / middleware | Add behavior around a call                          | Logging, caching, retries                              |
 
 Patterns are a shared vocabulary. Use one when you recognize its problem, not to show you know it.
 

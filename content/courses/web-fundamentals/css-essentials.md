@@ -9,14 +9,17 @@ body {
   color: #1f2937;
 }
 
-.card {               /* class selector */
+.card {
+  /* class selector */
   padding: 1rem;
   border-radius: 0.5rem;
   background: white;
 }
 
-#signup-form { }      /* id selector, use sparingly */
-nav a:hover { }       /* descendant + pseudo-class */
+#signup-form {
+} /* id selector, use sparingly */
+nav a:hover {
+} /* descendant + pseudo-class */
 ```
 
 When several rules apply, the more **specific** selector wins (id beats class beats element), and among equals the later rule wins. That is the "cascade".
@@ -26,7 +29,9 @@ When several rules apply, the more **specific** selector wins (id beats class be
 Every element is a box: content, then **padding**, then **border**, then **margin**.
 
 ```css
-* { box-sizing: border-box; }  /* width includes padding and border */
+* {
+  box-sizing: border-box;
+} /* width includes padding and border */
 ```
 
 Add this rule to every project. It makes sizes behave intuitively.
@@ -38,8 +43,8 @@ Flexbox arranges items in one direction, row or column:
 ```css
 .navbar {
   display: flex;
-  justify-content: space-between;  /* main axis */
-  align-items: center;             /* cross axis */
+  justify-content: space-between; /* main axis */
+  align-items: center; /* cross axis */
   gap: 1rem;
 }
 ```
@@ -63,11 +68,18 @@ That one rule creates a responsive card grid that fits as many 16rem columns as 
 Design for small screens first, then add rules for larger ones with **media queries**:
 
 ```css
-.sidebar { display: none; }
+.sidebar {
+  display: none;
+}
 
 @media (min-width: 768px) {
-  .layout { display: grid; grid-template-columns: 16rem 1fr; }
-  .sidebar { display: block; }
+  .layout {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+  }
+  .sidebar {
+    display: block;
+  }
 }
 ```
 
@@ -82,7 +94,10 @@ CSS variables keep a design consistent:
   --color-primary: #4f46e5;
   --radius: 0.5rem;
 }
-.button { background: var(--color-primary); border-radius: var(--radius); }
+.button {
+  background: var(--color-primary);
+  border-radius: var(--radius);
+}
 ```
 
 > **Note:** In the React course you will use Tailwind CSS, which applies these same concepts through utility classes. Understanding plain CSS makes Tailwind far easier.

@@ -5,9 +5,7 @@
   "description": "Almost every application, including every AI application, is built on stored data. You will learn the relational model, write SQL from simple queries to joins and aggregations, design schemas, understand indexes and transactions, and use a database safely from application code.",
   "level": "intermediate",
   "estimatedHours": 18,
-  "prerequisites": [
-    "programming-foundations"
-  ],
+  "prerequisites": ["programming-foundations"],
   "outcomes": [
     "Write SELECT queries with filtering, sorting, joins and aggregation",
     "Design a normalized schema with keys and constraints",

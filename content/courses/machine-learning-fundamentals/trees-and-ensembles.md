@@ -45,12 +45,12 @@ result = permutation_importance(gb, X_val, y_val, n_repeats=10, random_state=0)
 
 ## When to use what
 
-| Data | Good first choices |
-| --- | --- |
+| Data                       | Good first choices                                                         |
+| -------------------------- | -------------------------------------------------------------------------- |
 | Tabular (rows and columns) | Gradient boosting, random forest, logistic/linear regression as a baseline |
-| Text understanding | Pretrained embeddings or LLMs |
-| Images, audio | Pretrained deep learning models |
-| Very small datasets | Simple models with strong regularization |
+| Text understanding         | Pretrained embeddings or LLMs                                              |
+| Images, audio              | Pretrained deep learning models                                            |
+| Very small datasets        | Simple models with strong regularization                                   |
 
 ## Exercises
 

@@ -35,14 +35,14 @@ print(notes.exists(), notes.suffix)   # True .txt
 
 **JSON** is the most common format for exchanging data between programs and over the web. It maps naturally onto Python:
 
-| JSON | Python |
-| --- | --- |
-| object `{}` | `dict` |
-| array `[]` | `list` |
-| string | `str` |
-| number | `int` / `float` |
+| JSON             | Python           |
+| ---------------- | ---------------- |
+| object `{}`      | `dict`           |
+| array `[]`       | `list`           |
+| string           | `str`            |
+| number           | `int` / `float`  |
 | `true` / `false` | `True` / `False` |
-| `null` | `None` |
+| `null`           | `None`           |
 
 ```python
 import json

@@ -51,8 +51,8 @@ Run `npm test`. Vitest watches files and reruns affected tests as you save.
 ## Useful matchers
 
 ```ts
-expect(value).toBe(3)                      // strict equality
-expect(obj).toEqual({ a: 1 })              // deep equality
+expect(value).toBe(3) // strict equality
+expect(obj).toEqual({ a: 1 }) // deep equality
 expect(list).toContain('x')
 expect(() => parse('')).toThrow('empty')
 await expect(fetchUser(1)).resolves.toMatchObject({ id: 1 })

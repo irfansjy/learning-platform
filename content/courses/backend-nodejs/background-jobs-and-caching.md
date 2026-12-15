@@ -14,14 +14,22 @@ const connection = { url: process.env.REDIS_URL }
 export const emailQueue = new Queue('emails', { connection })
 
 // in the request handler
-await emailQueue.add('welcome', { userId: user.id }, { attempts: 5, backoff: { type: 'exponential', delay: 1000 } })
+await emailQueue.add(
+  'welcome',
+  { userId: user.id },
+  { attempts: 5, backoff: { type: 'exponential', delay: 1000 } },
+)
 res.status(201).json(user)
 
 // in a separate worker process
-new Worker('emails', async (job) => {
-  const user = await users.findById(job.data.userId)
-  await sendWelcomeEmail(user)
-}, { connection })
+new Worker(
+  'emails',
+  async (job) => {
+    const user = await users.findById(job.data.userId)
+    await sendWelcomeEmail(user)
+  },
+  { connection },
+)
 ```
 
 Design jobs to be:
@@ -45,13 +53,13 @@ async function getCourse(slug: string) {
   if (cached) return JSON.parse(cached)
 
   const course = await db.findCourseBySlug(slug)
-  if (course) await redis.set(key, JSON.stringify(course), { EX: 300 })   // expire in 5 minutes
+  if (course) await redis.set(key, JSON.stringify(course), { EX: 300 }) // expire in 5 minutes
   return course
 }
 
 async function updateCourse(slug: string, changes: Partial<Course>) {
   const course = await db.updateCourse(slug, changes)
-  await redis.del(`course:${slug}`)            // invalidate
+  await redis.del(`course:${slug}`) // invalidate
   return course
 }
 ```

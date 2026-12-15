@@ -4,15 +4,15 @@ The way you represent data often matters more than which algorithm you choose. *
 
 ## Common transformations
 
-| Raw data | Transformation |
-| --- | --- |
-| Numeric with very different scales | Standardize (`StandardScaler`) |
-| Skewed numbers (income, prices) | Log transform |
-| Categories (country, course level) | One-hot encoding |
-| Ordered categories (beginner, intermediate, advanced) | Ordinal encoding |
-| Dates | Day of week, month, "days since signup" |
-| Text | TF-IDF, or embeddings from a pretrained model |
-| Missing values | Impute (median, most frequent) plus a "was missing" flag |
+| Raw data                                              | Transformation                                           |
+| ----------------------------------------------------- | -------------------------------------------------------- |
+| Numeric with very different scales                    | Standardize (`StandardScaler`)                           |
+| Skewed numbers (income, prices)                       | Log transform                                            |
+| Categories (country, course level)                    | One-hot encoding                                         |
+| Ordered categories (beginner, intermediate, advanced) | Ordinal encoding                                         |
+| Dates                                                 | Day of week, month, "days since signup"                  |
+| Text                                                  | TF-IDF, or embeddings from a pretrained model            |
+| Missing values                                        | Impute (median, most frequent) plus a "was missing" flag |
 
 Domain knowledge creates the best features: "lessons completed in the last 7 days" predicts course completion far better than raw timestamps.
 

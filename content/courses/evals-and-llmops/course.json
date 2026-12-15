@@ -5,9 +5,7 @@
   "description": "What separates an AI demo from an AI product is evaluation and operations. You will build eval sets, use automated and model-graded scoring, trace and monitor LLM apps, deploy them, defend against prompt injection and data leaks, and learn when fine-tuning is worth it.",
   "level": "advanced",
   "estimatedHours": 20,
-  "prerequisites": [
-    "llm-applications"
-  ],
+  "prerequisites": ["llm-applications"],
   "outcomes": [
     "Build an eval set and use it as a regression test",
     "Grade outputs with code checks and LLM-as-judge",

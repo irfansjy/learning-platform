@@ -14,11 +14,11 @@ class Node:
 head = Node(1, Node(2, Node(3)))
 ```
 
-| Operation | Array | Linked list |
-| --- | --- | --- |
-| Access item i | O(1) | O(n) |
-| Insert/delete at front | O(n) | O(1) |
-| Insert/delete after a known node | O(n) | O(1) |
+| Operation                        | Array | Linked list |
+| -------------------------------- | ----- | ----------- |
+| Access item i                    | O(1)  | O(n)        |
+| Insert/delete at front           | O(n)  | O(1)        |
+| Insert/delete after a known node | O(n)  | O(1)        |
 
 In everyday Python you will rarely build linked lists, but they underlie `deque`, LRU caches and many interview questions, and they are the best way to practice pointer manipulation.
 

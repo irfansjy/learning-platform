@@ -10,18 +10,18 @@ Relational databases store data in **tables**. Each **row** is one record, each 
 
 `students`
 
-| id | name | email | joined_on |
-| --- | --- | --- | --- |
-| 1 | Ada | ada@example.com | 2026-01-10 |
-| 2 | Linus | linus@example.com | 2026-02-02 |
+| id  | name  | email             | joined_on  |
+| --- | ----- | ----------------- | ---------- |
+| 1   | Ada   | ada@example.com   | 2026-01-10 |
+| 2   | Linus | linus@example.com | 2026-02-02 |
 
 `enrollments`
 
-| id | student_id | course_slug | progress |
-| --- | --- | --- | --- |
-| 1 | 1 | programming-foundations | 0.8 |
-| 2 | 1 | databases-and-sql | 0.1 |
-| 3 | 2 | programming-foundations | 0.3 |
+| id  | student_id | course_slug             | progress |
+| --- | ---------- | ----------------------- | -------- |
+| 1   | 1          | programming-foundations | 0.8      |
+| 2   | 1          | databases-and-sql       | 0.1      |
+| 3   | 2          | programming-foundations | 0.3      |
 
 ## Keys
 

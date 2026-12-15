@@ -40,7 +40,7 @@ Your server fetching a user-supplied URL can be tricked into calling internal se
 
 ```ts
 import helmet from 'helmet'
-app.use(helmet())   // sets CSP, HSTS, X-Content-Type-Options and more
+app.use(helmet()) // sets CSP, HSTS, X-Content-Type-Options and more
 ```
 
 ## Principle of least privilege

@@ -5,9 +5,7 @@
   "description": "Every software engineer, and most AI engineers, ship things that run on the web. This course explains what happens between typing a URL and seeing a page, then builds up the three languages of the browser and finishes with TypeScript, the typed JavaScript used across modern frontend and backend codebases.",
   "level": "beginner",
   "estimatedHours": 20,
-  "prerequisites": [
-    "programming-foundations"
-  ],
+  "prerequisites": ["programming-foundations"],
   "outcomes": [
     "Explain HTTP requests, responses, status codes and headers",
     "Write semantic, accessible HTML and lay it out with modern CSS",

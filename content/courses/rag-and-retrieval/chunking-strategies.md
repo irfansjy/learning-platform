@@ -6,12 +6,12 @@ Chunking quality has a large effect on RAG quality. Chunks that are too small lo
 
 ## Strategies
 
-| Strategy | How | Good for |
-| --- | --- | --- |
-| Fixed size with overlap | Every N tokens, overlapping M tokens | Uniform plain text; a simple baseline |
-| Recursive splitting | Split by paragraphs, then sentences, until under a size limit | General prose |
-| Structure-aware | Split on headings, list items, code blocks, table rows | Markdown, HTML, documentation, code |
-| Semantic | Split where embedding similarity between sentences drops | Long unstructured text |
+| Strategy                | How                                                           | Good for                              |
+| ----------------------- | ------------------------------------------------------------- | ------------------------------------- |
+| Fixed size with overlap | Every N tokens, overlapping M tokens                          | Uniform plain text; a simple baseline |
+| Recursive splitting     | Split by paragraphs, then sentences, until under a size limit | General prose                         |
+| Structure-aware         | Split on headings, list items, code blocks, table rows        | Markdown, HTML, documentation, code   |
+| Semantic                | Split where embedding similarity between sentences drops      | Long unstructured text                |
 
 For documentation like this curriculum, **structure-aware** chunking by heading is a strong default.
 

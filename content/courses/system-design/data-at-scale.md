@@ -29,15 +29,15 @@ Choose per feature, not per system.
 
 ## Choosing data stores
 
-| Need | Good fit |
-| --- | --- |
-| General application data, transactions | PostgreSQL / MySQL |
-| Caching, rate limits, short-lived data | Redis |
-| Full-text search | PostgreSQL full-text, OpenSearch/Elasticsearch |
-| Semantic search over embeddings | pgvector, or a dedicated vector database |
-| Huge analytical queries | A columnar warehouse (BigQuery, Snowflake, ClickHouse, DuckDB) |
-| Files and media | Object storage (S3) |
-| Massive write-heavy key-value workloads | DynamoDB, Cassandra |
+| Need                                    | Good fit                                                       |
+| --------------------------------------- | -------------------------------------------------------------- |
+| General application data, transactions  | PostgreSQL / MySQL                                             |
+| Caching, rate limits, short-lived data  | Redis                                                          |
+| Full-text search                        | PostgreSQL full-text, OpenSearch/Elasticsearch                 |
+| Semantic search over embeddings         | pgvector, or a dedicated vector database                       |
+| Huge analytical queries                 | A columnar warehouse (BigQuery, Snowflake, ClickHouse, DuckDB) |
+| Files and media                         | Object storage (S3)                                            |
+| Massive write-heavy key-value workloads | DynamoDB, Cassandra                                            |
 
 Many successful products run on PostgreSQL plus Redis plus object storage for years.
 

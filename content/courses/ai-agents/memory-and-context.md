@@ -13,11 +13,11 @@ Agents accumulate context quickly: every tool call and result is appended to the
 
 Models remember nothing between conversations. Products build memory explicitly:
 
-| Kind | Example | Implementation |
-| --- | --- | --- |
-| User profile facts | "Prefers Python examples; goal is an AI engineer role" | Structured records the app loads into the system prompt |
-| Episodic memory | Summaries of past sessions | Stored summaries, retrieved by recency or similarity |
-| Knowledge / notes | Things the agent learned about a codebase | Files or a database the agent reads and writes through tools |
+| Kind               | Example                                                | Implementation                                               |
+| ------------------ | ------------------------------------------------------ | ------------------------------------------------------------ |
+| User profile facts | "Prefers Python examples; goal is an AI engineer role" | Structured records the app loads into the system prompt      |
+| Episodic memory    | Summaries of past sessions                             | Stored summaries, retrieved by recency or similarity         |
+| Knowledge / notes  | Things the agent learned about a codebase              | Files or a database the agent reads and writes through tools |
 
 A simple, effective pattern is a **memory tool**: the agent can read and write notes (for example Markdown files) and is instructed to check them at the start of a task and update them when it learns something durable.
 

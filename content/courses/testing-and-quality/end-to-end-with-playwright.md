@@ -56,7 +56,11 @@ Playwright runs headless in CI. Configure the `webServer` option so it starts yo
 ```ts
 // playwright.config.ts
 export default defineConfig({
-  webServer: { command: 'npm run preview', url: 'http://localhost:4173', reuseExistingServer: !process.env.CI },
+  webServer: {
+    command: 'npm run preview',
+    url: 'http://localhost:4173',
+    reuseExistingServer: !process.env.CI,
+  },
   use: { baseURL: 'http://localhost:4173', trace: 'on-first-retry' },
   retries: process.env.CI ? 2 : 0,
 })

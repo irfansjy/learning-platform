@@ -1,13 +1,13 @@
 ## Common interview formats
 
-| Format | What it tests | How to prepare |
-| --- | --- | --- |
-| Coding (live or take-home) | Problem solving, data structures, clean code | DSA course, timed practice, talk aloud |
-| Practical / pair programming | Building a small feature in a realistic codebase, debugging | Build projects, practice in unfamiliar codebases |
-| System design | Architecture, trade-offs (mid-level and above, sometimes junior) | System design course, mock interviews |
-| AI engineering exercises | Build or improve an LLM feature, design evals, debug a RAG pipeline | LLM, RAG, agents and evals courses; your portfolio |
-| Project deep dive | Depth of understanding of your own work | Know every decision in your projects |
-| ML fundamentals (AI roles) | Metrics, overfitting, validation, model choice | ML fundamentals course |
+| Format                       | What it tests                                                       | How to prepare                                     |
+| ---------------------------- | ------------------------------------------------------------------- | -------------------------------------------------- |
+| Coding (live or take-home)   | Problem solving, data structures, clean code                        | DSA course, timed practice, talk aloud             |
+| Practical / pair programming | Building a small feature in a realistic codebase, debugging         | Build projects, practice in unfamiliar codebases   |
+| System design                | Architecture, trade-offs (mid-level and above, sometimes junior)    | System design course, mock interviews              |
+| AI engineering exercises     | Build or improve an LLM feature, design evals, debug a RAG pipeline | LLM, RAG, agents and evals courses; your portfolio |
+| Project deep dive            | Depth of understanding of your own work                             | Know every decision in your projects               |
+| ML fundamentals (AI roles)   | Metrics, overfitting, validation, model choice                      | ML fundamentals course                             |
 
 ## Coding interviews
 

@@ -5,9 +5,7 @@
   "description": "React is the most widely used library for building web interfaces. This course teaches you to think in components, manage state and side effects, fetch data, route between pages, style with Tailwind CSS, and ship interfaces that are fast and accessible.",
   "level": "intermediate",
   "estimatedHours": 30,
-  "prerequisites": [
-    "web-fundamentals"
-  ],
+  "prerequisites": ["web-fundamentals"],
   "outcomes": [
     "Break a UI into reusable, typed React components",
     "Manage local and shared state, and handle forms",

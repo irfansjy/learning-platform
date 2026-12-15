@@ -45,18 +45,18 @@ def longest_unique_substring(s: str) -> int:
 
 ## Pattern recognition cheat sheet
 
-| Clue in the problem | Try |
-| --- | --- |
-| "Have I seen this before?", counts, pairs | Hash map / set |
-| Sorted input, pairs, palindromes | Two pointers |
-| Contiguous subarray or substring | Sliding window, prefix sums |
-| Nested structure, matching brackets, "next greater" | Stack |
-| Shortest path, levels, minimum steps | BFS |
-| All combinations / permutations | Backtracking |
-| Top k, running median, scheduling | Heap |
-| Overlapping subproblems, "number of ways", min/max cost | Dynamic programming |
-| Sorted data or monotonic yes/no question | Binary search |
-| Dependencies, ordering | Graph + topological sort |
+| Clue in the problem                                     | Try                         |
+| ------------------------------------------------------- | --------------------------- |
+| "Have I seen this before?", counts, pairs               | Hash map / set              |
+| Sorted input, pairs, palindromes                        | Two pointers                |
+| Contiguous subarray or substring                        | Sliding window, prefix sums |
+| Nested structure, matching brackets, "next greater"     | Stack                       |
+| Shortest path, levels, minimum steps                    | BFS                         |
+| All combinations / permutations                         | Backtracking                |
+| Top k, running median, scheduling                       | Heap                        |
+| Overlapping subproblems, "number of ways", min/max cost | Dynamic programming         |
+| Sorted data or monotonic yes/no question                | Binary search               |
+| Dependencies, ordering                                  | Graph + topological sort    |
 
 ## Practicing well
 

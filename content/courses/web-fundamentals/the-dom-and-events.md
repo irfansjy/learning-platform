@@ -20,7 +20,7 @@ const title = document.querySelector('#title')
 title.textContent = 'My tasks'
 title.classList.add('highlight')
 
-const items = document.querySelectorAll('li')   // all matches
+const items = document.querySelectorAll('li') // all matches
 ```
 
 `querySelector` takes any CSS selector.
@@ -45,7 +45,7 @@ Respond to clicks, typing, submissions and more with `addEventListener`:
 const form = document.querySelector('#task-form')
 
 form.addEventListener('submit', (event) => {
-  event.preventDefault()               // stop the page reloading
+  event.preventDefault() // stop the page reloading
   const input = form.elements.task
   addTask(input.value.trim())
   input.value = ''

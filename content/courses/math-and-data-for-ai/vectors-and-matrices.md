@@ -90,4 +90,4 @@ The rule for shapes: `(m, n) @ (n, p)` gives `(m, p)`. The inner dimensions must
 
 ## Further reading
 
-- 3Blue1Brown, *Essence of Linear Algebra* video series.
+- 3Blue1Brown, _Essence of Linear Algebra_ video series.

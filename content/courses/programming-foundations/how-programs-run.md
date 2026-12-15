@@ -16,10 +16,10 @@ You write programs as **source code**: plain text in a programming language such
 
 There are two broad strategies:
 
-| Strategy | How it works | Examples |
-| --- | --- | --- |
-| Compiled | A compiler translates the whole program to machine code ahead of time, producing an executable file | C, Rust, Go |
-| Interpreted | An interpreter reads your program and carries it out as it goes | Python, JavaScript (with just-in-time compilation behind the scenes) |
+| Strategy    | How it works                                                                                        | Examples                                                             |
+| ----------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Compiled    | A compiler translates the whole program to machine code ahead of time, producing an executable file | C, Rust, Go                                                          |
+| Interpreted | An interpreter reads your program and carries it out as it goes                                     | Python, JavaScript (with just-in-time compilation behind the scenes) |
 
 Python is interpreted. When you run `python hello.py`, the Python interpreter reads your file, converts it to an internal form called bytecode, and executes it line by line. This is why you can change one line and rerun immediately, which makes Python great for learning and for experimentation.
 

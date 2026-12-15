@@ -51,7 +51,7 @@ Compose runs several containers together, such as your API, PostgreSQL and Redis
 services:
   api:
     build: .
-    ports: ["3000:3000"]
+    ports: ['3000:3000']
     environment:
       DATABASE_URL: postgres://postgres:dev@db:5432/postgres
       REDIS_URL: redis://cache:6379

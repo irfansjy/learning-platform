@@ -29,7 +29,7 @@ export default defineConfig({ plugins: [react(), tailwindcss()] })
 
 ```css
 /* src/index.css */
-@import "tailwindcss";
+@import 'tailwindcss';
 ```
 
 ## Responsive design and states
@@ -53,11 +53,11 @@ Unprefixed classes apply to all sizes (mobile first); `sm:`, `md:`, `lg:` apply 
 Customize the design system in CSS:
 
 ```css
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --color-brand-500: oklch(0.62 0.19 270);
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
 }
 ```
 

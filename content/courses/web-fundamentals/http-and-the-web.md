@@ -30,12 +30,12 @@ Authorization: Bearer eyJhbGci...
 {"courseId": 42}
 ```
 
-| Method | Meaning | Has body? |
-| --- | --- | --- |
-| `GET` | Read a resource | No |
-| `POST` | Create something or trigger an action | Yes |
-| `PUT` / `PATCH` | Replace / partially update | Yes |
-| `DELETE` | Remove | Usually no |
+| Method          | Meaning                               | Has body?  |
+| --------------- | ------------------------------------- | ---------- |
+| `GET`           | Read a resource                       | No         |
+| `POST`          | Create something or trigger an action | Yes        |
+| `PUT` / `PATCH` | Replace / partially update            | Yes        |
+| `DELETE`        | Remove                                | Usually no |
 
 ## HTTP responses
 
@@ -49,12 +49,12 @@ Cache-Control: no-store
 
 Status codes are grouped by their first digit:
 
-| Range | Meaning | Common examples |
-| --- | --- | --- |
-| 2xx | Success | 200 OK, 201 Created, 204 No Content |
-| 3xx | Redirect | 301 Moved Permanently, 304 Not Modified |
-| 4xx | Client error | 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 429 Too Many Requests |
-| 5xx | Server error | 500 Internal Server Error, 503 Service Unavailable |
+| Range | Meaning      | Common examples                                                                        |
+| ----- | ------------ | -------------------------------------------------------------------------------------- |
+| 2xx   | Success      | 200 OK, 201 Created, 204 No Content                                                    |
+| 3xx   | Redirect     | 301 Moved Permanently, 304 Not Modified                                                |
+| 4xx   | Client error | 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 429 Too Many Requests |
+| 5xx   | Server error | 500 Internal Server Error, 503 Service Unavailable                                     |
 
 ## HTTP is stateless
 

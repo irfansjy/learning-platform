@@ -5,9 +5,7 @@
   "description": "Data structures and algorithms are how you reason about whether code will still work when the input is a million times bigger, and they remain a core part of technical interviews. This course covers complexity analysis, the essential structures, recursion, graphs, and a set of reusable problem-solving patterns, all in Python.",
   "level": "intermediate",
   "estimatedHours": 30,
-  "prerequisites": [
-    "programming-foundations"
-  ],
+  "prerequisites": ["programming-foundations"],
   "outcomes": [
     "Analyze time and space complexity with Big-O notation",
     "Pick between arrays, hash maps, stacks, queues, trees and graphs",
