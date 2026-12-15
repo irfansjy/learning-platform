@@ -6,12 +6,12 @@
       "lesson": "code-quality-and-typing",
       "question": "What does the DORA research find about speed and stability?",
       "choices": [
-        "The best teams ship more often and more reliably at the same time; they are not a trade-off",
-        "Faster teams are always less stable",
-        "Stable teams deploy once a quarter",
-        "Speed matters only for startups"
+        "Speed only matters for startups; larger companies should favor stability",
+        "Faster teams are always less stable, so each team must pick one goal",
+        "The most stable teams deploy once a quarter after long testing phases",
+        "The best teams ship more often and more reliably; it isn't a trade-off"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Practices that keep changes small, checked and easy to undo enable both."
     },
     {
@@ -20,12 +20,12 @@
       "lesson": "code-quality-and-typing",
       "question": "What is the main benefit of a formatter?",
       "choices": [
-        "It speeds up the program",
-        "It ends style debates, so diffs show only real changes",
-        "It finds bugs",
-        "It adds types"
+        "It adds type annotations to code that doesn't have them",
+        "It finds logic bugs by checking each function's behavior",
+        "It makes the program run faster by removing whitespace",
+        "It ends style debates, so diffs show only real changes"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Prettier, Biome, Ruff format and Black are examples."
     },
     {
@@ -34,12 +34,12 @@
       "lesson": "code-quality-and-typing",
       "question": "How should you adopt linter rules?",
       "choices": [
-        "Enable every rule on day one",
-        "Disable rules that report errors",
-        "Start from a recommended set and add rules when a real bug slips through",
-        "Only lint before releases"
+        "Start from a recommended set, and add rules when a real bug slips by",
+        "Turn off any rule as soon as it reports errors in existing code",
+        "Turn on every available rule on day one so nothing is ever missed",
+        "Run the linter only right before releases to avoid slowing work"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Linters catch likely mistakes like a missing `await` or accidental `any`."
     },
     {
@@ -62,10 +62,10 @@
       "lesson": "code-quality-and-typing",
       "question": "Why expose checks as the same scripts everywhere, like `npm run lint` and `npm run typecheck`?",
       "choices": [
-        "To hide the commands",
-        "It is shorter to type",
-        "Developers, CI and AI agents then all run identical checks",
-        "npm requires it"
+        "npm refuses to run any tool unless it is in a script",
+        "Script names are shorter to type than the full commands",
+        "Developers, CI and AI agents then all run the same checks",
+        "It hides the real commands so they can be changed later"
       ],
       "answer": 2,
       "explanation": "Run them in the editor, in pre-commit hooks and in CI."
@@ -76,10 +76,10 @@
       "lesson": "code-quality-and-typing",
       "question": "Where should quality checks run so they always help?",
       "choices": [
-        "Only in the editor",
-        "In the editor, in pre-commit hooks, and in CI where failures block merging",
-        "Only before releases",
-        "Only in CI"
+        "Only right before a release, so day-to-day work isn't interrupted",
+        "In the editor, in pre-commit hooks, and in CI where failures block merges",
+        "Only in the editor, since that is where developers see problems first",
+        "Only in CI, so local commits stay fast and checks run in one place"
       ],
       "answer": 1,
       "explanation": "Each layer gives faster feedback than the next."
@@ -118,12 +118,12 @@
       "lesson": "testing-strategy-and-ci",
       "question": "In continuous integration, what is the team's top priority when main is red?",
       "choices": [
-        "Shipping new features",
-        "Adding more tests",
-        "Waiting for the next release",
-        "Fixing main, because main must always be releasable"
+        "Waiting for the next scheduled release to fix it",
+        "Fixing main, because main must always be releasable",
+        "Writing more tests before anyone touches main",
+        "Shipping the features that were already planned"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Branch protection with required checks keeps broken code out."
     },
     {
@@ -160,12 +160,12 @@
       "lesson": "testing-strategy-and-ci",
       "question": "Where should slow suites like end-to-end tests, evals and security scans run?",
       "choices": [
-        "Only in production",
-        "Never",
+        "Only in production, against live traffic",
         "On a schedule or after merge",
-        "On every keystroke"
+        "On every keystroke in the editor",
+        "Never; they are too slow to be worth it"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Keep PR checks fast and push slower checks later."
     },
     {
@@ -174,12 +174,12 @@
       "lesson": "trunk-based-development-and-review",
       "question": "What is trunk-based development?",
       "choices": [
-        "Releasing directly from developers' laptops",
-        "Each feature lives on its own branch for weeks",
-        "Only one developer commits per day",
-        "Everyone integrates into one main branch at least daily using short-lived branches"
+        "Everyone merges into one main branch at least daily via short-lived branches",
+        "Each feature lives on its own long-running branch for weeks before merging",
+        "Developers release straight from their laptops without a shared branch",
+        "Only one developer may commit to the main branch on any given day"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Unfinished features are merged hidden behind feature flags."
     },
     {
@@ -188,12 +188,12 @@
       "lesson": "trunk-based-development-and-review",
       "question": "Why prefer a 50-line change over a 3,000-line change?",
       "choices": [
-        "Fewer lines run faster",
-        "Git limits commits to 100 lines",
-        "It is easy to review, test and roll back, and unlikely to conflict",
-        "Reviewers prefer short code"
+        "Git refuses any commit that changes more than 100 lines",
+        "Reviewers prefer short code, whatever the change is for",
+        "Fewer changed lines make the program run faster in production",
+        "It's easy to review, test and roll back, and unlikely to conflict"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Small batches are the single most useful delivery habit."
     },
     {
@@ -216,12 +216,12 @@
       "lesson": "trunk-based-development-and-review",
       "question": "What does a CODEOWNERS file do?",
       "choices": [
-        "Lists who wrote each line",
-        "Routes changes to the right reviewers automatically",
-        "Blocks all merges",
-        "Formats code"
+        "Formats code according to each team's style rules",
+        "Lists who originally wrote each line in the repo",
+        "Blocks every merge until all owners have approved",
+        "Routes changes to the right reviewers automatically"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Branch protection can require code owners' approval."
     },
     {
@@ -230,12 +230,12 @@
       "lesson": "trunk-based-development-and-review",
       "question": "What are Conventional Commits prefixes like `feat:` and `fix:` used for?",
       "choices": [
-        "Running tests",
-        "Generating changelogs automatically",
-        "Encrypting commits",
-        "Assigning reviewers"
+        "Deciding which tests to run in CI",
+        "Signing and encrypting each commit",
+        "Assigning reviewers to the pull request",
+        "Generating changelogs automatically"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Commit summaries should still be short and imperative."
     },
     {
@@ -253,12 +253,12 @@
       "lesson": "continuous-delivery-and-feature-flags",
       "question": "What is the difference between continuous delivery and continuous deployment?",
       "choices": [
-        "They are the same",
-        "Delivery skips tests",
-        "Deployment happens quarterly",
-        "Delivery keeps every passing change ready to release; deployment ships every passing change to production automatically"
+        "They are two names for the same practice, used by different tool vendors",
+        "Delivery keeps each passing change releasable; deployment ships it automatically",
+        "Delivery skips the test suite to ship faster; deployment always runs it first",
+        "Deployment happens once a quarter; delivery happens every day of the week"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Both rely on small, frequent, routine releases."
     },
     {
@@ -281,12 +281,12 @@
       "lesson": "continuous-delivery-and-feature-flags",
       "question": "Why does the flag check use `stableHash(userId) % 100 < rolloutPercent`?",
       "choices": [
-        "To pick the oldest users first",
-        "To randomize the experience on each page load",
-        "To encrypt the user ID",
-        "So the same user always gets the same answer during a progressive rollout"
+        "So the same user always gets the same answer during a rollout",
+        "So the user ID is encrypted before it is sent to the flag service",
+        "So the oldest user accounts get the new feature before others",
+        "So each page load gets a fresh random variant for that user"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Consistent bucketing avoids flickering between versions."
     },
     {
@@ -295,12 +295,12 @@
       "lesson": "continuous-delivery-and-feature-flags",
       "question": "Why are feature flags technical debt?",
       "choices": [
-        "They slow down every request",
-        "They cannot be tested",
-        "Old flags and code paths pile up; each needs an owner, an expiry date and removal after rollout",
-        "They require a paid service"
+        "Old flags pile up; each needs an owner, an expiry and removal after rollout",
+        "Every flag check adds a network call, which slows down each request a lot",
+        "Code behind a flag cannot be tested until the flag is turned on for everyone",
+        "Feature flags require a paid third-party service that charges per check"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Delete the flag and the old code path once a feature is fully rolled out."
     },
     {
@@ -337,12 +337,12 @@
       "lesson": "security-by-default",
       "question": "What does \"shifting security left\" mean?",
       "choices": [
-        "Running security scans in production only",
-        "Building security into everyday development with defaults, templates and automated checks",
-        "Moving security to the end of the project",
-        "Letting the security team handle everything"
+        "Running security scans in production only, against live traffic",
+        "Letting the security team handle everything so developers can focus",
+        "Building security into everyday work with defaults, templates and checks",
+        "Moving all security work to the end of the project before launch"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Problems are cheapest to fix before code merges."
     },
     {
@@ -351,12 +351,12 @@
       "lesson": "security-by-default",
       "question": "How does the lesson recommend handling authorization?",
       "choices": [
-        "Only for admin routes",
-        "Ad hoc checks in each handler",
-        "Only in the frontend",
-        "Checked in one place, such as middleware or a policy function, with auth required by default"
+        "Checked ad hoc inside each handler, close to the code it protects",
+        "Checked in one place, like middleware, with auth required by default",
+        "Checked only in the frontend, by hiding buttons users can't use",
+        "Checked only on admin routes, since other routes are low risk"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Deny by default; public endpoints are explicit exceptions."
     },
     {
@@ -379,12 +379,12 @@
       "lesson": "security-by-default",
       "question": "Why commit lockfiles and install with `npm ci` or `uv sync`?",
       "choices": [
-        "Because Git requires them",
-        "To avoid installing dependencies",
-        "To speed up the editor",
-        "For reproducible builds with pinned dependency versions"
+        "For reproducible builds with pinned dependency versions",
+        "Because Git refuses to commit a project without them",
+        "To skip installing dependencies on the CI machines",
+        "To speed up autocomplete and type checks in the editor"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Lockfiles are part of supply chain security."
     },
     {
@@ -393,12 +393,12 @@
       "lesson": "security-by-default",
       "question": "What do SAST tools such as CodeQL or Semgrep do?",
       "choices": [
-        "Find risky code patterns through static analysis",
-        "Format code",
-        "Manage secrets",
-        "Load-test the application"
+        "Store and rotate secrets for each environment",
+        "Load-test the application under heavy traffic",
+        "Format code consistently across the repository",
+        "Find risky code patterns through static analysis"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Treat high-severity findings like failing tests."
     },
     {
@@ -421,12 +421,12 @@
       "lesson": "observability-in-practice",
       "question": "What is an error budget?",
       "choices": [
-        "The gap between 100% and the SLO; while it remains you ship freely, when it is used up you prioritize reliability",
-        "Money set aside for outages",
-        "The number of allowed bugs per sprint",
-        "A list of known errors"
+        "The number of bugs a team is allowed to ship in each sprint",
+        "Money set aside each quarter to pay customers back after outages",
+        "The gap between 100% and the SLO; when it runs out, reliability comes first",
+        "A shared list of known errors that the team has chosen not to fix"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "It turns reliability arguments into data."
     },
     {
@@ -436,9 +436,9 @@
       "question": "Which is an example of an SLI?",
       "choices": [
         "The share of lesson page requests that succeed in under 500 ms",
-        "Total lines of log output",
-        "The number of engineers on call",
-        "\"99.5% over 30 days\""
+        "The total number of log lines the service writes each day",
+        "\"99.5% over 30 days,\" the target the team has agreed on",
+        "The number of engineers on the on-call rotation this week"
       ],
       "answer": 0,
       "explanation": "An SLI measures user experience; an SLO sets a target for it."
@@ -449,12 +449,12 @@
       "lesson": "observability-in-practice",
       "question": "What must every alert have?",
       "choices": [
-        "A loud sound",
-        "A dashboard screenshot",
-        "An owner, an actionable meaning and a linked runbook",
-        "An executive summary"
+        "A loud sound so that nobody can miss it at night",
+        "An executive summary for leadership to read later",
+        "A screenshot of the dashboard at the time it fired",
+        "An owner, an actionable meaning and a linked runbook"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Review noisy alerts regularly and delete or fix them."
     },
     {
@@ -477,12 +477,12 @@
       "lesson": "observability-in-practice",
       "question": "During an incident, what comes first?",
       "choices": [
-        "Assigning blame",
-        "Writing the postmortem",
-        "Finding the root cause",
-        "Mitigating, for example rolling back or turning off a flag"
+        "Finding the root cause before changing anything at all",
+        "Writing the postmortem while the details are still fresh",
+        "Mitigating, for example rolling back or turning off a flag",
+        "Finding out who caused it so they can explain what happened"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Mitigate first, then fix the root cause."
     },
     {
@@ -519,10 +519,10 @@
       "lesson": "simple-design-and-adrs",
       "question": "What does \"prefer boring technology\" mean?",
       "choices": [
-        "Use well-understood tools your team knows, and spend novelty only where it brings a real advantage",
-        "Avoid databases",
-        "Use the oldest version of every library",
-        "Never use new tools"
+        "Use well-understood tools your team knows, saving novelty for real gains",
+        "Never adopt new tools, even when they bring a clear advantage",
+        "Avoid databases and keep data in files, since they are simpler to run",
+        "Use the oldest available version of every library to reduce surprises"
       ],
       "answer": 0,
       "explanation": "Every new technology adds operational cost."
@@ -533,12 +533,12 @@
       "lesson": "simple-design-and-adrs",
       "question": "What is an ADR?",
       "choices": [
-        "A short document recording one significant decision, stored in the repository",
-        "An automated deployment report",
-        "A code review comment",
-        "A test report"
+        "A code review comment that blocks a pull request from merging",
+        "A test report listing which checks passed in the last CI run",
+        "A short document recording one significant decision, kept in the repo",
+        "An automated deployment report generated after each release"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "It captures context, decision, alternatives and consequences."
     },
     {
@@ -547,10 +547,10 @@
       "lesson": "simple-design-and-adrs",
       "question": "A decision recorded in an ADR changes. What should you do?",
       "choices": [
-        "Write a new ADR that supersedes it, and mark the old one as superseded",
-        "Delete the old ADR",
-        "Nothing",
-        "Edit the old ADR to match"
+        "Write a new ADR that supersedes it, and mark the old one superseded",
+        "Edit the old ADR in place so it matches the new decision",
+        "Delete the old ADR so nobody follows the outdated decision",
+        "Nothing; ADRs are historical and never need to change"
       ],
       "answer": 0,
       "explanation": "Never rewrite history; the trail of reasoning matters."
@@ -561,12 +561,12 @@
       "lesson": "simple-design-and-adrs",
       "question": "Which decisions deserve an ADR?",
       "choices": [
-        "Daily task assignments",
-        "Decisions that are costly to reverse or that people will ask about, like data stores or service boundaries",
-        "Every variable name",
-        "Formatting choices"
+        "Every variable name, so naming stays consistent across the team",
+        "Formatting choices such as tabs versus spaces and line length",
+        "Daily task assignments, so everyone knows who is working on what",
+        "Ones that are costly to reverse or often asked about, like data stores"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Keep ADRs to one page in `docs/adr/`."
     },
     {
@@ -575,10 +575,10 @@
       "lesson": "simple-design-and-adrs",
       "question": "What order does \"make it work, make it right, make it fast\" imply for optimization?",
       "choices": [
-        "Optimize while writing tests",
-        "Never optimize",
+        "Optimize first, before the code even works correctly",
+        "Optimize while writing tests, so tests check speed too",
         "Measure and optimize only after the code works and is clear",
-        "Optimize first"
+        "Never optimize; correct code is always fast enough"
       ],
       "answer": 2,
       "explanation": "Premature optimization adds complexity the problem may not need."
@@ -589,12 +589,12 @@
       "lesson": "ai-assisted-development",
       "question": "What does the lesson's motto \"delegate generously, verify rigorously, own completely\" mean for AI-written code?",
       "choices": [
-        "Avoid AI for anything important",
-        "Trust AI output if tests compile",
-        "Let AI merge its own changes",
-        "Let AI do lots of work, check it thoroughly, and stay accountable for what you commit"
+        "Let AI do lots of work, check it thoroughly, and own what you commit",
+        "Let the AI merge its own changes so humans review less code",
+        "Trust AI output as soon as the tests compile without any errors",
+        "Avoid AI for anything important, and use it only for side projects"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The PR author is accountable regardless of how much an AI wrote."
     },
     {
@@ -603,10 +603,10 @@
       "lesson": "ai-assisted-development",
       "question": "Why do fast, reliable checks make AI assistants more effective?",
       "choices": [
-        "An agent can only verify its work if tests, lint and type checks are quick and trustworthy",
-        "They make the model smarter",
-        "AI tools refuse to run without them",
-        "They reduce token costs"
+        "An agent can only verify its work if checks are quick and trustworthy",
+        "AI coding tools refuse to start in repos without a test suite",
+        "Fast checks cut token costs because they produce shorter output",
+        "Fast checks make the model smarter by training it on each result"
       ],
       "answer": 0,
       "explanation": "Good engineering practices amplify AI."
@@ -617,12 +617,12 @@
       "lesson": "ai-assisted-development",
       "question": "How should you treat AI output during review?",
       "choices": [
-        "As finished work",
-        "As documentation only",
-        "As untouchable generated code",
-        "Like a pull request from a fast but inexperienced contributor"
+        "As generated code that must never be edited by hand",
+        "Like a pull request from a fast but inexperienced contributor",
+        "As documentation only, never as code to be merged",
+        "As finished work that can be merged without review"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Run it, read every line, check failure modes, security and fit."
     },
     {
@@ -631,10 +631,10 @@
       "lesson": "ai-assisted-development",
       "question": "Where should you be most careful with AI-generated code?",
       "choices": [
-        "Boilerplate",
-        "Docs and PR descriptions",
+        "Boilerplate such as config files and simple data classes",
+        "Quick prototypes used to explore alternative designs",
         "Security-sensitive code, data migrations and concurrency logic",
-        "Exploring alternatives"
+        "Documentation and pull request descriptions"
       ],
       "answer": 2,
       "explanation": "Also performance-critical paths and code you are still learning."
@@ -645,12 +645,12 @@
       "lesson": "ai-assisted-development",
       "question": "What should agents that run commands have?",
       "choices": [
-        "Access to production secrets",
-        "No supervision",
-        "Full administrator access",
-        "Sandboxes or limited permissions, with approval for destructive actions"
+        "Sandboxes or limited permissions, with approval for destructive actions",
+        "Access to production secrets so they can deploy and debug directly",
+        "Full administrator access so no command ever fails for permissions",
+        "No supervision, since stopping to ask slows the agent down too much"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Team policies should also cover what code and data may be shared."
     },
     {
@@ -659,12 +659,12 @@
       "lesson": "ai-assisted-development",
       "question": "What belongs in a project instructions file like `CLAUDE.md` or `AGENTS.md`?",
       "choices": [
-        "API keys",
-        "Meeting notes",
-        "The full source code",
-        "Build, test and lint commands, conventions, architecture notes and things to avoid"
+        "The full source code, so the agent doesn't need to open any files",
+        "Build, test and lint commands, conventions and architecture notes",
+        "Meeting notes and decisions from the team's weekly planning calls",
+        "API keys and credentials the agent needs to call outside services"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Agents and new teammates both read it."
     },
     {
@@ -673,12 +673,12 @@
       "lesson": "communication-and-documentation",
       "question": "What does \"lead with the point\" mean?",
       "choices": [
-        "Put the summary at the end",
-        "State the conclusion, decision or ask first, then the supporting detail",
-        "Start with background history",
-        "Use bold text everywhere"
+        "State the conclusion, decision or ask first, then the details",
+        "Put the key words in bold everywhere so the point stands out",
+        "Start with the background history so the reader is caught up",
+        "Save the summary for the end, once the reader has the context"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Busy readers get what they need immediately."
     },
     {
@@ -687,10 +687,10 @@
       "lesson": "communication-and-documentation",
       "question": "Which statement follows the \"be specific\" principle?",
       "choices": [
-        "\"The site is slow.\"",
+        "\"Performance could be better on several of our main pages.\"",
         "\"p95 latency rose from 300 ms to 1.2 s after Tuesday's deploy.\"",
-        "\"Performance could be better.\"",
-        "\"Things seem off lately.\""
+        "\"The site has been feeling a lot slower for users this week.\"",
+        "\"Things seem off lately; we should look into the latency.\""
       ],
       "answer": 1,
       "explanation": "Specific facts let others act."
@@ -701,12 +701,12 @@
       "lesson": "communication-and-documentation",
       "question": "What is a runbook for?",
       "choices": [
-        "Recording a design decision",
-        "Fixing a known problem under pressure, with symptoms, checks and step-by-step actions",
-        "Onboarding new hires",
-        "Tracking weekly progress"
+        "Fixing a known problem under pressure, step by step",
+        "Recording why a significant design decision was made",
+        "Onboarding new hires during their first week on the team",
+        "Tracking the team's weekly progress against its goals"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Alerts should link to runbooks."
     },
     {
@@ -715,12 +715,12 @@
       "lesson": "communication-and-documentation",
       "question": "When should docs be updated?",
       "choices": [
-        "In the same PR that changes behavior, since outdated docs are worse than none",
-        "Once a year",
-        "Only after incidents",
-        "Never; code is the documentation"
+        "Once a year, during a scheduled documentation review week",
+        "Only after incidents, when the gaps have become obvious",
+        "Never; the code itself is the only documentation needed",
+        "In the same PR that changes behavior; stale docs are worse than none"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Keep docs next to the code."
     },
     {
@@ -729,12 +729,12 @@
       "lesson": "communication-and-documentation",
       "question": "A good question when you are stuck includes which parts?",
       "choices": [
-        "Just \"it doesn't work\"",
-        "Only the error message",
-        "Your goal, what happened, what you tried, and a hypothesis with a specific ask",
-        "A request for someone to call you"
+        "Your goal, what happened, what you tried, and a hypothesis",
+        "Just \"it doesn't work,\" so helpers can ask their own questions",
+        "Only the full error message, since it contains everything needed",
+        "A request for someone to call you so you can explain it live"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Help people help you."
     },
     {
@@ -743,12 +743,12 @@
       "lesson": "communication-and-documentation",
       "question": "What does the lesson recommend meetings be used for?",
       "choices": [
-        "Replacing documentation",
-        "Reading documents aloud",
-        "Status updates",
-        "Discussion and decisions, with status and proposals handled in writing"
+        "Discussion and decisions, with status and proposals in writing",
+        "Status updates, so each person reports their progress in turn",
+        "Replacing written documentation, which quickly goes out of date",
+        "Reading documents aloud so everyone has seen them at once"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Send an agenda before, and decisions and owners after."
     },
     {
@@ -757,12 +757,12 @@
       "lesson": "communication-and-documentation",
       "question": "Why flag risks early in status updates?",
       "choices": [
-        "Bad news early is useful; delivered late, it is a surprise",
-        "To avoid blame",
-        "Managers require it weekly",
-        "It shortens the update"
+        "Raising risks early protects you from blame if things go wrong",
+        "Listing risks first makes the rest of the update shorter",
+        "Managers require at least one risk in every weekly update",
+        "Bad news early is useful; delivered late, it's a surprise"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "A good update covers done, next, risks and needs."
     }
   ]

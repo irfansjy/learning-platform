@@ -6,12 +6,12 @@
       "lesson": "choosing-portfolio-projects",
       "question": "Why does a portfolio project beat a resume line like \"knows React and Python\"?",
       "choices": [
-        "Recruiters do not read resumes",
-        "Projects replace interviews",
-        "It shows you know more languages",
-        "It is evidence that you can take a real problem to a deployed, documented solution"
+        "It is evidence you can take a real problem to a deployed, documented solution",
+        "A strong project lets you skip the technical interviews at most companies",
+        "It shows you know more languages than the skills listed on a resume",
+        "Recruiters rarely read resumes, so a project is the only thing they see"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Proof beats claims."
     },
     {
@@ -20,12 +20,12 @@
       "lesson": "choosing-portfolio-projects",
       "question": "Which project idea does the lesson favor?",
       "choices": [
-        "A clone of a popular website",
-        "Another to-do app from a tutorial",
+        "Six small experiments, each left unfinished",
         "A tool your running club actually uses to plan routes",
-        "Six small unfinished experiments"
+        "Another to-do app built by following a tutorial",
+        "A pixel-perfect clone of a popular social website"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Projects that solve a real problem for real people stand out."
     },
     {
@@ -34,12 +34,12 @@
       "lesson": "choosing-portfolio-projects",
       "question": "Why should a portfolio project be deployed?",
       "choices": [
-        "It makes the code faster",
-        "Deployment is required by GitHub",
-        "To avoid writing a README",
-        "Reviewers rarely clone and run code, so a live URL lets them see it work"
+        "Deployed code runs faster because hosting providers optimize it",
+        "Reviewers rarely clone and run code, so a live URL lets them see it work",
+        "GitHub requires a live deployment before a repository can be public",
+        "A deployed project doesn't need a README, so it saves time"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "A live URL or installable package lowers the barrier for reviewers."
     },
     {
@@ -62,12 +62,12 @@
       "lesson": "choosing-portfolio-projects",
       "question": "What is the \"smallest impressive version\" rule?",
       "choices": [
-        "Build the smallest possible app",
-        "Use the fewest lines of code",
-        "Only build front ends",
-        "Define the core feature that demonstrates the skill, ship it in two to four weeks, then iterate"
+        "Ship the core feature that shows the skill in two to four weeks, then iterate",
+        "Build only front ends, because they are the most impressive to show",
+        "Use the fewest lines of code, since reviewers count lines per feature",
+        "Build the smallest possible app so there is less code to be judged on"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Scoping keeps projects finishable. Write down what is out of scope."
     },
     {
@@ -76,12 +76,12 @@
       "lesson": "choosing-portfolio-projects",
       "question": "Which AI engineer project does the lesson suggest?",
       "choices": [
-        "Training a large language model from scratch",
-        "A RAG application with citations, an eval suite and documented retrieval experiments with numbers",
-        "A chatbot with no evaluation",
-        "A prompt library"
+        "A large library of prompts collected from blogs and social media posts",
+        "A chatbot wrapper around an API that has no evaluation of its answers",
+        "Training a large language model from scratch on your own laptop's GPU",
+        "A RAG app with citations, an eval suite and measured retrieval experiments"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Measured improvements show engineering judgment."
     },
     {
@@ -108,12 +108,12 @@
       "lesson": "readmes-and-case-studies",
       "question": "What should a case study include besides the problem and results?",
       "choices": [
-        "Your resume",
-        "Only the final code",
-        "Constraints, your approach including what did not work, and what you learned",
-        "A list of technologies"
+        "Constraints, your approach including what failed, and what you learned",
+        "A long list of every technology and library the project touched",
+        "Your full resume, so readers can see your background in one place",
+        "Only the final code, since the repository explains everything else"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Case studies also prepare you for \"tell me about a project you're proud of\"."
     },
     {
@@ -159,10 +159,10 @@
       "lesson": "resumes-and-applications",
       "question": "Which bullet follows the \"action + what + result\" formula?",
       "choices": [
-        "\"Worked on an AI chatbot using Python.\"",
-        "\"Responsible for various tasks.\"",
-        "\"Built a RAG study assistant over 127 lessons; raised groundedness from 82% to 96% on a 60-case eval.\"",
-        "\"Python, FastAPI, pgvector.\""
+        "\"Responsible for various tasks across the stack, including AI and databases.\"",
+        "\"Skilled in Python, FastAPI, pgvector, RAG, evals and prompt engineering.\"",
+        "\"Built a RAG study assistant; raised groundedness from 82% to 96% on a 60-case eval.\"",
+        "\"Worked on an AI chatbot using Python, FastAPI and pgvector as part of a team.\""
       ],
       "answer": 2,
       "explanation": "Specific actions with measured results show impact."
@@ -196,12 +196,12 @@
       "lesson": "resumes-and-applications",
       "question": "What should career changers do with their previous experience?",
       "choices": [
-        "List only job titles",
-        "Highlight transferable skills such as communication, domain knowledge and automation they built",
-        "Rename it as software experience",
-        "Leave it off"
+        "Highlight transferable skills like communication, domain knowledge and automation",
+        "Leave it off entirely so the resume only shows programming experience",
+        "List only the job titles and dates, since details won't matter to engineers",
+        "Rename the roles as software jobs so the resume looks more consistent"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Previous experience counts."
     },
     {
@@ -210,12 +210,12 @@
       "lesson": "resumes-and-applications",
       "question": "How does the lesson suggest running a job search?",
       "choices": [
-        "Apply to every role in one day",
-        "Like a project: track applications, set weekly targets and review every two weeks",
-        "Only through one website",
-        "Apply whenever you feel like it"
+        "Use only one job website, so all applications are tracked in one place",
+        "Apply to every open role in a single day, then wait for replies to arrive",
+        "Apply whenever you feel motivated, without targets or a tracking sheet",
+        "Like a project: track applications, set weekly targets, review every two weeks"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Tracking reveals what is working."
     },
     {
@@ -224,10 +224,10 @@
       "lesson": "technical-interviews",
       "question": "What should you do if you get stuck in a coding interview?",
       "choices": [
-        "Stay silent until you solve it",
-        "Say what you are considering; hints are normal and using them well is positive",
-        "Start over in another language",
-        "Ask to end the interview"
+        "Ask to move on to a different problem or end the interview early",
+        "Say what you're considering; hints are normal and using them well counts",
+        "Start over in another language that you know a little better",
+        "Stay silent and keep thinking until you have the complete solution"
       ],
       "answer": 1,
       "explanation": "Interviewers want to see your thinking."
@@ -238,12 +238,12 @@
       "lesson": "technical-interviews",
       "question": "If an interview allows AI tools, what are they evaluating?",
       "choices": [
+        "How quickly you can type prompts into the tool",
+        "Whether you can finish without opening the tool",
         "How you direct, verify and explain the AI's work",
-        "Your typing speed",
-        "How fast the AI types",
-        "Whether you can avoid using it"
+        "How fast the AI tool produces its suggestions"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Using AI well is a skill in its own right."
     },
     {
@@ -252,12 +252,12 @@
       "lesson": "technical-interviews",
       "question": "What do strong answers to AI engineering interview questions mention early?",
       "choices": [
-        "Only prompt wording",
-        "The newest model name",
-        "How many parameters the model has",
-        "Evaluation, along with cost, latency, failure modes and safety"
+        "The newest model name and the date it was released",
+        "Evaluation, along with cost, latency, failure modes and safety",
+        "How many parameters the chosen model was trained with",
+        "The exact wording of the prompt and how it was tuned"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Reference concrete experience from your projects."
     },
     {
@@ -266,12 +266,12 @@
       "lesson": "technical-interviews",
       "question": "What should a take-home submission include?",
       "choices": [
-        "Only the code",
-        "A video instead of code",
-        "Working code with tests and a README explaining decisions, trade-offs and next steps",
-        "As many features as possible, ignoring the time limit"
+        "Working code with tests and a README explaining decisions and trade-offs",
+        "Only the code itself, since reviewers prefer reading it without notes",
+        "A recorded video walkthrough instead of any code or written explanation",
+        "As many extra features as possible, even if it runs past the time limit"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Respect the time limit and do not over-engineer."
     },
     {
@@ -280,12 +280,12 @@
       "lesson": "technical-interviews",
       "question": "What should you prepare for the last ten minutes of an interview?",
       "choices": [
-        "Questions for the interviewer about how the team works",
-        "Your salary negotiation",
-        "Nothing",
-        "A summary of your resume"
+        "Your salary expectations and a plan for negotiating",
+        "Nothing, because the interviewer will wrap things up",
+        "A recap of your resume in case they missed anything",
+        "Questions for the interviewer about how the team works"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Ask about code review, deployment, AI evaluation and what success looks like."
     },
     {
@@ -354,12 +354,12 @@
       "lesson": "your-first-90-days",
       "question": "What does the lesson suggest as a great first contribution?",
       "choices": [
-        "Rewriting the architecture",
-        "Fixing gaps in the setup documentation you hit while getting the app running",
-        "Changing the team's tools",
-        "Nothing until month two"
+        "Switching the team to the tools you used at your last job",
+        "Waiting until month two so you don't break anything early",
+        "Fixing setup docs where you hit gaps while getting the app running",
+        "Proposing a rewrite of the architecture you found confusing"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "It helps the next new person and teaches you the workflow."
     },
     {
@@ -368,12 +368,12 @@
       "lesson": "your-first-90-days",
       "question": "Why participate actively in code review early on?",
       "choices": [
-        "It is required for promotion",
-        "To avoid writing code",
-        "To find mistakes in seniors' code",
-        "Reviewing others' code is one of the fastest ways to learn a codebase"
+        "It gives you a chance to point out mistakes in senior engineers' work",
+        "Reviewing others' code is one of the fastest ways to learn a codebase",
+        "Code review counts toward promotion only during the first months",
+        "Reviewing code early means you can put off writing your own code"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Reviews also teach the team's quality bar."
     },
     {
@@ -382,12 +382,12 @@
       "lesson": "your-first-90-days",
       "question": "How does the lesson suggest asking good questions?",
       "choices": [
-        "Ask only your manager",
-        "Ask immediately whenever unsure",
-        "Say what you tried and what you think the answer might be, after time-boxing being stuck",
-        "Never ask; figure it out alone"
+        "Ask right away whenever you feel unsure, before trying anything",
+        "Never ask; working it out alone shows that you are independent",
+        "Ask only your manager, so teammates aren't interrupted by questions",
+        "Say what you tried and what you think the answer is, after a time-box"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "A 30 to 60 minute time box balances independence with progress."
     },
     {
@@ -396,12 +396,12 @@
       "lesson": "your-first-90-days",
       "question": "What should you agree with your manager in the first month?",
       "choices": [
-        "Your vacation schedule",
-        "Your next promotion date",
-        "Which projects to cancel",
-        "What success looks like at 30, 60 and 90 days"
+        "The exact date of your first promotion review",
+        "Which of the team's projects should be cancelled",
+        "What success looks like at 30, 60 and 90 days",
+        "Your vacation schedule for the rest of the year"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Shared expectations let you measure progress."
     },
     {
@@ -410,12 +410,12 @@
       "lesson": "your-first-90-days",
       "question": "Why keep a work log?",
       "choices": [
-        "It is required by law",
-        "It helps with weekly updates, performance reviews and your future resume",
-        "To track coworkers",
-        "To avoid meetings"
+        "It lets you keep track of what your coworkers are doing",
+        "Many employers are legally required to collect it from staff",
+        "It gives you a reason to skip status meetings each week",
+        "It helps with weekly updates, reviews and your future resume"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Writing things down compounds over time."
     },
     {
@@ -424,12 +424,12 @@
       "lesson": "your-first-90-days",
       "question": "What should you do about AI tools at a new job?",
       "choices": [
-        "Avoid them entirely",
-        "Follow your team's policies on what may be shared, and own what you commit",
-        "Use any tool with any code",
-        "Let them commit directly"
+        "Let the AI tools commit directly to main so reviews go more quickly",
+        "Use any tool you like with any code, since the output is your own work",
+        "Follow your team's policy on what may be shared, and own what you commit",
+        "Avoid AI tools entirely until you have been there for at least a year"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Use AI tools responsibly."
     }
   ]

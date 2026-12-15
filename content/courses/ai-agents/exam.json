@@ -6,12 +6,12 @@
       "lesson": "tool-use-fundamentals",
       "question": "Who runs a tool when a model uses tool calling?",
       "choices": [
-        "The tool vendor",
-        "The model runs the function itself on the provider's servers",
-        "Your code: the model outputs a structured request, and your code decides whether and how to run it",
-        "The user's browser"
+        "The user's browser, which runs the tool from the streamed response",
+        "The model itself, which executes the function on the provider's servers",
+        "The tool's vendor, which receives the request directly from the model",
+        "Your code: the model asks in a structured format, and your code decides"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The model never runs anything itself."
     },
     {
@@ -48,12 +48,12 @@
       "lesson": "tool-use-fundamentals",
       "question": "The model replies with `stop_reason == \"tool_use\"`. What do you send back?",
       "choices": [
-        "An assistant message with the answer",
-        "The same request again",
-        "`tool_result` blocks matched by `tool_use_id`, in a single user message",
-        "A new system prompt"
+        "`tool_result` blocks matched by `tool_use_id`, in one user message",
+        "The exact same request again, so the model can try a second time",
+        "A new system prompt that tells the model the tool has finished",
+        "An assistant message containing the final answer you wrote yourself"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Then the model uses the results to answer or call more tools."
     },
     {
@@ -62,12 +62,12 @@
       "lesson": "tool-use-fundamentals",
       "question": "How should a tool report a failure?",
       "choices": [
+        "Return a random plausible result so the conversation keeps going",
         "Return a helpful error the model can act on, with `is_error: true`",
-        "Raise an exception that crashes the app",
-        "Return a random result",
-        "Return an empty string"
+        "Raise an exception so the whole app crashes and the bug is visible",
+        "Return an empty string so the model assumes there was no data"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "For example, \"no course with slug 'rag'; valid slugs include rag-and-retrieval\"."
     },
     {
@@ -76,12 +76,12 @@
       "lesson": "tool-use-fundamentals",
       "question": "Which tool design advice does the lesson give?",
       "choices": [
-        "Return the whole database on every call",
-        "Few, well-designed tools with concise results beat many overlapping ones returning raw dumps",
-        "Expose every internal API as a tool",
-        "Avoid input validation since the schema handles it"
+        "A few well-designed tools with concise results beat many overlapping ones",
+        "Skip input validation, because the JSON schema already guarantees it",
+        "Return the whole database on every call so the model has all context",
+        "Expose every internal API as its own tool so nothing is ever missing"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Validate inputs in your code regardless, and prefer read-only tools until you have guardrails."
     },
     {
@@ -90,12 +90,12 @@
       "lesson": "the-agent-loop",
       "question": "What is an agent?",
       "choices": [
-        "A fine-tuned model",
-        "A cron job",
-        "A model running in a loop that decides what to do, calls tools, observes results and repeats until done",
-        "A single model call with a long prompt"
+        "A model in a loop that picks actions, calls tools and observes results until done",
+        "A scheduled cron job that runs the same model prompt every few minutes",
+        "A model fine-tuned on examples of tool calls so it can act without a loop",
+        "A single model call with a very long prompt that covers every step"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The model, not your code, chooses the sequence of steps."
     },
     {
@@ -104,12 +104,12 @@
       "lesson": "the-agent-loop",
       "question": "Why does the agent loop have `MAX_TURNS`?",
       "choices": [
-        "So a confused agent cannot loop forever; production also needs token or cost budgets",
-        "To speed up each call",
-        "To save logs",
-        "The API limits conversations to 15 messages"
+        "To keep log files small by capping how many turns are recorded",
+        "Because the API limits every conversation to 15 messages in total",
+        "To make each individual model call in the loop return faster",
+        "So a confused agent can't loop forever; production also needs budgets"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Limits are a basic guardrail."
     },
     {
@@ -118,12 +118,12 @@
       "lesson": "the-agent-loop",
       "question": "Why does `run_tool` catch exceptions and return them as errors?",
       "choices": [
-        "To retry automatically forever",
-        "So the model can see the failure and adapt instead of the agent crashing",
-        "To hide bugs",
-        "Python requires it"
+        "Because Python requires every function call to be wrapped in try",
+        "So bugs in the tools stay hidden from users and from the logs",
+        "So the tool is retried automatically forever until it finally succeeds",
+        "So the model sees the failure and adapts instead of crashing the agent"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Errors returned to the model are useful information."
     },
     {
@@ -146,12 +146,12 @@
       "lesson": "the-agent-loop",
       "question": "How do you debug agent failures, according to the lesson?",
       "choices": [
-        "Switch models",
-        "Read the full trajectory: every model output, tool call, argument, result, latency and token count",
-        "Read only the final answer",
-        "Increase the turn limit"
+        "Switch to a different model and see whether the failure goes away",
+        "Increase the turn limit so the agent has more time to recover",
+        "Read the full trajectory: every output, tool call, result and token count",
+        "Read only the final answer, since that is what the user saw"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Tracing tools render trajectories as timelines."
     },
     {
@@ -160,12 +160,12 @@
       "lesson": "the-agent-loop",
       "question": "Why write the agent loop yourself once even though SDKs provide tool runners?",
       "choices": [
-        "It is required for production",
-        "So you understand what those abstractions do",
-        "SDK helpers are unreliable",
-        "Tool runners cost more"
+        "Production deployments require a hand-written loop",
+        "Tool runners cost more tokens per request",
+        "SDK helpers are unreliable for multi-step tasks",
+        "So you understand what those abstractions do"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Understanding the loop makes debugging hosted or library loops easier."
     },
     {
@@ -174,12 +174,12 @@
       "lesson": "model-context-protocol",
       "question": "What problem does the Model Context Protocol solve?",
       "choices": [
-        "Slow inference",
-        "Every app writing its own integration for every system; an MCP server written once works with any MCP client",
-        "Token limits",
-        "Model training cost"
+        "Token limits, by compressing tool results before they enter the context window",
+        "Slow inference, by running tools on the same machine as the model to save time",
+        "High training costs, by letting models learn new tools without fine-tuning",
+        "Each app writing its own integration for each system; MCP servers work with any client"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "MCP is a universal adapter between AI applications and tools or data."
     },
     {
@@ -216,12 +216,12 @@
       "lesson": "model-context-protocol",
       "question": "Why does `read_lesson` check that the resolved path is inside the content folder?",
       "choices": [
-        "For performance",
-        "MCP requires it",
-        "To support Windows paths",
-        "To stop a model, or an attacker steering it, from reading files outside the content folder"
+        "Because the MCP specification requires every path to be checked",
+        "To stop the model, or an attacker steering it, reading files outside it",
+        "To support Windows paths, which use backslashes instead of slashes",
+        "For performance, since resolving paths inside one folder is faster"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Path confinement is a basic guardrail for file tools."
     },
     {
@@ -230,12 +230,12 @@
       "lesson": "model-context-protocol",
       "question": "How should you treat third-party MCP servers?",
       "choices": [
-        "Disable their tools",
-        "Trust them all automatically",
-        "Like any dependency: review them, prefer trusted publishers and grant minimum permissions",
-        "Only run them as root"
+        "Run them only as root, so they have the permissions they might need",
+        "Trust them all automatically, since the protocol sandboxes every server",
+        "Disable all of their tools until the vendor has had them security audited",
+        "Like any dependency: review them, prefer trusted publishers, grant least access"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Tool descriptions and results can carry prompt injection."
     },
     {
@@ -253,12 +253,12 @@
       "lesson": "workflows-vs-agents",
       "question": "What distinguishes a workflow from an agent?",
       "choices": [
-        "In a workflow your code defines the steps; in an agent the model decides the steps dynamically",
-        "Agents cannot use tools",
-        "Workflows do not use models",
-        "Workflows are always slower"
+        "Agents cannot call tools, while workflows can call as many as they need",
+        "Workflows are always slower, because each step waits on the previous one",
+        "Workflows don't use language models at all, only hand-written rules",
+        "In a workflow your code sets the steps; in an agent the model decides them"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Start with the simplest thing that works."
     },
     {
@@ -276,10 +276,10 @@
       "lesson": "workflows-vs-agents",
       "question": "When does the evaluator-optimizer pattern work well?",
       "choices": [
-        "When quality criteria are clear, such as \"the code passes the tests\"",
-        "When there are no quality criteria",
-        "Only for image generation",
-        "When latency must be minimal"
+        "When quality criteria are clear, like \"the code passes the tests\"",
+        "When there are no quality criteria at all for judging the output",
+        "Only for image generation, where outputs can be compared visually",
+        "When latency must be as low as possible for every single request"
       ],
       "answer": 0,
       "explanation": "One call drafts, another evaluates and gives feedback, repeating until it passes."
@@ -290,12 +290,12 @@
       "lesson": "workflows-vs-agents",
       "question": "Which is a signal you want a workflow instead of an agent?",
       "choices": [
-        "The steps are known, latency matters, or mistakes are costly and hard to detect",
-        "The number of steps cannot be known in advance",
-        "The task is open-ended research",
-        "The task is exploring a codebase"
+        "The task is exploring an unfamiliar codebase to find a bug",
+        "The number of steps needed can't be known in advance",
+        "The task is open-ended research across many sources",
+        "The steps are known, latency matters, or mistakes are costly"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Agents are flexible but slower, costlier and less predictable."
     },
     {
@@ -304,10 +304,10 @@
       "lesson": "workflows-vs-agents",
       "question": "In orchestrator-workers, what does the orchestrator do?",
       "choices": [
-        "Breaks the task into subtasks, delegates them to workers, and combines the results",
-        "Only evaluates outputs",
-        "Routes to one of three fixed handlers",
-        "Runs every subtask itself"
+        "Splits the task into subtasks, delegates them, and combines results",
+        "Routes each request to one of three fixed handlers by category",
+        "Runs every subtask itself, using the workers only as a fallback",
+        "Only evaluates the outputs that the worker calls send back to it"
       ],
       "answer": 0,
       "explanation": "Useful when subtasks are not known in advance."
@@ -318,12 +318,12 @@
       "lesson": "workflows-vs-agents",
       "question": "What should you give an agent so it can check itself?",
       "choices": [
-        "More turns",
-        "A way to verify its work, such as running tests, and an instruction to use it",
-        "A longer system prompt",
-        "A larger model"
+        "A way to verify its work, like running tests, and a reason to use it",
+        "A longer system prompt listing every mistake it should avoid",
+        "A larger model, since bigger models don't need to check work",
+        "More turns, so it has extra time to notice its own mistakes"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Verification catches mistakes before they reach users."
     },
     {
@@ -332,12 +332,12 @@
       "lesson": "memory-and-context",
       "question": "Why is context a scarce resource for agents?",
       "choices": [
-        "Every tool call and result accumulates, raising cost and latency and burying important details",
-        "Context is free but limited to 100 tokens",
-        "Tools cannot read context",
-        "Models forget the system prompt"
+        "Context is free to use but limited to about 100 tokens per request",
+        "Every tool call and result piles up, raising cost and burying details",
+        "Tools cannot read the context, so it has to be copied into each call",
+        "Models forget the system prompt once the context has a few messages"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Context engineering decides what the model sees at each step."
     },
     {
@@ -346,12 +346,12 @@
       "lesson": "memory-and-context",
       "question": "What is compaction?",
       "choices": [
-        "Deleting the conversation",
-        "Compressing tokens with gzip",
-        "Running the model on a smaller GPU",
-        "Summarizing the conversation (decisions, state, open questions) near a limit and continuing from the summary"
+        "Summarizing decisions, state and open questions near a limit, then continuing",
+        "Compressing the tokens with gzip so more of them fit into the context",
+        "Deleting the whole conversation once it reaches the limit and starting over",
+        "Running the model on a smaller GPU so it uses less memory per token"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Some APIs provide server-side compaction."
     },
     {
@@ -360,12 +360,12 @@
       "lesson": "memory-and-context",
       "question": "How do sub-agents help manage context?",
       "choices": [
-        "They double the context window",
-        "They share the main context",
-        "A separate call with a fresh context does a large reading task and brings back only its conclusion",
-        "They replace tools"
+        "They replace tools, so the main agent no longer needs any tool definitions",
+        "A fresh-context call does a big reading task and returns only its conclusion",
+        "They share the main agent's context, so they can see everything it has read",
+        "They double the main agent's context window by pooling memory with it"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The main agent's context stays lean."
     },
     {
@@ -374,10 +374,10 @@
       "lesson": "memory-and-context",
       "question": "What is a simple, effective pattern for long-term memory?",
       "choices": [
-        "Relying on the model's training",
-        "A memory tool that reads and writes notes, checked at the start of a task and updated with durable facts",
-        "Storing all conversations in the system prompt",
-        "Fine-tuning on every conversation"
+        "Storing every past conversation in full inside the system prompt",
+        "A memory tool for notes, read at task start and updated with durable facts",
+        "Fine-tuning the model on each conversation once it has finished",
+        "Relying on the model's training data to remember things about each user"
       ],
       "answer": 1,
       "explanation": "Models remember nothing between conversations by themselves."
@@ -388,12 +388,12 @@
       "lesson": "memory-and-context",
       "question": "How can memory be poisoned?",
       "choices": [
-        "By using timestamps",
-        "By deleting old notes",
-        "Text from untrusted sources written into memory can carry injected instructions into future sessions",
-        "By storing too many notes"
+        "Deleting old notes corrupts the newer ones that depend on them",
+        "Storing too many notes makes the memory file unreadable to the model",
+        "Adding timestamps to notes lets attackers predict what is stored",
+        "Untrusted text saved to memory can carry injected instructions forward"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Store facts, not instructions, and treat memory as data."
     },
     {
@@ -402,12 +402,12 @@
       "lesson": "memory-and-context",
       "question": "Which is a good privacy practice for memory?",
       "choices": [
-        "Remember everything forever",
-        "Tell users what is remembered and let them view and delete it",
-        "Hide memory from users",
-        "Store sensitive data just in case"
+        "Hide memory from users so they aren't worried by what's kept",
+        "Remember everything forever so nothing useful is ever lost",
+        "Store sensitive data just in case it turns out to be useful",
+        "Tell users what is remembered and let them view and delete it"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Do not store sensitive data you do not need."
     },
     {
@@ -416,10 +416,10 @@
       "lesson": "agent-guardrails",
       "question": "Which combination makes data exfiltration through prompt injection possible?",
       "choices": [
-        "Access to private data, exposure to untrusted content, and the ability to communicate externally",
-        "A large model, a long context and streaming",
-        "Read-only tools, logging and rate limits",
-        "A system prompt, a user message and a tool"
+        "Access to private data, untrusted content, and a way to communicate out",
+        "A large model, a long context window, and streaming responses enabled",
+        "A system prompt, a user message, and at least one tool defined",
+        "Read-only tools, detailed logging, and per-user rate limits in place"
       ],
       "answer": 0,
       "explanation": "Remove at least one of the three wherever possible."
@@ -444,12 +444,12 @@
       "lesson": "agent-guardrails",
       "question": "Which actions should require human approval?",
       "choices": [
-        "Irreversible or external actions such as sending email, deleting enrollments or issuing refunds",
-        "None; approvals slow agents down",
-        "Only actions on weekends",
-        "Every read-only lookup"
+        "Every read-only lookup, so humans see each piece of data accessed",
+        "Irreversible or external ones, like sending email or issuing refunds",
+        "Only actions taken on weekends, when fewer staff are watching",
+        "None; requiring approvals slows agents down too much to be useful"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Show the user exactly what will happen, with the real arguments."
     },
     {
@@ -458,12 +458,12 @@
       "lesson": "agent-guardrails",
       "question": "How should agent code execution be run?",
       "choices": [
-        "On the production server with full access",
-        "In a sandbox with no secrets, an allowlisted network and resource limits",
-        "With administrator rights",
-        "In the user's browser"
+        "In the user's browser, so no server resources are needed",
+        "With administrator rights, so installs and builds never fail",
+        "In a sandbox with no secrets, an allowlisted network and limits",
+        "On the production server, so it has full access to real data"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Isolation contains mistakes and attacks."
     },
     {
@@ -472,12 +472,12 @@
       "lesson": "agent-guardrails",
       "question": "Does marking untrusted content as data in the prompt eliminate injection risk?",
       "choices": [
-        "No, it reduces but does not eliminate it, so other layers are needed",
-        "Only with structured outputs",
-        "Yes, completely",
-        "Only for short documents"
+        "Yes; once content is marked as data, the model can't follow it",
+        "No; it reduces the risk but doesn't remove it, so add more layers",
+        "Only when the agent also uses structured outputs for every response",
+        "Only for short documents that fit within a single chunk"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Combine it with least privilege, approvals, sandboxing and monitoring."
     },
     {
@@ -486,10 +486,10 @@
       "lesson": "agent-guardrails",
       "question": "Which belongs in an agent's adversarial evaluation?",
       "choices": [
-        "Testing the UI colors",
-        "Measuring token prices",
+        "Checking that the UI colors meet the brand guidelines on every page",
+        "Measuring how token prices change between model providers each month",
         "Documents with injected instructions and requests to exceed permissions",
-        "Only easy tasks"
+        "Only easy tasks, so the pass rate stays stable between releases"
       ],
       "answer": 2,
       "explanation": "Track how often the agent takes an unsafe action."

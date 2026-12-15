@@ -38,12 +38,12 @@
       "lesson": "vectors-and-matrices",
       "question": "Why use cosine similarity instead of the raw dot product?",
       "choices": [
-        "It always returns positive values",
-        "It divides out the lengths, so it compares direction regardless of magnitude",
-        "It is faster to compute",
-        "It works only on integers"
+        "It always returns positive values, which makes ranking simpler",
+        "It is faster to compute because it skips the multiplications",
+        "It divides out the lengths, so it compares direction, not magnitude",
+        "It only works on integer vectors, which embeddings always are"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Cosine similarity ranges from -1 to 1."
     },
     {
@@ -61,10 +61,10 @@
       "lesson": "vectors-and-matrices",
       "question": "What does `X @ weights` compute when each row of `X` is a house and `weights` holds a value per feature?",
       "choices": [
-        "The transpose of `X`",
+        "The single average house across all rows of the dataset",
         "A predicted price for every house at once, as a linear model",
-        "The correlation between features",
-        "The average house"
+        "The correlation between each pair of features in the data",
+        "The transpose of `X`, with houses as columns instead of rows"
       ],
       "answer": 1,
       "explanation": "Each row's dot product with the weights is one prediction."
@@ -93,12 +93,12 @@
       "lesson": "probability-and-statistics",
       "question": "Why can a model with \"99% accuracy\" be useless on rare events?",
       "choices": [
-        "If the event is rare enough, always predicting \"no\" already scores 99%",
-        "99% is too low",
-        "Accuracy is always wrong",
-        "Accuracy ignores the training data"
+        "99% is too low a bar; useful models on rare events need 99.99%",
+        "Accuracy is always the wrong metric for any classification task",
+        "Accuracy is measured on training data, so it never generalizes",
+        "If the event is rare enough, always predicting \"no\" already scores 99%"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Base rates matter; look at metrics that focus on the rare class."
     },
     {
@@ -107,12 +107,12 @@
       "lesson": "probability-and-statistics",
       "question": "What does softmax do?",
       "choices": [
-        "Removes negative scores",
-        "Picks the largest score",
         "Turns raw scores into a probability distribution that sums to 1",
-        "Sorts scores"
+        "Picks the largest score and sets every other score to exactly zero",
+        "Removes negative scores by clipping them to zero, keeping the rest",
+        "Sorts the scores from highest to lowest so the top one comes first"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Language models use it to produce a distribution over the vocabulary."
     },
     {
@@ -144,12 +144,12 @@
       "lesson": "probability-and-statistics",
       "question": "A model scores 85% on 200 examples, then 87% after a change. What should you conclude?",
       "choices": [
+        "The change hurt, because small gains usually hide losses",
         "It may be noise, since the 95% margin is about ±5 points",
-        "You need fewer examples",
-        "The change hurt",
-        "The change definitely helped"
+        "You need fewer examples so each one counts for more",
+        "The change definitely helped, since 87 is above 85"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Small eval sets have wide confidence intervals."
     },
     {
@@ -172,12 +172,12 @@
       "lesson": "derivatives-and-gradients",
       "question": "What does a derivative tell you?",
       "choices": [
-        "The average value",
-        "The function's maximum value",
-        "The area under the curve",
-        "How much a function changes for a tiny change in its input: the slope"
+        "The largest value the function reaches anywhere on its domain",
+        "The average value of the function over the range of its inputs",
+        "How much a function changes for a tiny change in input: the slope",
+        "The area under the function's curve between two given points"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "In training, it tells you how the loss changes as a parameter changes."
     },
     {
@@ -232,12 +232,12 @@
       "lesson": "derivatives-and-gradients",
       "question": "What is the training loop described in the lesson?",
       "choices": [
-        "Load data, print it, save it",
-        "Train once, deploy forever",
+        "Train once on all the data, then deploy and never update it",
         "Predict, measure loss, compute gradients, update parameters",
-        "Compute gradients, then predict"
+        "Load the data, print a sample of it, then save the model file",
+        "Compute gradients first, then predict, then measure the loss"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Every neural network, including LLMs, is trained this way."
     },
     {
@@ -246,12 +246,12 @@
       "lesson": "numpy-essentials",
       "question": "Why are NumPy arrays faster than Python lists for numeric work?",
       "choices": [
-        "They are multi-threaded by default",
-        "They store numbers in compact typed blocks and run operations in optimized C code",
-        "They skip error checking",
-        "They use less memory only"
+        "They skip error checking, so invalid math silently returns zeros",
+        "They use less memory, which is the only reason they are faster",
+        "They run every operation across all CPU cores by default in parallel",
+        "They store numbers in compact typed blocks and run loops in optimized C"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Vectorized operations are often 10 to 100 times faster."
     },
     {
@@ -274,12 +274,12 @@
       "lesson": "numpy-essentials",
       "question": "For a scores array with shape `(2 students, 3 quizzes)`, what does `scores.mean(axis=0)` return?",
       "choices": [
-        "The average per quiz (one value per column)",
-        "A single overall average",
-        "The scores sorted",
-        "The average per student"
+        "The scores sorted from lowest to highest",
+        "A single overall average across all scores",
+        "The average per student (one per row)",
+        "The average per quiz (one value per column)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "`axis=0` operates down the rows, giving one result per column."
     },
     {
@@ -302,12 +302,12 @@
       "lesson": "numpy-essentials",
       "question": "What is broadcasting?",
       "choices": [
-        "Automatically stretching compatible shapes so element-wise operations line up",
-        "Sending arrays over the network",
-        "Copying an array to all CPU cores",
-        "Printing arrays"
+        "Printing large arrays in a compact form with the middle elided",
+        "Stretching compatible shapes so element-wise operations line up",
+        "Sending arrays over the network to other machines for processing",
+        "Copying an array to every CPU core so operations run in parallel"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "`(3, 2) - (2,)` subtracts the per-column mean from every row."
     },
     {
@@ -316,12 +316,12 @@
       "lesson": "numpy-essentials",
       "question": "What does `(X - mean) / std` per column achieve?",
       "choices": [
-        "Removing outliers",
-        "Normalizing rows to sum to 1",
-        "Sorting features",
-        "Standardization: zero mean and unit variance per feature"
+        "Standardization: zero mean and unit variance per feature",
+        "Normalizing each row so its values add up to exactly 1",
+        "Sorting the features by how much variance they contain",
+        "Removing outliers more than one standard deviation away"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "A common preprocessing step before training models."
     },
     {
@@ -330,12 +330,12 @@
       "lesson": "pandas-for-data-analysis",
       "question": "What is a pandas DataFrame?",
       "choices": [
-        "A table with named columns of different types",
-        "A database connection",
-        "A NumPy array of strings",
-        "A plotting library"
+        "A plotting library for drawing charts from Python lists",
+        "A NumPy array that can only hold strings in each cell",
+        "A table with named columns that can have different types",
+        "A live connection to a SQL database that runs queries"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Like a spreadsheet or SQL table you control from Python."
     },
     {
@@ -367,12 +367,12 @@
       "lesson": "pandas-for-data-analysis",
       "question": "Why prefer Parquet over CSV for non-trivial data?",
       "choices": [
-        "pandas cannot write CSV",
+        "CSV cannot store numbers, so every value becomes a string",
+        "Parquet is plain text, so it is easier for humans to read",
         "Parquet keeps types, is compressed and is much faster to read",
-        "Parquet is human-readable",
-        "CSV cannot hold numbers"
+        "pandas can no longer write CSV files in its recent versions"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "CSV loses types and is slow for large files."
     },
     {
@@ -418,12 +418,12 @@
       "lesson": "visualizing-data",
       "question": "Which plot helps spot overfitting during training?",
       "choices": [
-        "A pie chart of classes",
-        "A bar chart of features",
-        "A histogram of latencies",
-        "Learning curves of training and validation loss per epoch"
+        "Training and validation loss curves, plotted per epoch",
+        "A bar chart of each feature's average value in the data",
+        "A histogram of how long each prediction request took",
+        "A pie chart showing how many examples are in each class"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Validation loss rising while training loss falls signals overfitting."
     },
     {
@@ -432,12 +432,12 @@
       "lesson": "visualizing-data",
       "question": "What does a confusion matrix show?",
       "choices": [
-        "Model size",
-        "Training time",
-        "Which classes a classifier mixes up",
-        "Feature correlations"
+        "How long each epoch took to train",
+        "Which features correlate with each other",
+        "How large the model is on disk",
+        "Which classes a classifier mixes up"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "It breaks predictions down by true and predicted class."
     },
     {
@@ -446,12 +446,12 @@
       "lesson": "visualizing-data",
       "question": "Which good chart habit does the lesson recommend?",
       "choices": [
-        "Use as many colors as possible",
-        "Leave titles empty",
-        "Use 3D charts for comparisons",
-        "Start bar charts at zero and label axes with units"
+        "Leave titles off so the chart speaks for itself",
+        "Start bar charts at zero and label axes with units",
+        "Use 3D bar charts when comparing a few categories",
+        "Use as many colors as possible to separate series"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Give the chart a title that states the takeaway, and keep it readable for color-blind viewers."
     },
     {
@@ -460,10 +460,10 @@
       "lesson": "visualizing-data",
       "question": "Why plot data when summary statistics are available?",
       "choices": [
-        "Very different data can share identical summary statistics; plots reveal outliers, skew and clusters",
-        "Plots are required for publication",
-        "Statistics are always wrong",
-        "Plots are faster to compute"
+        "Different data can share the same statistics; plots reveal outliers and skew",
+        "Most journals and reports require a plot for every summary statistic",
+        "Plots are faster to compute than means and standard deviations",
+        "Summary statistics are always wrong when the dataset has missing values"
       ],
       "answer": 0,
       "explanation": "Plots show what tables hide."
