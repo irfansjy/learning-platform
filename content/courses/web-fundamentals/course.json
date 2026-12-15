@@ -1,0 +1,74 @@
+{
+  "slug": "web-fundamentals",
+  "title": "Web Fundamentals",
+  "summary": "How the web works, plus HTML, CSS, JavaScript and TypeScript essentials.",
+  "description": "Every software engineer, and most AI engineers, ship things that run on the web. This course explains what happens between typing a URL and seeing a page, then builds up the three languages of the browser and finishes with TypeScript, the typed JavaScript used across modern frontend and backend codebases.",
+  "level": "beginner",
+  "estimatedHours": 20,
+  "prerequisites": ["programming-foundations"],
+  "outcomes": [
+    "Explain HTTP requests, responses, status codes and headers",
+    "Write semantic, accessible HTML and lay it out with modern CSS",
+    "Write JavaScript that responds to user events and updates the page",
+    "Fetch data asynchronously with promises and async/await",
+    "Add static types to JavaScript with TypeScript"
+  ],
+  "modules": [
+    {
+      "slug": "how-the-web-works",
+      "title": "How the web works",
+      "summary": "Requests, responses, and the page itself.",
+      "lessons": [
+        {
+          "slug": "http-and-the-web",
+          "title": "HTTP and the web",
+          "minutes": 25
+        },
+        {
+          "slug": "html-essentials",
+          "title": "HTML essentials",
+          "minutes": 25
+        },
+        {
+          "slug": "css-essentials",
+          "title": "CSS essentials",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "javascript",
+      "title": "JavaScript",
+      "summary": "Make pages interactive.",
+      "lessons": [
+        {
+          "slug": "javascript-basics",
+          "title": "JavaScript basics",
+          "minutes": 35
+        },
+        {
+          "slug": "the-dom-and-events",
+          "title": "The DOM and events",
+          "minutes": 30
+        },
+        {
+          "slug": "async-javascript",
+          "title": "Promises, async/await and fetch",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "typescript",
+      "title": "TypeScript",
+      "summary": "Types that catch bugs before users do.",
+      "lessons": [
+        {
+          "slug": "typescript-essentials",
+          "title": "TypeScript essentials",
+          "minutes": 30
+        }
+      ]
+    }
+  ]
+}

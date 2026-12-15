@@ -1,0 +1,69 @@
+{
+  "slug": "devops-and-cloud",
+  "title": "DevOps and Cloud Deployment",
+  "summary": "Package, ship, run and secure your applications in the cloud.",
+  "description": "Code only creates value once it is running for users. This course covers Linux and networking basics, containers with Docker, continuous integration and delivery with GitHub Actions, deploying to a cloud platform, observability, and the application security essentials every engineer is expected to know.",
+  "level": "intermediate",
+  "estimatedHours": 20,
+  "prerequisites": ["developer-tools"],
+  "outcomes": [
+    "Containerize an application with Docker",
+    "Build a CI pipeline that tests and deploys on every merge",
+    "Deploy a service with configuration and secrets handled safely",
+    "Add structured logging, metrics and tracing",
+    "Recognize and prevent the most common web vulnerabilities"
+  ],
+  "modules": [
+    {
+      "slug": "runtime-environment",
+      "title": "The runtime environment",
+      "summary": "Servers, networks and containers.",
+      "lessons": [
+        {
+          "slug": "linux-and-networking",
+          "title": "Linux and networking basics",
+          "minutes": 30
+        },
+        {
+          "slug": "containers-with-docker",
+          "title": "Containers with Docker",
+          "minutes": 35
+        }
+      ]
+    },
+    {
+      "slug": "delivery",
+      "title": "Delivery",
+      "summary": "From commit to production.",
+      "lessons": [
+        {
+          "slug": "ci-cd-with-github-actions",
+          "title": "CI/CD with GitHub Actions",
+          "minutes": 30
+        },
+        {
+          "slug": "deploying-to-the-cloud",
+          "title": "Deploying to the cloud",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "operations",
+      "title": "Operations",
+      "summary": "Keep it running and keep it safe.",
+      "lessons": [
+        {
+          "slug": "observability",
+          "title": "Logging, metrics and tracing",
+          "minutes": 30
+        },
+        {
+          "slug": "security-essentials",
+          "title": "Application security essentials",
+          "minutes": 30
+        }
+      ]
+    }
+  ]
+}

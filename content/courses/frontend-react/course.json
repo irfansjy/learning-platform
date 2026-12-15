@@ -1,0 +1,84 @@
+{
+  "slug": "frontend-react",
+  "title": "Frontend Development with React",
+  "summary": "Build interactive, accessible user interfaces with React and TypeScript.",
+  "description": "React is the most widely used library for building web interfaces. This course teaches you to think in components, manage state and side effects, fetch data, route between pages, style with Tailwind CSS, and ship interfaces that are fast and accessible.",
+  "level": "intermediate",
+  "estimatedHours": 30,
+  "prerequisites": ["web-fundamentals"],
+  "outcomes": [
+    "Break a UI into reusable, typed React components",
+    "Manage local and shared state, and handle forms",
+    "Fetch data and handle loading and error states",
+    "Add client-side routing and style with Tailwind CSS",
+    "Find and fix performance and accessibility problems"
+  ],
+  "modules": [
+    {
+      "slug": "react-basics",
+      "title": "React basics",
+      "summary": "Components, props and state.",
+      "lessons": [
+        {
+          "slug": "thinking-in-components",
+          "title": "Thinking in components",
+          "minutes": 30
+        },
+        {
+          "slug": "state-and-events",
+          "title": "State and events",
+          "minutes": 30
+        },
+        {
+          "slug": "lists-conditionals-forms",
+          "title": "Lists, conditionals and forms",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "slug": "data-and-navigation",
+      "title": "Data and navigation",
+      "summary": "Effects, hooks and routes.",
+      "lessons": [
+        {
+          "slug": "effects-and-data-fetching",
+          "title": "Effects and data fetching",
+          "minutes": 30
+        },
+        {
+          "slug": "custom-hooks",
+          "title": "Custom hooks",
+          "minutes": 25
+        },
+        {
+          "slug": "client-side-routing",
+          "title": "Client-side routing",
+          "minutes": 25
+        }
+      ]
+    },
+    {
+      "slug": "production-frontend",
+      "title": "Production frontend",
+      "summary": "Style, scale and polish.",
+      "lessons": [
+        {
+          "slug": "styling-with-tailwind",
+          "title": "Styling with Tailwind CSS",
+          "minutes": 25
+        },
+        {
+          "slug": "state-management",
+          "title": "Managing app state",
+          "minutes": 30
+        },
+        {
+          "slug": "performance-and-accessibility",
+          "title": "Performance and accessibility",
+          "minutes": 30
+        }
+      ]
+    }
+  ]
+}

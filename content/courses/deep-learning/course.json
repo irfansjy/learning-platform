@@ -1,0 +1,74 @@
+{
+  "slug": "deep-learning",
+  "title": "Deep Learning and Transformers",
+  "summary": "Understand neural networks, train them in PyTorch, and see how transformers and LLMs work.",
+  "description": "This course opens the black box. You will build a neural network from scratch, learn how training works, write PyTorch training loops, and then study embeddings, attention and the transformer, finishing with how large language models are pretrained and aligned.",
+  "level": "intermediate",
+  "estimatedHours": 30,
+  "prerequisites": ["machine-learning-fundamentals"],
+  "outcomes": [
+    "Implement a small neural network and its training step from scratch",
+    "Explain backpropagation, loss functions and optimizers",
+    "Train and evaluate models in PyTorch",
+    "Explain embeddings, self-attention and the transformer architecture",
+    "Describe how LLMs are pretrained, fine-tuned and aligned"
+  ],
+  "modules": [
+    {
+      "slug": "neural-networks",
+      "title": "Neural networks",
+      "summary": "From neurons to learning.",
+      "lessons": [
+        {
+          "slug": "neural-networks-from-scratch",
+          "title": "Neural networks from scratch",
+          "minutes": 40
+        },
+        {
+          "slug": "backpropagation-and-optimizers",
+          "title": "Backpropagation and optimizers",
+          "minutes": 35
+        }
+      ]
+    },
+    {
+      "slug": "pytorch",
+      "title": "PyTorch",
+      "summary": "The standard deep learning toolkit.",
+      "lessons": [
+        {
+          "slug": "pytorch-essentials",
+          "title": "PyTorch essentials",
+          "minutes": 35
+        },
+        {
+          "slug": "training-loop",
+          "title": "A complete training loop",
+          "minutes": 35
+        }
+      ]
+    },
+    {
+      "slug": "transformers",
+      "title": "Transformers and LLMs",
+      "summary": "The architecture behind modern AI.",
+      "lessons": [
+        {
+          "slug": "embeddings-and-representations",
+          "title": "Embeddings and representations",
+          "minutes": 30
+        },
+        {
+          "slug": "attention-and-transformers",
+          "title": "Attention and transformers",
+          "minutes": 40
+        },
+        {
+          "slug": "how-llms-are-trained",
+          "title": "Pretraining, fine-tuning and alignment",
+          "minutes": 30
+        }
+      ]
+    }
+  ]
+}
