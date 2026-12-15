@@ -1,0 +1,442 @@
+{
+  "questions": [
+    {
+      "id": "embeddings-and-similarity-1",
+      "module": "retrieval",
+      "lesson": "embeddings-and-similarity",
+      "question": "A student asks \"how do I undo my last commit?\" but the lesson says \"revert\" and \"amend\". Which search handles this best?",
+      "choices": [
+        "Semantic search with embeddings",
+        "Regex search",
+        "Alphabetical search",
+        "Exact keyword search"
+      ],
+      "answer": 0,
+      "explanation": "Semantic search compares meaning, not words."
+    },
+    {
+      "id": "embeddings-and-similarity-2",
+      "module": "retrieval",
+      "lesson": "embeddings-and-similarity",
+      "question": "You switch to a new embedding model. What must you do?",
+      "choices": [
+        "Only re-embed new documents",
+        "Re-embed everything, since vectors from different models are not compatible",
+        "Nothing; vectors are interchangeable",
+        "Convert old vectors with a formula"
+      ],
+      "answer": 1,
+      "explanation": "Store the model name with each vector."
+    },
+    {
+      "id": "embeddings-and-similarity-3",
+      "module": "retrieval",
+      "lesson": "embeddings-and-similarity",
+      "question": "When vectors are normalized, which metric equals cosine similarity?",
+      "choices": ["Dot product", "Euclidean distance", "Manhattan distance", "Jaccard similarity"],
+      "answer": 0,
+      "explanation": "Normalization removes length, leaving only the angle."
+    },
+    {
+      "id": "embeddings-and-similarity-4",
+      "module": "retrieval",
+      "lesson": "embeddings-and-similarity",
+      "question": "Which query is embeddings-only search most likely to get wrong?",
+      "choices": [
+        "\"what is a database\"",
+        "\"error E4021\" or \"courses that do not require Python\"",
+        "\"how do I undo a commit\"",
+        "\"explain recursion\""
+      ],
+      "answer": 1,
+      "explanation": "Embeddings can miss exact codes, names and negation, which is why hybrid search exists."
+    },
+    {
+      "id": "embeddings-and-similarity-5",
+      "module": "retrieval",
+      "lesson": "embeddings-and-similarity",
+      "question": "How should you choose an embedding model?",
+      "choices": [
+        "Pick the cheapest without testing",
+        "Pick the one with the most dimensions",
+        "Always pick the top of a public leaderboard",
+        "Use leaderboards as a starting point, then test on your own queries"
+      ],
+      "answer": 3,
+      "explanation": "Also consider languages, domains, context length and cost."
+    },
+    {
+      "id": "vector-databases-1",
+      "module": "retrieval",
+      "lesson": "vector-databases",
+      "question": "Why use an approximate nearest neighbor (ANN) index?",
+      "choices": [
+        "It is required for cosine similarity",
+        "It returns exact results faster than brute force for tiny datasets",
+        "For millions of vectors, it finds very close matches quickly, trading a tiny bit of accuracy for huge speedups",
+        "It compresses text"
+      ],
+      "answer": 2,
+      "explanation": "HNSW is a common ANN algorithm."
+    },
+    {
+      "id": "vector-databases-2",
+      "module": "retrieval",
+      "lesson": "vector-databases",
+      "question": "Why is pgvector an excellent default for most applications?",
+      "choices": [
+        "It only stores text",
+        "It needs no index",
+        "One database to run, with SQL filters and joins to your other tables",
+        "It is the fastest vector database at any scale"
+      ],
+      "answer": 2,
+      "explanation": "Dedicated vector databases fit very large scale or specialized needs."
+    },
+    {
+      "id": "vector-databases-3",
+      "module": "retrieval",
+      "lesson": "vector-databases",
+      "question": "In pgvector, what does `<=>` compute?",
+      "choices": ["Cosine distance", "Euclidean distance", "Text similarity", "Dot product"],
+      "answer": 0,
+      "explanation": "`1 - (embedding <=> q)` turns it into a similarity score."
+    },
+    {
+      "id": "vector-databases-4",
+      "module": "retrieval",
+      "lesson": "vector-databases",
+      "question": "Documents have different audiences. How should permissions be enforced in RAG?",
+      "choices": [
+        "Remove permissions entirely",
+        "Filter by permission in the retrieval query itself",
+        "Ask the user to confirm access",
+        "Retrieve everything and tell the model to keep secrets"
+      ],
+      "answer": 1,
+      "explanation": "Never retrieve documents the user cannot see and rely on the model."
+    },
+    {
+      "id": "vector-databases-5",
+      "module": "retrieval",
+      "lesson": "vector-databases",
+      "question": "How does an ingestion pipeline detect changed documents?",
+      "choices": [
+        "By asking authors",
+        "By hashing content, then re-chunking and re-embedding what changed",
+        "By file size only",
+        "By re-embedding everything every minute"
+      ],
+      "answer": 1,
+      "explanation": "Upsert new chunks and delete stale ones in a transaction."
+    },
+    {
+      "id": "chunking-strategies-1",
+      "module": "retrieval",
+      "lesson": "chunking-strategies",
+      "question": "Why split documents into chunks instead of embedding whole lessons?",
+      "choices": [
+        "Chunks are cheaper to store than documents",
+        "To avoid using a vector database",
+        "One vector per lesson blurs many topics, and you would have to send the whole document to the model",
+        "Embedding models cannot read Markdown"
+      ],
+      "answer": 2,
+      "explanation": "Retrieving relevant pieces is both more precise and cheaper."
+    },
+    {
+      "id": "chunking-strategies-2",
+      "module": "retrieval",
+      "lesson": "chunking-strategies",
+      "question": "What goes wrong when chunks are too small?",
+      "choices": [
+        "They lose context, such as \"it\" without knowing what it refers to",
+        "Retrieval becomes slower",
+        "They cost too much",
+        "They cannot be embedded"
+      ],
+      "answer": 0,
+      "explanation": "Too large dilutes relevance and wastes tokens."
+    },
+    {
+      "id": "chunking-strategies-3",
+      "module": "retrieval",
+      "lesson": "chunking-strategies",
+      "question": "Which chunking strategy suits Markdown documentation like this curriculum?",
+      "choices": [
+        "Structure-aware chunking by heading",
+        "One chunk per word",
+        "Random splits",
+        "Fixed size every 50 characters"
+      ],
+      "answer": 0,
+      "explanation": "Also avoid splitting inside code blocks and tables."
+    },
+    {
+      "id": "chunking-strategies-4",
+      "module": "retrieval",
+      "lesson": "chunking-strategies",
+      "question": "Why prepend \"Course / Lesson / Section\" text to a chunk before embedding it?",
+      "choices": [
+        "It resolves ambiguity and improves retrieval for chunks that do not make sense alone",
+        "Embedding models require headers",
+        "To enable caching",
+        "To increase token count"
+      ],
+      "answer": 0,
+      "explanation": "An LLM-written situating sentence is a stronger variant."
+    },
+    {
+      "id": "chunking-strategies-5",
+      "module": "retrieval",
+      "lesson": "chunking-strategies",
+      "question": "How should you pick chunk sizes?",
+      "choices": [
+        "Always use 100 tokens",
+        "Use the largest size the model accepts",
+        "Start around 200 to 800 tokens, then measure retrieval quality on test questions",
+        "Copy another company's settings"
+      ],
+      "answer": 2,
+      "explanation": "Measure across settings with a retrieval eval."
+    },
+    {
+      "id": "building-a-rag-pipeline-1",
+      "module": "rag",
+      "lesson": "building-a-rag-pipeline",
+      "question": "What does RAG do?",
+      "choices": [
+        "Answers questions using information retrieved at query time instead of relying only on training data",
+        "Compresses prompts",
+        "Generates embeddings for images",
+        "Retrains the model on your documents"
+      ],
+      "answer": 0,
+      "explanation": "Benefits include up-to-date knowledge, grounding, citations and access control."
+    },
+    {
+      "id": "building-a-rag-pipeline-2",
+      "module": "rag",
+      "lesson": "building-a-rag-pipeline",
+      "question": "What should the system prompt tell the model when the sources lack the answer?",
+      "choices": [
+        "Return an empty response",
+        "Invent a citation",
+        "Say it could not find it in the material and suggest a related topic",
+        "Answer from general knowledge without saying so"
+      ],
+      "answer": 2,
+      "explanation": "Clear instructions to rely on sources and admit gaps reduce hallucination."
+    },
+    {
+      "id": "building-a-rag-pipeline-3",
+      "module": "rag",
+      "lesson": "building-a-rag-pipeline",
+      "question": "What does query rewriting do?",
+      "choices": [
+        "Shortens the answer",
+        "Turns a conversational follow-up like \"what about for Python?\" into a standalone query",
+        "Fixes typos only",
+        "Translates the query"
+      ],
+      "answer": 1,
+      "explanation": "The chat history supplies the missing context."
+    },
+    {
+      "id": "building-a-rag-pipeline-4",
+      "module": "rag",
+      "lesson": "building-a-rag-pipeline",
+      "question": "What is the trade-off of tuning `k` (number of retrieved chunks)?",
+      "choices": [
+        "k does not matter",
+        "Higher k is always better",
+        "Lower k always improves accuracy",
+        "Too few misses information; too many adds noise and cost"
+      ],
+      "answer": 3,
+      "explanation": "Tune it with evals."
+    },
+    {
+      "id": "building-a-rag-pipeline-5",
+      "module": "rag",
+      "lesson": "building-a-rag-pipeline",
+      "question": "What is agentic retrieval?",
+      "choices": [
+        "Giving the model a search tool so it can search repeatedly and refine queries",
+        "Caching retrieved chunks",
+        "Retrieval without embeddings",
+        "Letting users pick sources manually"
+      ],
+      "answer": 0,
+      "explanation": "It handles multi-part questions better at the cost of latency and tokens."
+    },
+    {
+      "id": "building-a-rag-pipeline-6",
+      "module": "rag",
+      "lesson": "building-a-rag-pipeline",
+      "question": "When can sending the whole knowledge base in the context beat RAG?",
+      "choices": [
+        "When documents need per-user access control",
+        "Never",
+        "When knowledge changes every minute",
+        "When it fits comfortably, such as one course, especially with prompt caching"
+      ],
+      "answer": 3,
+      "explanation": "RAG wins for large, changing or permissioned knowledge."
+    },
+    {
+      "id": "hybrid-search-and-reranking-1",
+      "module": "rag",
+      "lesson": "hybrid-search-and-reranking",
+      "question": "Why combine keyword and semantic search?",
+      "choices": [
+        "Each fails where the other succeeds: keywords catch exact terms, vectors catch paraphrases",
+        "Vector search cannot rank",
+        "It is cheaper",
+        "Keyword search is deprecated"
+      ],
+      "answer": 0,
+      "explanation": "Hybrid search usually beats either alone."
+    },
+    {
+      "id": "hybrid-search-and-reranking-2",
+      "module": "rag",
+      "lesson": "hybrid-search-and-reranking",
+      "question": "Why does reciprocal rank fusion merge by rank instead of score?",
+      "choices": [
+        "It is required by PostgreSQL",
+        "Ranks are faster to compute",
+        "Scores are always zero",
+        "Scores from different systems are not comparable"
+      ],
+      "answer": 3,
+      "explanation": "Each list contributes `1 / (k + rank)` per document."
+    },
+    {
+      "id": "hybrid-search-and-reranking-3",
+      "module": "rag",
+      "lesson": "hybrid-search-and-reranking",
+      "question": "How does a reranker (cross-encoder) differ from embedding search?",
+      "choices": [
+        "It is faster",
+        "It only works on keywords",
+        "It does not need a model",
+        "It reads the query and each candidate together, scoring relevance more accurately but too slowly for the whole collection"
+      ],
+      "answer": 3,
+      "explanation": "Embedding search encodes query and document separately."
+    },
+    {
+      "id": "hybrid-search-and-reranking-4",
+      "module": "rag",
+      "lesson": "hybrid-search-and-reranking",
+      "question": "What is the usual retrieve-and-rerank flow?",
+      "choices": [
+        "Send all candidates to the LLM",
+        "Retrieve a broad candidate set cheaply, rerank it, send the top few to the LLM",
+        "Rerank the whole collection, then retrieve",
+        "Skip retrieval and rerank random documents"
+      ],
+      "answer": 1,
+      "explanation": "For example top 50 hybrid results, reranked, top 5 to the model."
+    },
+    {
+      "id": "hybrid-search-and-reranking-5",
+      "module": "rag",
+      "lesson": "hybrid-search-and-reranking",
+      "question": "Which kind of query does BM25 keyword search handle especially well?",
+      "choices": [
+        "Exact names, error codes and function names",
+        "Vague natural-language questions",
+        "Questions about images",
+        "Questions in another language"
+      ],
+      "answer": 0,
+      "explanation": "Semantic search handles paraphrases better."
+    },
+    {
+      "id": "evaluating-rag-1",
+      "module": "rag",
+      "lesson": "evaluating-rag",
+      "question": "Why evaluate retrieval and generation separately?",
+      "choices": [
+        "To double the score",
+        "Because retrieval evals need an LLM judge",
+        "So you know whether a failure came from not finding information or not using it correctly",
+        "Generation cannot be measured"
+      ],
+      "answer": 2,
+      "explanation": "Each stage needs different fixes."
+    },
+    {
+      "id": "evaluating-rag-2",
+      "module": "rag",
+      "lesson": "evaluating-rag",
+      "question": "Why include questions whose answer is not in the corpus?",
+      "choices": [
+        "To test retrieval speed",
+        "To test that the system admits it does not know",
+        "To train the model",
+        "To lower the score"
+      ],
+      "answer": 1,
+      "explanation": "Abstention is a key generation metric."
+    },
+    {
+      "id": "evaluating-rag-3",
+      "module": "rag",
+      "lesson": "evaluating-rag",
+      "question": "What does hit rate (recall@k) measure?",
+      "choices": [
+        "Whether relevant sources appear in the top k retrieved results",
+        "Whether the answer was polite",
+        "How fast results return",
+        "How many tokens the answer used"
+      ],
+      "answer": 0,
+      "explanation": "MRR measures how high the first relevant result ranked."
+    },
+    {
+      "id": "evaluating-rag-4",
+      "module": "rag",
+      "lesson": "evaluating-rag",
+      "question": "Why are retrieval evals cheap and fast?",
+      "choices": [
+        "They use small test sets only",
+        "They skip embeddings",
+        "They need no LLM call",
+        "They run in the browser"
+      ],
+      "answer": 2,
+      "explanation": "Use them to compare chunking, embedding models, hybrid search and rerankers."
+    },
+    {
+      "id": "evaluating-rag-5",
+      "module": "rag",
+      "lesson": "evaluating-rag",
+      "question": "What does groundedness (faithfulness) check?",
+      "choices": [
+        "Whether the answer is short",
+        "Whether citations are formatted correctly",
+        "Whether every claim is supported by the retrieved sources",
+        "Whether retrieval was fast"
+      ],
+      "answer": 2,
+      "explanation": "It catches hallucination."
+    },
+    {
+      "id": "evaluating-rag-6",
+      "module": "rag",
+      "lesson": "evaluating-rag",
+      "question": "What is the first thing to do after running a RAG eval?",
+      "choices": [
+        "Delete the test set",
+        "Change the model immediately",
+        "Increase k to 100",
+        "Read the failures and classify them, then fix the biggest category"
+      ],
+      "answer": 3,
+      "explanation": "Keep the test set as a regression suite."
+    }
+  ]
+}

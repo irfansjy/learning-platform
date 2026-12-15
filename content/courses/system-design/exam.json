@@ -1,0 +1,500 @@
+{
+  "questions": [
+    {
+      "id": "design-principles-and-patterns-1",
+      "module": "design-principles",
+      "lesson": "design-principles-and-patterns",
+      "question": "What does \"high cohesion, low coupling\" mean?",
+      "choices": [
+        "Things that change together live together, and modules depend on each other through small, stable interfaces",
+        "Every module depends on every other module",
+        "All code lives in one file",
+        "Modules share global state"
+      ],
+      "answer": 0,
+      "explanation": "Changing one module's internals should not ripple across the codebase."
+    },
+    {
+      "id": "design-principles-and-patterns-2",
+      "module": "design-principles",
+      "lesson": "design-principles-and-patterns",
+      "question": "What makes a module \"deep\"?",
+      "choices": [
+        "It has a lot of public methods",
+        "It is deeply nested in folders",
+        "A simple interface hiding significant complexity",
+        "It has many layers of inheritance"
+      ],
+      "answer": 2,
+      "explanation": "`sendEmail(to, template, data)` hides retries, templating and provider quirks behind one call."
+    },
+    {
+      "id": "design-principles-and-patterns-3",
+      "module": "design-principles",
+      "lesson": "design-principles-and-patterns",
+      "question": "In the lesson, why does `EnrollmentService` take a `PaymentGateway` interface in its constructor?",
+      "choices": [
+        "So you can swap payment providers or use a fake in tests without changing the service",
+        "To avoid using classes",
+        "Because TypeScript requires interfaces",
+        "To make it faster"
+      ],
+      "answer": 0,
+      "explanation": "This is dependency inversion: high-level logic depends on abstractions you define."
+    },
+    {
+      "id": "design-principles-and-patterns-4",
+      "module": "design-principles",
+      "lesson": "design-principles-and-patterns",
+      "question": "Which pattern wraps each LLM provider behind one `ModelClient` interface?",
+      "choices": ["Singleton", "Factory", "Observer", "Adapter"],
+      "answer": 3,
+      "explanation": "An adapter makes an external API fit your interface."
+    },
+    {
+      "id": "design-principles-and-patterns-5",
+      "module": "design-principles",
+      "lesson": "design-principles-and-patterns",
+      "question": "\"Lesson completed\" should trigger progress updates, an email and analytics. Which pattern fits?",
+      "choices": ["Decorator", "Strategy", "Observer / pub-sub", "Repository"],
+      "answer": 2,
+      "explanation": "Many listeners react to one event without the publisher knowing about them."
+    },
+    {
+      "id": "design-principles-and-patterns-6",
+      "module": "design-principles",
+      "lesson": "design-principles-and-patterns",
+      "question": "What architecture does the lesson call the best default for most teams?",
+      "choices": [
+        "Serverless functions only",
+        "A distributed event mesh",
+        "Microservices",
+        "A modular monolith"
+      ],
+      "answer": 3,
+      "explanation": "One deployable app with strong internal boundaries. Microservices are for organizational scale."
+    },
+    {
+      "id": "design-principles-and-patterns-7",
+      "module": "design-principles",
+      "lesson": "design-principles-and-patterns",
+      "question": "Why should microservices be adopted carefully?",
+      "choices": [
+        "They are slower to write",
+        "They only work with Kubernetes",
+        "They cannot use databases",
+        "They add big costs in operational complexity, network failures and data consistency"
+      ],
+      "answer": 3,
+      "explanation": "Adopt them for organizational reasons, not fashion."
+    },
+    {
+      "id": "scalability-basics-1",
+      "module": "design-principles",
+      "lesson": "scalability-basics",
+      "question": "5 million requests a day is roughly how many requests per second on average?",
+      "choices": ["6", "600", "60", "6,000"],
+      "answer": 2,
+      "explanation": "5,000,000 / 86,400 ≈ 58. Plan peaks at 5 to 10 times the average."
+    },
+    {
+      "id": "scalability-basics-2",
+      "module": "design-principles",
+      "lesson": "scalability-basics",
+      "question": "Why must application servers be stateless to scale horizontally?",
+      "choices": [
+        "It is required for HTTPS",
+        "Stateless servers use less memory",
+        "Any server behind the load balancer must be able to handle any request, so sessions and files cannot live in local memory or disk",
+        "Load balancers reject stateful servers"
+      ],
+      "answer": 2,
+      "explanation": "Store state in a database, cache or object storage."
+    },
+    {
+      "id": "scalability-basics-3",
+      "module": "design-principles",
+      "lesson": "scalability-basics",
+      "question": "What is usually the bottleneck when a web app grows?",
+      "choices": ["The CDN", "The database", "DNS", "The load balancer"],
+      "answer": 1,
+      "explanation": "App servers are easy to add; the database is shared, which is why caching and read replicas matter."
+    },
+    {
+      "id": "scalability-basics-4",
+      "module": "design-principles",
+      "lesson": "scalability-basics",
+      "question": "Roughly how much downtime per year does 99.9% availability allow?",
+      "choices": ["1 minute", "About 8.8 hours", "3.6 days", "53 minutes"],
+      "answer": 1,
+      "explanation": "99.99% allows about 53 minutes. Each extra nine costs much more."
+    },
+    {
+      "id": "scalability-basics-5",
+      "module": "design-principles",
+      "lesson": "scalability-basics",
+      "question": "Roughly how long is a network round trip across continents?",
+      "choices": ["1 ms", "10 µs", "150 ms", "5 seconds"],
+      "answer": 2,
+      "explanation": "Within a region a round trip is about 1 ms; across continents about 150 ms."
+    },
+    {
+      "id": "scalability-basics-6",
+      "module": "design-principles",
+      "lesson": "scalability-basics",
+      "question": "What is graceful degradation?",
+      "choices": [
+        "Lowering image quality on slow networks only",
+        "Rolling back deploys",
+        "Slowly shutting down servers",
+        "Keeping core features working when a non-essential part fails, such as showing the course page if recommendations fail"
+      ],
+      "answer": 3,
+      "explanation": "It is one way to improve availability."
+    },
+    {
+      "id": "caching-and-cdns-1",
+      "module": "building-blocks",
+      "lesson": "caching-and-cdns",
+      "question": "Why can hashed asset files like `app.3f9a1c.js` be cached forever?",
+      "choices": [
+        "Browsers never delete them",
+        "CDNs refresh them hourly",
+        "They are small",
+        "A new version gets a new file name, so old cached copies are never served for new code"
+      ],
+      "answer": 3,
+      "explanation": "Use `Cache-Control: public, max-age=31536000, immutable` for them."
+    },
+    {
+      "id": "caching-and-cdns-2",
+      "module": "building-blocks",
+      "lesson": "caching-and-cdns",
+      "question": "What `Cache-Control` value suits a personal dashboard?",
+      "choices": [
+        "`public, max-age=60`",
+        "No header",
+        "`public, max-age=31536000`",
+        "`private, no-store`"
+      ],
+      "answer": 3,
+      "explanation": "Personal data should not be stored in shared caches."
+    },
+    {
+      "id": "caching-and-cdns-3",
+      "module": "building-blocks",
+      "lesson": "caching-and-cdns",
+      "question": "What does an ETag allow?",
+      "choices": [
+        "Asking \"has this changed?\" and getting a tiny `304 Not Modified` if not",
+        "Encrypting responses",
+        "Routing to the nearest server",
+        "Compressing images"
+      ],
+      "answer": 0,
+      "explanation": "It saves bandwidth when the resource has not changed."
+    },
+    {
+      "id": "caching-and-cdns-4",
+      "module": "building-blocks",
+      "lesson": "caching-and-cdns",
+      "question": "Which caching pattern writes to the cache and database together?",
+      "choices": ["Cache-aside", "Write-through", "Write-behind", "Read-through only"],
+      "answer": 1,
+      "explanation": "The cache is always fresh, but writes are slower. Write-behind is faster but risks data loss."
+    },
+    {
+      "id": "caching-and-cdns-5",
+      "module": "building-blocks",
+      "lesson": "caching-and-cdns",
+      "question": "What is a cache stampede?",
+      "choices": [
+        "Users see stale data",
+        "The cache runs out of memory",
+        "A popular key expires and thousands of requests hit the database at once",
+        "Two caches disagree"
+      ],
+      "answer": 2,
+      "explanation": "Mitigate with request coalescing, early recomputation or locks."
+    },
+    {
+      "id": "caching-and-cdns-6",
+      "module": "building-blocks",
+      "lesson": "caching-and-cdns",
+      "question": "Where is slightly stale cached data unacceptable?",
+      "choices": [
+        "A course catalog",
+        "A like count",
+        "A list of lesson titles",
+        "An account balance"
+      ],
+      "answer": 3,
+      "explanation": "Decide per feature whether stale data is acceptable."
+    },
+    {
+      "id": "caching-and-cdns-7",
+      "module": "building-blocks",
+      "lesson": "caching-and-cdns",
+      "question": "What does provider-side prompt caching do in LLM applications?",
+      "choices": [
+        "Saves embeddings in the browser",
+        "Stores model weights locally",
+        "Reuses a long, unchanged prompt prefix to cut cost and latency",
+        "Caches user passwords"
+      ],
+      "answer": 2,
+      "explanation": "It is one of several new caching opportunities in AI apps."
+    },
+    {
+      "id": "queues-and-async-processing-1",
+      "module": "building-blocks",
+      "lesson": "queues-and-async-processing",
+      "question": "Which is a benefit of putting a queue between producers and consumers?",
+      "choices": [
+        "Lower storage costs",
+        "Load leveling: bursts queue up instead of overloading downstream systems",
+        "Strong consistency",
+        "No need for retries"
+      ],
+      "answer": 1,
+      "explanation": "Queues also give fast responses, resilience and independent scaling."
+    },
+    {
+      "id": "queues-and-async-processing-2",
+      "module": "building-blocks",
+      "lesson": "queues-and-async-processing",
+      "question": "How does an event stream like Kafka differ from a job queue?",
+      "choices": [
+        "Event streams cannot be used for analytics",
+        "An event stream is an append-only log that many consumer groups read independently; a job queue gives each message to one consumer and then deletes it",
+        "They are identical",
+        "Job queues are faster at replaying history"
+      ],
+      "answer": 1,
+      "explanation": "Streams suit event-driven architectures and replay; job queues suit background tasks."
+    },
+    {
+      "id": "queues-and-async-processing-3",
+      "module": "building-blocks",
+      "lesson": "queues-and-async-processing",
+      "question": "With at-least-once delivery, what must consumers be?",
+      "choices": ["Synchronous", "Idempotent", "Single-threaded", "Stateless"],
+      "answer": 1,
+      "explanation": "A message may arrive twice, so handling it twice must be harmless."
+    },
+    {
+      "id": "queues-and-async-processing-4",
+      "module": "building-blocks",
+      "lesson": "queues-and-async-processing",
+      "question": "How does the certificate handler in the lesson stay idempotent?",
+      "choices": [
+        "`INSERT ... ON CONFLICT DO NOTHING`, and returns early if no row was inserted",
+        "It checks a global variable",
+        "It sleeps before processing",
+        "It deletes the message first"
+      ],
+      "answer": 0,
+      "explanation": "The unique constraint makes the second delivery a no-op."
+    },
+    {
+      "id": "queues-and-async-processing-5",
+      "module": "building-blocks",
+      "lesson": "queues-and-async-processing",
+      "question": "What should happen to a message that keeps failing after N retries?",
+      "choices": [
+        "Restart the worker",
+        "Move it to a dead-letter queue for inspection",
+        "Delete it silently",
+        "Retry forever"
+      ],
+      "answer": 1,
+      "explanation": "Also alert when queue age or depth keeps growing."
+    },
+    {
+      "id": "queues-and-async-processing-6",
+      "module": "building-blocks",
+      "lesson": "queues-and-async-processing",
+      "question": "What problem does the transactional outbox pattern solve?",
+      "choices": [
+        "Too many queues",
+        "Duplicate primary keys",
+        "A crash between writing to the database and publishing a message leaves them inconsistent",
+        "Slow queries"
+      ],
+      "answer": 2,
+      "explanation": "Write the event to an outbox table in the same transaction, and publish it separately."
+    },
+    {
+      "id": "queues-and-async-processing-7",
+      "module": "building-blocks",
+      "lesson": "queues-and-async-processing",
+      "question": "Why retry with exponential backoff and jitter?",
+      "choices": [
+        "Because queues require it",
+        "To make retries faster",
+        "To guarantee exactly-once delivery",
+        "So failing dependencies are not hammered by synchronized retries"
+      ],
+      "answer": 3,
+      "explanation": "Backoff spreads retries out; jitter keeps clients from retrying in lockstep."
+    },
+    {
+      "id": "data-at-scale-1",
+      "module": "building-blocks",
+      "lesson": "data-at-scale",
+      "question": "What should you try before sharding a database?",
+      "choices": [
+        "Indexes, query fixes, caching and a bigger machine",
+        "Switching to NoSQL",
+        "Microservices",
+        "Nothing; shard early"
+      ],
+      "answer": 0,
+      "explanation": "Every distribution technique adds complexity."
+    },
+    {
+      "id": "data-at-scale-2",
+      "module": "building-blocks",
+      "lesson": "data-at-scale",
+      "question": "A user updates their profile and immediately sees old data from a read replica. What is the common fix?",
+      "choices": [
+        "Cache the profile forever",
+        "Increase replica count",
+        "Route that user's reads to the primary for a short time after they write",
+        "Disable replicas"
+      ],
+      "answer": 2,
+      "explanation": "This is \"read your own writes\". Replication is usually asynchronous."
+    },
+    {
+      "id": "data-at-scale-3",
+      "module": "building-blocks",
+      "lesson": "data-at-scale",
+      "question": "What makes a good shard key?",
+      "choices": [
+        "The row's primary key always",
+        "It spreads load evenly and keeps data queried together on the same shard",
+        "A random UUID per query",
+        "The current timestamp"
+      ],
+      "answer": 1,
+      "explanation": "Cross-shard queries are slow, and changing the key later is painful."
+    },
+    {
+      "id": "data-at-scale-4",
+      "module": "building-blocks",
+      "lesson": "data-at-scale",
+      "question": "According to the CAP theorem, what must a distributed system choose between during a network partition?",
+      "choices": [
+        "Replication and sharding",
+        "Speed and cost",
+        "SQL and NoSQL",
+        "Consistency and availability"
+      ],
+      "answer": 3,
+      "explanation": "In everyday practice the trade-off is mostly latency versus consistency."
+    },
+    {
+      "id": "data-at-scale-5",
+      "module": "building-blocks",
+      "lesson": "data-at-scale",
+      "question": "Which feature can usually accept eventual consistency?",
+      "choices": ["Inventory counts", "Like counts on a post", "Bank balances", "Permissions"],
+      "answer": 1,
+      "explanation": "Strong consistency is needed for money, inventory and permissions."
+    },
+    {
+      "id": "data-at-scale-6",
+      "module": "building-blocks",
+      "lesson": "data-at-scale",
+      "question": "Which store fits huge analytical queries over lots of data?",
+      "choices": [
+        "A columnar warehouse such as BigQuery, Snowflake or ClickHouse",
+        "Object storage alone",
+        "A single SQLite file",
+        "Redis"
+      ],
+      "answer": 0,
+      "explanation": "Columnar warehouses are built for scanning large datasets."
+    },
+    {
+      "id": "system-design-interviews-1",
+      "module": "practice",
+      "lesson": "system-design-interviews",
+      "question": "What should you do first in a system design interview?",
+      "choices": [
+        "Clarify functional and non-functional requirements, and agree what is out of scope",
+        "Pick a programming language",
+        "Start sharding",
+        "Draw the database schema"
+      ],
+      "answer": 0,
+      "explanation": "Requirements drive every later decision."
+    },
+    {
+      "id": "system-design-interviews-2",
+      "module": "practice",
+      "lesson": "system-design-interviews",
+      "question": "How precise should estimates be?",
+      "choices": [
+        "Skip them entirely",
+        "Precise to three significant figures",
+        "Exact to the request",
+        "Only as precise as needed to drive decisions"
+      ],
+      "answer": 3,
+      "explanation": "Estimates tell you whether you need a distributed design at all."
+    },
+    {
+      "id": "system-design-interviews-3",
+      "module": "practice",
+      "lesson": "system-design-interviews",
+      "question": "What do interviewers most want to hear about your choices?",
+      "choices": [
+        "The latest buzzwords",
+        "Honest trade-offs, such as why a relational database and when you would shard",
+        "How many services you can draw",
+        "That there is one correct answer"
+      ],
+      "answer": 1,
+      "explanation": "There is no single right answer; reasoning matters."
+    },
+    {
+      "id": "system-design-interviews-4",
+      "module": "practice",
+      "lesson": "system-design-interviews",
+      "question": "In the AI tutor sketch, what does the ingestion worker do?",
+      "choices": [
+        "Streams responses to clients",
+        "Chunks lesson Markdown, embeds it and updates the vector index on publish",
+        "Stores conversations",
+        "Answers student questions"
+      ],
+      "answer": 1,
+      "explanation": "Retrieval then searches those chunks with pgvector."
+    },
+    {
+      "id": "system-design-interviews-5",
+      "module": "practice",
+      "lesson": "system-design-interviews",
+      "question": "Which of these is a deep-dive topic for the AI tutor design?",
+      "choices": [
+        "Picking a logo",
+        "Choosing a font",
+        "Naming the service",
+        "Protection against prompt injection in user messages"
+      ],
+      "answer": 3,
+      "explanation": "Other deep dives include re-embedding, streaming, rate limits, caching, evals and provider fallbacks."
+    },
+    {
+      "id": "system-design-interviews-6",
+      "module": "practice",
+      "lesson": "system-design-interviews",
+      "question": "How long is the deep-dive phase in the lesson's 45-minute framework?",
+      "choices": ["3 minutes", "15 minutes", "30 minutes", "5 minutes"],
+      "answer": 1,
+      "explanation": "Deep dives get the most time because they show how you handle the hard parts."
+    }
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "questions": [
+    {
+      "id": "choosing-portfolio-projects-1",
+      "module": "portfolio",
+      "lesson": "choosing-portfolio-projects",
+      "question": "Why does a portfolio project beat a resume line like \"knows React and Python\"?",
+      "choices": [
+        "Recruiters do not read resumes",
+        "Projects replace interviews",
+        "It shows you know more languages",
+        "It is evidence that you can take a real problem to a deployed, documented solution"
+      ],
+      "answer": 3,
+      "explanation": "Proof beats claims."
+    },
+    {
+      "id": "choosing-portfolio-projects-2",
+      "module": "portfolio",
+      "lesson": "choosing-portfolio-projects",
+      "question": "Which project idea does the lesson favor?",
+      "choices": [
+        "A clone of a popular website",
+        "Another to-do app from a tutorial",
+        "A tool your running club actually uses to plan routes",
+        "Six small unfinished experiments"
+      ],
+      "answer": 2,
+      "explanation": "Projects that solve a real problem for real people stand out."
+    },
+    {
+      "id": "choosing-portfolio-projects-3",
+      "module": "portfolio",
+      "lesson": "choosing-portfolio-projects",
+      "question": "Why should a portfolio project be deployed?",
+      "choices": [
+        "It makes the code faster",
+        "Deployment is required by GitHub",
+        "To avoid writing a README",
+        "Reviewers rarely clone and run code, so a live URL lets them see it work"
+      ],
+      "answer": 3,
+      "explanation": "A live URL or installable package lowers the barrier for reviewers."
+    },
+    {
+      "id": "choosing-portfolio-projects-4",
+      "module": "portfolio",
+      "lesson": "choosing-portfolio-projects",
+      "question": "Two polished projects or six abandoned ones?",
+      "choices": [
+        "Six abandoned ones, to show breadth",
+        "One project only",
+        "It does not matter",
+        "Two polished projects"
+      ],
+      "answer": 3,
+      "explanation": "Finished work shows you can deliver."
+    },
+    {
+      "id": "choosing-portfolio-projects-5",
+      "module": "portfolio",
+      "lesson": "choosing-portfolio-projects",
+      "question": "What is the \"smallest impressive version\" rule?",
+      "choices": [
+        "Build the smallest possible app",
+        "Use the fewest lines of code",
+        "Only build front ends",
+        "Define the core feature that demonstrates the skill, ship it in two to four weeks, then iterate"
+      ],
+      "answer": 3,
+      "explanation": "Scoping keeps projects finishable. Write down what is out of scope."
+    },
+    {
+      "id": "choosing-portfolio-projects-6",
+      "module": "portfolio",
+      "lesson": "choosing-portfolio-projects",
+      "question": "Which AI engineer project does the lesson suggest?",
+      "choices": [
+        "Training a large language model from scratch",
+        "A RAG application with citations, an eval suite and documented retrieval experiments with numbers",
+        "A chatbot with no evaluation",
+        "A prompt library"
+      ],
+      "answer": 1,
+      "explanation": "Measured improvements show engineering judgment."
+    },
+    {
+      "id": "readmes-and-case-studies-1",
+      "module": "portfolio",
+      "lesson": "readmes-and-case-studies",
+      "question": "How long do many reviewers spend on a project before deciding to dig deeper?",
+      "choices": ["A full day", "They always run the code", "Under two minutes", "An hour"],
+      "answer": 2,
+      "explanation": "The README is the interview before the interview."
+    },
+    {
+      "id": "readmes-and-case-studies-2",
+      "module": "portfolio",
+      "lesson": "readmes-and-case-studies",
+      "question": "Which README section does the lesson call the most valuable?",
+      "choices": ["Key decisions", "License", "Installation", "Screenshots"],
+      "answer": 0,
+      "explanation": "It shows judgment, trade-offs and measurement, such as retrieval improving from 71% to 89%."
+    },
+    {
+      "id": "readmes-and-case-studies-3",
+      "module": "portfolio",
+      "lesson": "readmes-and-case-studies",
+      "question": "What should a case study include besides the problem and results?",
+      "choices": [
+        "Your resume",
+        "Only the final code",
+        "Constraints, your approach including what did not work, and what you learned",
+        "A list of technologies"
+      ],
+      "answer": 2,
+      "explanation": "Case studies also prepare you for \"tell me about a project you're proud of\"."
+    },
+    {
+      "id": "readmes-and-case-studies-4",
+      "module": "portfolio",
+      "lesson": "readmes-and-case-studies",
+      "question": "Which of these do reviewers notice as poor code hygiene?",
+      "choices": [
+        "Tests running in CI",
+        "A license file",
+        "Committed `node_modules` or secrets",
+        "Meaningful commit messages"
+      ],
+      "answer": 2,
+      "explanation": "Keep generated folders and secrets out of the repository."
+    },
+    {
+      "id": "readmes-and-case-studies-5",
+      "module": "portfolio",
+      "lesson": "readmes-and-case-studies",
+      "question": "What does the README \"What I would do next\" section show?",
+      "choices": [
+        "A list of job applications",
+        "Future pricing",
+        "That the project is unfinished and should be ignored",
+        "Honest limitations and next steps"
+      ],
+      "answer": 3,
+      "explanation": "Honesty about limits reads as maturity."
+    },
+    {
+      "id": "resumes-and-applications-1",
+      "module": "job-search",
+      "lesson": "resumes-and-applications",
+      "question": "How long should an early-career resume be?",
+      "choices": ["Two pages", "Three pages", "As long as needed", "One page"],
+      "answer": 3,
+      "explanation": "Simple single-column layouts also parse well in applicant tracking systems."
+    },
+    {
+      "id": "resumes-and-applications-2",
+      "module": "job-search",
+      "lesson": "resumes-and-applications",
+      "question": "Which bullet follows the \"action + what + result\" formula?",
+      "choices": [
+        "\"Worked on an AI chatbot using Python.\"",
+        "\"Responsible for various tasks.\"",
+        "\"Built a RAG study assistant over 127 lessons; raised groundedness from 82% to 96% on a 60-case eval.\"",
+        "\"Python, FastAPI, pgvector.\""
+      ],
+      "answer": 2,
+      "explanation": "Specific actions with measured results show impact."
+    },
+    {
+      "id": "resumes-and-applications-3",
+      "module": "job-search",
+      "lesson": "resumes-and-applications",
+      "question": "What does the lesson recommend over sending a generic resume to 200 roles?",
+      "choices": [
+        "Only applying to the biggest companies",
+        "Waiting for recruiters to find you",
+        "Sending it to 500 roles",
+        "A tailored resume for about 20 well-chosen roles"
+      ],
+      "answer": 3,
+      "explanation": "Tailoring honestly to the job description improves response rates."
+    },
+    {
+      "id": "resumes-and-applications-4",
+      "module": "job-search",
+      "lesson": "resumes-and-applications",
+      "question": "Which channel has far higher response rates than cold applications?",
+      "choices": ["Mass emails to CEOs", "Referrals", "Job boards", "Recruiter spam"],
+      "answer": 1,
+      "explanation": "Build relationships with people at companies you like before asking."
+    },
+    {
+      "id": "resumes-and-applications-5",
+      "module": "job-search",
+      "lesson": "resumes-and-applications",
+      "question": "What should career changers do with their previous experience?",
+      "choices": [
+        "List only job titles",
+        "Highlight transferable skills such as communication, domain knowledge and automation they built",
+        "Rename it as software experience",
+        "Leave it off"
+      ],
+      "answer": 1,
+      "explanation": "Previous experience counts."
+    },
+    {
+      "id": "resumes-and-applications-6",
+      "module": "job-search",
+      "lesson": "resumes-and-applications",
+      "question": "How does the lesson suggest running a job search?",
+      "choices": [
+        "Apply to every role in one day",
+        "Like a project: track applications, set weekly targets and review every two weeks",
+        "Only through one website",
+        "Apply whenever you feel like it"
+      ],
+      "answer": 1,
+      "explanation": "Tracking reveals what is working."
+    },
+    {
+      "id": "technical-interviews-1",
+      "module": "job-search",
+      "lesson": "technical-interviews",
+      "question": "What should you do if you get stuck in a coding interview?",
+      "choices": [
+        "Stay silent until you solve it",
+        "Say what you are considering; hints are normal and using them well is positive",
+        "Start over in another language",
+        "Ask to end the interview"
+      ],
+      "answer": 1,
+      "explanation": "Interviewers want to see your thinking."
+    },
+    {
+      "id": "technical-interviews-2",
+      "module": "job-search",
+      "lesson": "technical-interviews",
+      "question": "If an interview allows AI tools, what are they evaluating?",
+      "choices": [
+        "How you direct, verify and explain the AI's work",
+        "Your typing speed",
+        "How fast the AI types",
+        "Whether you can avoid using it"
+      ],
+      "answer": 0,
+      "explanation": "Using AI well is a skill in its own right."
+    },
+    {
+      "id": "technical-interviews-3",
+      "module": "job-search",
+      "lesson": "technical-interviews",
+      "question": "What do strong answers to AI engineering interview questions mention early?",
+      "choices": [
+        "Only prompt wording",
+        "The newest model name",
+        "How many parameters the model has",
+        "Evaluation, along with cost, latency, failure modes and safety"
+      ],
+      "answer": 3,
+      "explanation": "Reference concrete experience from your projects."
+    },
+    {
+      "id": "technical-interviews-4",
+      "module": "job-search",
+      "lesson": "technical-interviews",
+      "question": "What should a take-home submission include?",
+      "choices": [
+        "Only the code",
+        "A video instead of code",
+        "Working code with tests and a README explaining decisions, trade-offs and next steps",
+        "As many features as possible, ignoring the time limit"
+      ],
+      "answer": 2,
+      "explanation": "Respect the time limit and do not over-engineer."
+    },
+    {
+      "id": "technical-interviews-5",
+      "module": "job-search",
+      "lesson": "technical-interviews",
+      "question": "What should you prepare for the last ten minutes of an interview?",
+      "choices": [
+        "Questions for the interviewer about how the team works",
+        "Your salary negotiation",
+        "Nothing",
+        "A summary of your resume"
+      ],
+      "answer": 0,
+      "explanation": "Ask about code review, deployment, AI evaluation and what success looks like."
+    },
+    {
+      "id": "behavioral-interviews-1",
+      "module": "job-search",
+      "lesson": "behavioral-interviews",
+      "question": "What does STAR stand for?",
+      "choices": [
+        "Strategy, Tactics, Analysis, Review",
+        "Skills, Training, Achievements, References",
+        "Start, Think, Act, Reflect",
+        "Situation, Task, Action, Result"
+      ],
+      "answer": 3,
+      "explanation": "Use it to structure behavioral answers in about two minutes."
+    },
+    {
+      "id": "behavioral-interviews-2",
+      "module": "job-search",
+      "lesson": "behavioral-interviews",
+      "question": "In the Action part of a STAR answer, what should you emphasize?",
+      "choices": [
+        "What the team did",
+        "What your manager decided",
+        "The technologies only",
+        "What you specifically did, using \"I\""
+      ],
+      "answer": 3,
+      "explanation": "Interviewers want to understand your contribution."
+    },
+    {
+      "id": "behavioral-interviews-3",
+      "module": "job-search",
+      "lesson": "behavioral-interviews",
+      "question": "How many stories does the lesson suggest preparing for a story bank?",
+      "choices": ["One", "Six to eight", "None; improvise", "Twenty"],
+      "answer": 1,
+      "explanation": "Flexible stories can answer many different questions."
+    },
+    {
+      "id": "behavioral-interviews-4",
+      "module": "job-search",
+      "lesson": "behavioral-interviews",
+      "question": "Which is a signal interviewers look for?",
+      "choices": [
+        "Vague answers",
+        "Honesty about mistakes and a growth mindset",
+        "Stories where you were not the one acting",
+        "Blaming others for failures"
+      ],
+      "answer": 1,
+      "explanation": "Ownership, curiosity and clear communication also matter."
+    },
+    {
+      "id": "behavioral-interviews-5",
+      "module": "job-search",
+      "lesson": "behavioral-interviews",
+      "question": "How long should \"Tell me about yourself\" take?",
+      "choices": ["10 seconds", "15 minutes", "60 to 90 seconds", "5 minutes"],
+      "answer": 2,
+      "explanation": "Connect your past, your skills and this role."
+    },
+    {
+      "id": "your-first-90-days-1",
+      "module": "growth",
+      "lesson": "your-first-90-days",
+      "question": "What does the lesson suggest as a great first contribution?",
+      "choices": [
+        "Rewriting the architecture",
+        "Fixing gaps in the setup documentation you hit while getting the app running",
+        "Changing the team's tools",
+        "Nothing until month two"
+      ],
+      "answer": 1,
+      "explanation": "It helps the next new person and teaches you the workflow."
+    },
+    {
+      "id": "your-first-90-days-2",
+      "module": "growth",
+      "lesson": "your-first-90-days",
+      "question": "Why participate actively in code review early on?",
+      "choices": [
+        "It is required for promotion",
+        "To avoid writing code",
+        "To find mistakes in seniors' code",
+        "Reviewing others' code is one of the fastest ways to learn a codebase"
+      ],
+      "answer": 3,
+      "explanation": "Reviews also teach the team's quality bar."
+    },
+    {
+      "id": "your-first-90-days-3",
+      "module": "growth",
+      "lesson": "your-first-90-days",
+      "question": "How does the lesson suggest asking good questions?",
+      "choices": [
+        "Ask only your manager",
+        "Ask immediately whenever unsure",
+        "Say what you tried and what you think the answer might be, after time-boxing being stuck",
+        "Never ask; figure it out alone"
+      ],
+      "answer": 2,
+      "explanation": "A 30 to 60 minute time box balances independence with progress."
+    },
+    {
+      "id": "your-first-90-days-4",
+      "module": "growth",
+      "lesson": "your-first-90-days",
+      "question": "What should you agree with your manager in the first month?",
+      "choices": [
+        "Your vacation schedule",
+        "Your next promotion date",
+        "Which projects to cancel",
+        "What success looks like at 30, 60 and 90 days"
+      ],
+      "answer": 3,
+      "explanation": "Shared expectations let you measure progress."
+    },
+    {
+      "id": "your-first-90-days-5",
+      "module": "growth",
+      "lesson": "your-first-90-days",
+      "question": "Why keep a work log?",
+      "choices": [
+        "It is required by law",
+        "It helps with weekly updates, performance reviews and your future resume",
+        "To track coworkers",
+        "To avoid meetings"
+      ],
+      "answer": 1,
+      "explanation": "Writing things down compounds over time."
+    },
+    {
+      "id": "your-first-90-days-6",
+      "module": "growth",
+      "lesson": "your-first-90-days",
+      "question": "What should you do about AI tools at a new job?",
+      "choices": [
+        "Avoid them entirely",
+        "Follow your team's policies on what may be shared, and own what you commit",
+        "Use any tool with any code",
+        "Let them commit directly"
+      ],
+      "answer": 1,
+      "explanation": "Use AI tools responsibly."
+    }
+  ]
+}

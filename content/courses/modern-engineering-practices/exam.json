@@ -1,0 +1,769 @@
+{
+  "questions": [
+    {
+      "id": "code-quality-and-typing-1",
+      "module": "code-health",
+      "lesson": "code-quality-and-typing",
+      "question": "What does the DORA research find about speed and stability?",
+      "choices": [
+        "The best teams ship more often and more reliably at the same time; they are not a trade-off",
+        "Faster teams are always less stable",
+        "Stable teams deploy once a quarter",
+        "Speed matters only for startups"
+      ],
+      "answer": 0,
+      "explanation": "Practices that keep changes small, checked and easy to undo enable both."
+    },
+    {
+      "id": "code-quality-and-typing-2",
+      "module": "code-health",
+      "lesson": "code-quality-and-typing",
+      "question": "What is the main benefit of a formatter?",
+      "choices": [
+        "It speeds up the program",
+        "It ends style debates, so diffs show only real changes",
+        "It finds bugs",
+        "It adds types"
+      ],
+      "answer": 1,
+      "explanation": "Prettier, Biome, Ruff format and Black are examples."
+    },
+    {
+      "id": "code-quality-and-typing-3",
+      "module": "code-health",
+      "lesson": "code-quality-and-typing",
+      "question": "How should you adopt linter rules?",
+      "choices": [
+        "Enable every rule on day one",
+        "Disable rules that report errors",
+        "Start from a recommended set and add rules when a real bug slips through",
+        "Only lint before releases"
+      ],
+      "answer": 2,
+      "explanation": "Linters catch likely mistakes like a missing `await` or accidental `any`."
+    },
+    {
+      "id": "code-quality-and-typing-4",
+      "module": "code-health",
+      "lesson": "code-quality-and-typing",
+      "question": "Why is runtime validation with Zod or Pydantic still needed when you have static types?",
+      "choices": [
+        "Static types cannot check JSON that arrives from the network",
+        "Runtime validation is only for tests",
+        "Zod and Pydantic replace TypeScript and mypy",
+        "Static types are slower"
+      ],
+      "answer": 0,
+      "explanation": "Validate data at the edges of your system."
+    },
+    {
+      "id": "code-quality-and-typing-5",
+      "module": "code-health",
+      "lesson": "code-quality-and-typing",
+      "question": "Why expose checks as the same scripts everywhere, like `npm run lint` and `npm run typecheck`?",
+      "choices": [
+        "To hide the commands",
+        "It is shorter to type",
+        "Developers, CI and AI agents then all run identical checks",
+        "npm requires it"
+      ],
+      "answer": 2,
+      "explanation": "Run them in the editor, in pre-commit hooks and in CI."
+    },
+    {
+      "id": "code-quality-and-typing-6",
+      "module": "code-health",
+      "lesson": "code-quality-and-typing",
+      "question": "Where should quality checks run so they always help?",
+      "choices": [
+        "Only in the editor",
+        "In the editor, in pre-commit hooks, and in CI where failures block merging",
+        "Only before releases",
+        "Only in CI"
+      ],
+      "answer": 1,
+      "explanation": "Each layer gives faster feedback than the next."
+    },
+    {
+      "id": "testing-strategy-and-ci-1",
+      "module": "code-health",
+      "lesson": "testing-strategy-and-ci",
+      "question": "What is the target time for pull request CI checks?",
+      "choices": [
+        "Time does not matter",
+        "Under 1 hour",
+        "Under about 10 minutes",
+        "Under 1 minute always"
+      ],
+      "answer": 2,
+      "explanation": "Slow checks lead people to batch changes and stop running them locally."
+    },
+    {
+      "id": "testing-strategy-and-ci-2",
+      "module": "code-health",
+      "lesson": "testing-strategy-and-ci",
+      "question": "A bug reaches production. Where should you add a test?",
+      "choices": [
+        "At the lowest level that would have caught it",
+        "Nowhere; it is fixed",
+        "Only as an end-to-end test",
+        "In a separate manual checklist"
+      ],
+      "answer": 0,
+      "explanation": "Lower-level tests are faster and more precise."
+    },
+    {
+      "id": "testing-strategy-and-ci-3",
+      "module": "code-health",
+      "lesson": "testing-strategy-and-ci",
+      "question": "In continuous integration, what is the team's top priority when main is red?",
+      "choices": [
+        "Shipping new features",
+        "Adding more tests",
+        "Waiting for the next release",
+        "Fixing main, because main must always be releasable"
+      ],
+      "answer": 3,
+      "explanation": "Branch protection with required checks keeps broken code out."
+    },
+    {
+      "id": "testing-strategy-and-ci-4",
+      "module": "code-health",
+      "lesson": "testing-strategy-and-ci",
+      "question": "How should flaky tests be treated?",
+      "choices": [
+        "Retried forever",
+        "As bugs: fix or remove them quickly",
+        "Moved to the end of the suite",
+        "Ignored"
+      ],
+      "answer": 1,
+      "explanation": "A suite that randomly fails trains people to ignore red."
+    },
+    {
+      "id": "testing-strategy-and-ci-5",
+      "module": "code-health",
+      "lesson": "testing-strategy-and-ci",
+      "question": "Which is one of the four DORA metrics?",
+      "choices": [
+        "Number of meetings",
+        "Change failure rate",
+        "Test coverage",
+        "Lines of code per day"
+      ],
+      "answer": 1,
+      "explanation": "The others are deployment frequency, lead time for changes and time to restore service."
+    },
+    {
+      "id": "testing-strategy-and-ci-6",
+      "module": "code-health",
+      "lesson": "testing-strategy-and-ci",
+      "question": "Where should slow suites like end-to-end tests, evals and security scans run?",
+      "choices": [
+        "Only in production",
+        "Never",
+        "On a schedule or after merge",
+        "On every keystroke"
+      ],
+      "answer": 2,
+      "explanation": "Keep PR checks fast and push slower checks later."
+    },
+    {
+      "id": "trunk-based-development-and-review-1",
+      "module": "delivery",
+      "lesson": "trunk-based-development-and-review",
+      "question": "What is trunk-based development?",
+      "choices": [
+        "Releasing directly from developers' laptops",
+        "Each feature lives on its own branch for weeks",
+        "Only one developer commits per day",
+        "Everyone integrates into one main branch at least daily using short-lived branches"
+      ],
+      "answer": 3,
+      "explanation": "Unfinished features are merged hidden behind feature flags."
+    },
+    {
+      "id": "trunk-based-development-and-review-2",
+      "module": "delivery",
+      "lesson": "trunk-based-development-and-review",
+      "question": "Why prefer a 50-line change over a 3,000-line change?",
+      "choices": [
+        "Fewer lines run faster",
+        "Git limits commits to 100 lines",
+        "It is easy to review, test and roll back, and unlikely to conflict",
+        "Reviewers prefer short code"
+      ],
+      "answer": 2,
+      "explanation": "Small batches are the single most useful delivery habit."
+    },
+    {
+      "id": "trunk-based-development-and-review-3",
+      "module": "delivery",
+      "lesson": "trunk-based-development-and-review",
+      "question": "How should a refactor and a behavior change be shipped?",
+      "choices": [
+        "In separate PRs",
+        "In one PR to save time",
+        "Refactors should never ship",
+        "Behavior changes first, refactors never"
+      ],
+      "answer": 0,
+      "explanation": "Separate PRs are easier to review and roll back."
+    },
+    {
+      "id": "trunk-based-development-and-review-4",
+      "module": "delivery",
+      "lesson": "trunk-based-development-and-review",
+      "question": "What does a CODEOWNERS file do?",
+      "choices": [
+        "Lists who wrote each line",
+        "Routes changes to the right reviewers automatically",
+        "Blocks all merges",
+        "Formats code"
+      ],
+      "answer": 1,
+      "explanation": "Branch protection can require code owners' approval."
+    },
+    {
+      "id": "trunk-based-development-and-review-5",
+      "module": "delivery",
+      "lesson": "trunk-based-development-and-review",
+      "question": "What are Conventional Commits prefixes like `feat:` and `fix:` used for?",
+      "choices": [
+        "Running tests",
+        "Generating changelogs automatically",
+        "Encrypting commits",
+        "Assigning reviewers"
+      ],
+      "answer": 1,
+      "explanation": "Commit summaries should still be short and imperative."
+    },
+    {
+      "id": "trunk-based-development-and-review-6",
+      "module": "delivery",
+      "lesson": "trunk-based-development-and-review",
+      "question": "What is one of the biggest sources of delivery delay?",
+      "choices": ["Formatting", "Writing tests", "Commit messages", "Waiting on code review"],
+      "answer": 3,
+      "explanation": "Aim to respond to reviews within a few working hours."
+    },
+    {
+      "id": "continuous-delivery-and-feature-flags-1",
+      "module": "delivery",
+      "lesson": "continuous-delivery-and-feature-flags",
+      "question": "What is the difference between continuous delivery and continuous deployment?",
+      "choices": [
+        "They are the same",
+        "Delivery skips tests",
+        "Deployment happens quarterly",
+        "Delivery keeps every passing change ready to release; deployment ships every passing change to production automatically"
+      ],
+      "answer": 3,
+      "explanation": "Both rely on small, frequent, routine releases."
+    },
+    {
+      "id": "continuous-delivery-and-feature-flags-2",
+      "module": "delivery",
+      "lesson": "continuous-delivery-and-feature-flags",
+      "question": "What do feature flags separate?",
+      "choices": [
+        "Deploying code from releasing a feature to users",
+        "Staging from production databases",
+        "Tests from builds",
+        "Frontend and backend"
+      ],
+      "answer": 0,
+      "explanation": "Code ships turned off and is enabled when ready, for whom you choose."
+    },
+    {
+      "id": "continuous-delivery-and-feature-flags-3",
+      "module": "delivery",
+      "lesson": "continuous-delivery-and-feature-flags",
+      "question": "Why does the flag check use `stableHash(userId) % 100 < rolloutPercent`?",
+      "choices": [
+        "To pick the oldest users first",
+        "To randomize the experience on each page load",
+        "To encrypt the user ID",
+        "So the same user always gets the same answer during a progressive rollout"
+      ],
+      "answer": 3,
+      "explanation": "Consistent bucketing avoids flickering between versions."
+    },
+    {
+      "id": "continuous-delivery-and-feature-flags-4",
+      "module": "delivery",
+      "lesson": "continuous-delivery-and-feature-flags",
+      "question": "Why are feature flags technical debt?",
+      "choices": [
+        "They slow down every request",
+        "They cannot be tested",
+        "Old flags and code paths pile up; each needs an owner, an expiry date and removal after rollout",
+        "They require a paid service"
+      ],
+      "answer": 2,
+      "explanation": "Delete the flag and the old code path once a feature is fully rolled out."
+    },
+    {
+      "id": "continuous-delivery-and-feature-flags-5",
+      "module": "delivery",
+      "lesson": "continuous-delivery-and-feature-flags",
+      "question": "What is a canary release?",
+      "choices": [
+        "Running old and new versions and switching all traffic at once",
+        "Releasing to all users at once",
+        "Sending a small share of traffic to the new version and comparing metrics before continuing",
+        "Releasing only on weekends"
+      ],
+      "answer": 2,
+      "explanation": "Blue-green switches all traffic at once, keeping the old version for instant rollback."
+    },
+    {
+      "id": "continuous-delivery-and-feature-flags-6",
+      "module": "delivery",
+      "lesson": "continuous-delivery-and-feature-flags",
+      "question": "What do teams that deploy often optimize for?",
+      "choices": [
+        "Preventing every failure",
+        "Longer release cycles",
+        "Fast detection and recovery",
+        "Fewer deployments"
+      ],
+      "answer": 2,
+      "explanation": "Good monitoring, one-command rollback and blameless reviews."
+    },
+    {
+      "id": "security-by-default-1",
+      "module": "production-readiness",
+      "lesson": "security-by-default",
+      "question": "What does \"shifting security left\" mean?",
+      "choices": [
+        "Running security scans in production only",
+        "Building security into everyday development with defaults, templates and automated checks",
+        "Moving security to the end of the project",
+        "Letting the security team handle everything"
+      ],
+      "answer": 1,
+      "explanation": "Problems are cheapest to fix before code merges."
+    },
+    {
+      "id": "security-by-default-2",
+      "module": "production-readiness",
+      "lesson": "security-by-default",
+      "question": "How does the lesson recommend handling authorization?",
+      "choices": [
+        "Only for admin routes",
+        "Ad hoc checks in each handler",
+        "Only in the frontend",
+        "Checked in one place, such as middleware or a policy function, with auth required by default"
+      ],
+      "answer": 3,
+      "explanation": "Deny by default; public endpoints are explicit exceptions."
+    },
+    {
+      "id": "security-by-default-3",
+      "module": "production-readiness",
+      "lesson": "security-by-default",
+      "question": "What should a repository provide instead of committing `.env`?",
+      "choices": [
+        "A `.env.example` with fake values",
+        "The real `.env` encrypted",
+        "Secrets in the README",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Keep `.env` in `.gitignore` and use secret scanning with push protection."
+    },
+    {
+      "id": "security-by-default-4",
+      "module": "production-readiness",
+      "lesson": "security-by-default",
+      "question": "Why commit lockfiles and install with `npm ci` or `uv sync`?",
+      "choices": [
+        "Because Git requires them",
+        "To avoid installing dependencies",
+        "To speed up the editor",
+        "For reproducible builds with pinned dependency versions"
+      ],
+      "answer": 3,
+      "explanation": "Lockfiles are part of supply chain security."
+    },
+    {
+      "id": "security-by-default-5",
+      "module": "production-readiness",
+      "lesson": "security-by-default",
+      "question": "What do SAST tools such as CodeQL or Semgrep do?",
+      "choices": [
+        "Find risky code patterns through static analysis",
+        "Format code",
+        "Manage secrets",
+        "Load-test the application"
+      ],
+      "answer": 0,
+      "explanation": "Treat high-severity findings like failing tests."
+    },
+    {
+      "id": "security-by-default-6",
+      "module": "production-readiness",
+      "lesson": "security-by-default",
+      "question": "Which question is part of the lesson's lightweight threat model?",
+      "choices": [
+        "What can go wrong, and who could abuse it?",
+        "Which font should we use?",
+        "How fast is the CI?",
+        "How many lines will this feature be?"
+      ],
+      "answer": 0,
+      "explanation": "The four questions: what are we building, what can go wrong, what will we do, did we do a good job."
+    },
+    {
+      "id": "observability-in-practice-1",
+      "module": "production-readiness",
+      "lesson": "observability-in-practice",
+      "question": "What is an error budget?",
+      "choices": [
+        "The gap between 100% and the SLO; while it remains you ship freely, when it is used up you prioritize reliability",
+        "Money set aside for outages",
+        "The number of allowed bugs per sprint",
+        "A list of known errors"
+      ],
+      "answer": 0,
+      "explanation": "It turns reliability arguments into data."
+    },
+    {
+      "id": "observability-in-practice-2",
+      "module": "production-readiness",
+      "lesson": "observability-in-practice",
+      "question": "Which is an example of an SLI?",
+      "choices": [
+        "The share of lesson page requests that succeed in under 500 ms",
+        "Total lines of log output",
+        "The number of engineers on call",
+        "\"99.5% over 30 days\""
+      ],
+      "answer": 0,
+      "explanation": "An SLI measures user experience; an SLO sets a target for it."
+    },
+    {
+      "id": "observability-in-practice-3",
+      "module": "production-readiness",
+      "lesson": "observability-in-practice",
+      "question": "What must every alert have?",
+      "choices": [
+        "A loud sound",
+        "A dashboard screenshot",
+        "An owner, an actionable meaning and a linked runbook",
+        "An executive summary"
+      ],
+      "answer": 2,
+      "explanation": "Review noisy alerts regularly and delete or fix them."
+    },
+    {
+      "id": "observability-in-practice-4",
+      "module": "production-readiness",
+      "lesson": "observability-in-practice",
+      "question": "Users say pages are slow. After checking dashboards, what should you correlate the change with?",
+      "choices": [
+        "Team vacations",
+        "Weather data",
+        "Lines of code changed this year",
+        "Deploys and flag changes in that time window"
+      ],
+      "answer": 3,
+      "explanation": "Then open traces of slow requests and use logs joined by request ID."
+    },
+    {
+      "id": "observability-in-practice-5",
+      "module": "production-readiness",
+      "lesson": "observability-in-practice",
+      "question": "During an incident, what comes first?",
+      "choices": [
+        "Assigning blame",
+        "Writing the postmortem",
+        "Finding the root cause",
+        "Mitigating, for example rolling back or turning off a flag"
+      ],
+      "answer": 3,
+      "explanation": "Mitigate first, then fix the root cause."
+    },
+    {
+      "id": "observability-in-practice-6",
+      "module": "production-readiness",
+      "lesson": "observability-in-practice",
+      "question": "Where should logging, tracing and metrics setup live so new services start instrumented?",
+      "choices": [
+        "In the service template",
+        "In each developer's notes",
+        "In production only",
+        "Nowhere; add them after incidents"
+      ],
+      "answer": 0,
+      "explanation": "Observability is part of \"done\", like tests."
+    },
+    {
+      "id": "simple-design-and-adrs-1",
+      "module": "design-and-collaboration",
+      "lesson": "simple-design-and-adrs",
+      "question": "Which is the first of Kent Beck's rules of simple design?",
+      "choices": [
+        "Uses the newest technology",
+        "Is fully generic",
+        "Passes the tests",
+        "Has the fewest elements"
+      ],
+      "answer": 2,
+      "explanation": "Then reveals intention, has no duplication of knowledge, and has the fewest elements."
+    },
+    {
+      "id": "simple-design-and-adrs-2",
+      "module": "design-and-collaboration",
+      "lesson": "simple-design-and-adrs",
+      "question": "What does \"prefer boring technology\" mean?",
+      "choices": [
+        "Use well-understood tools your team knows, and spend novelty only where it brings a real advantage",
+        "Avoid databases",
+        "Use the oldest version of every library",
+        "Never use new tools"
+      ],
+      "answer": 0,
+      "explanation": "Every new technology adds operational cost."
+    },
+    {
+      "id": "simple-design-and-adrs-3",
+      "module": "design-and-collaboration",
+      "lesson": "simple-design-and-adrs",
+      "question": "What is an ADR?",
+      "choices": [
+        "A short document recording one significant decision, stored in the repository",
+        "An automated deployment report",
+        "A code review comment",
+        "A test report"
+      ],
+      "answer": 0,
+      "explanation": "It captures context, decision, alternatives and consequences."
+    },
+    {
+      "id": "simple-design-and-adrs-4",
+      "module": "design-and-collaboration",
+      "lesson": "simple-design-and-adrs",
+      "question": "A decision recorded in an ADR changes. What should you do?",
+      "choices": [
+        "Write a new ADR that supersedes it, and mark the old one as superseded",
+        "Delete the old ADR",
+        "Nothing",
+        "Edit the old ADR to match"
+      ],
+      "answer": 0,
+      "explanation": "Never rewrite history; the trail of reasoning matters."
+    },
+    {
+      "id": "simple-design-and-adrs-5",
+      "module": "design-and-collaboration",
+      "lesson": "simple-design-and-adrs",
+      "question": "Which decisions deserve an ADR?",
+      "choices": [
+        "Daily task assignments",
+        "Decisions that are costly to reverse or that people will ask about, like data stores or service boundaries",
+        "Every variable name",
+        "Formatting choices"
+      ],
+      "answer": 1,
+      "explanation": "Keep ADRs to one page in `docs/adr/`."
+    },
+    {
+      "id": "simple-design-and-adrs-6",
+      "module": "design-and-collaboration",
+      "lesson": "simple-design-and-adrs",
+      "question": "What order does \"make it work, make it right, make it fast\" imply for optimization?",
+      "choices": [
+        "Optimize while writing tests",
+        "Never optimize",
+        "Measure and optimize only after the code works and is clear",
+        "Optimize first"
+      ],
+      "answer": 2,
+      "explanation": "Premature optimization adds complexity the problem may not need."
+    },
+    {
+      "id": "ai-assisted-development-1",
+      "module": "design-and-collaboration",
+      "lesson": "ai-assisted-development",
+      "question": "What does the lesson's motto \"delegate generously, verify rigorously, own completely\" mean for AI-written code?",
+      "choices": [
+        "Avoid AI for anything important",
+        "Trust AI output if tests compile",
+        "Let AI merge its own changes",
+        "Let AI do lots of work, check it thoroughly, and stay accountable for what you commit"
+      ],
+      "answer": 3,
+      "explanation": "The PR author is accountable regardless of how much an AI wrote."
+    },
+    {
+      "id": "ai-assisted-development-2",
+      "module": "design-and-collaboration",
+      "lesson": "ai-assisted-development",
+      "question": "Why do fast, reliable checks make AI assistants more effective?",
+      "choices": [
+        "An agent can only verify its work if tests, lint and type checks are quick and trustworthy",
+        "They make the model smarter",
+        "AI tools refuse to run without them",
+        "They reduce token costs"
+      ],
+      "answer": 0,
+      "explanation": "Good engineering practices amplify AI."
+    },
+    {
+      "id": "ai-assisted-development-3",
+      "module": "design-and-collaboration",
+      "lesson": "ai-assisted-development",
+      "question": "How should you treat AI output during review?",
+      "choices": [
+        "As finished work",
+        "As documentation only",
+        "As untouchable generated code",
+        "Like a pull request from a fast but inexperienced contributor"
+      ],
+      "answer": 3,
+      "explanation": "Run it, read every line, check failure modes, security and fit."
+    },
+    {
+      "id": "ai-assisted-development-4",
+      "module": "design-and-collaboration",
+      "lesson": "ai-assisted-development",
+      "question": "Where should you be most careful with AI-generated code?",
+      "choices": [
+        "Boilerplate",
+        "Docs and PR descriptions",
+        "Security-sensitive code, data migrations and concurrency logic",
+        "Exploring alternatives"
+      ],
+      "answer": 2,
+      "explanation": "Also performance-critical paths and code you are still learning."
+    },
+    {
+      "id": "ai-assisted-development-5",
+      "module": "design-and-collaboration",
+      "lesson": "ai-assisted-development",
+      "question": "What should agents that run commands have?",
+      "choices": [
+        "Access to production secrets",
+        "No supervision",
+        "Full administrator access",
+        "Sandboxes or limited permissions, with approval for destructive actions"
+      ],
+      "answer": 3,
+      "explanation": "Team policies should also cover what code and data may be shared."
+    },
+    {
+      "id": "ai-assisted-development-6",
+      "module": "design-and-collaboration",
+      "lesson": "ai-assisted-development",
+      "question": "What belongs in a project instructions file like `CLAUDE.md` or `AGENTS.md`?",
+      "choices": [
+        "API keys",
+        "Meeting notes",
+        "The full source code",
+        "Build, test and lint commands, conventions, architecture notes and things to avoid"
+      ],
+      "answer": 3,
+      "explanation": "Agents and new teammates both read it."
+    },
+    {
+      "id": "communication-and-documentation-1",
+      "module": "design-and-collaboration",
+      "lesson": "communication-and-documentation",
+      "question": "What does \"lead with the point\" mean?",
+      "choices": [
+        "Put the summary at the end",
+        "State the conclusion, decision or ask first, then the supporting detail",
+        "Start with background history",
+        "Use bold text everywhere"
+      ],
+      "answer": 1,
+      "explanation": "Busy readers get what they need immediately."
+    },
+    {
+      "id": "communication-and-documentation-2",
+      "module": "design-and-collaboration",
+      "lesson": "communication-and-documentation",
+      "question": "Which statement follows the \"be specific\" principle?",
+      "choices": [
+        "\"The site is slow.\"",
+        "\"p95 latency rose from 300 ms to 1.2 s after Tuesday's deploy.\"",
+        "\"Performance could be better.\"",
+        "\"Things seem off lately.\""
+      ],
+      "answer": 1,
+      "explanation": "Specific facts let others act."
+    },
+    {
+      "id": "communication-and-documentation-3",
+      "module": "design-and-collaboration",
+      "lesson": "communication-and-documentation",
+      "question": "What is a runbook for?",
+      "choices": [
+        "Recording a design decision",
+        "Fixing a known problem under pressure, with symptoms, checks and step-by-step actions",
+        "Onboarding new hires",
+        "Tracking weekly progress"
+      ],
+      "answer": 1,
+      "explanation": "Alerts should link to runbooks."
+    },
+    {
+      "id": "communication-and-documentation-4",
+      "module": "design-and-collaboration",
+      "lesson": "communication-and-documentation",
+      "question": "When should docs be updated?",
+      "choices": [
+        "In the same PR that changes behavior, since outdated docs are worse than none",
+        "Once a year",
+        "Only after incidents",
+        "Never; code is the documentation"
+      ],
+      "answer": 0,
+      "explanation": "Keep docs next to the code."
+    },
+    {
+      "id": "communication-and-documentation-5",
+      "module": "design-and-collaboration",
+      "lesson": "communication-and-documentation",
+      "question": "A good question when you are stuck includes which parts?",
+      "choices": [
+        "Just \"it doesn't work\"",
+        "Only the error message",
+        "Your goal, what happened, what you tried, and a hypothesis with a specific ask",
+        "A request for someone to call you"
+      ],
+      "answer": 2,
+      "explanation": "Help people help you."
+    },
+    {
+      "id": "communication-and-documentation-6",
+      "module": "design-and-collaboration",
+      "lesson": "communication-and-documentation",
+      "question": "What does the lesson recommend meetings be used for?",
+      "choices": [
+        "Replacing documentation",
+        "Reading documents aloud",
+        "Status updates",
+        "Discussion and decisions, with status and proposals handled in writing"
+      ],
+      "answer": 3,
+      "explanation": "Send an agenda before, and decisions and owners after."
+    },
+    {
+      "id": "communication-and-documentation-7",
+      "module": "design-and-collaboration",
+      "lesson": "communication-and-documentation",
+      "question": "Why flag risks early in status updates?",
+      "choices": [
+        "Bad news early is useful; delivered late, it is a surprise",
+        "To avoid blame",
+        "Managers require it weekly",
+        "It shortens the update"
+      ],
+      "answer": 0,
+      "explanation": "A good update covers done, next, risks and needs."
+    }
+  ]
+}

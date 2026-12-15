@@ -1,0 +1,549 @@
+{
+  "questions": [
+    {
+      "id": "why-evals-come-first-1",
+      "module": "evals",
+      "lesson": "why-evals-come-first",
+      "question": "What is an eval?",
+      "choices": [
+        "A one-off manual check of a prompt",
+        "A unit test for Python code",
+        "A repeatable test of an AI system's behavior on a set of inputs, with a way to score the outputs",
+        "A model benchmark published by a provider"
+      ],
+      "answer": 2,
+      "explanation": "Evals are to AI applications what automated tests are to traditional software."
+    },
+    {
+      "id": "why-evals-come-first-2",
+      "module": "evals",
+      "lesson": "why-evals-come-first",
+      "question": "Which scoring method should you use for \"is the output valid JSON under 200 words\"?",
+      "choices": ["LLM-as-judge", "Pairwise comparison", "Code checks", "Human review"],
+      "answer": 2,
+      "explanation": "Use the cheapest method that measures what you care about; objective checks are free and instant in code."
+    },
+    {
+      "id": "why-evals-come-first-3",
+      "module": "evals",
+      "lesson": "why-evals-come-first",
+      "question": "What should you do before inventing eval metrics?",
+      "choices": [
+        "Choose the largest model",
+        "Run the system on 50 to 100 realistic inputs, read every output, and group and count the failures",
+        "Fine-tune the model",
+        "Pick metrics from a popular framework"
+      ],
+      "answer": 1,
+      "explanation": "Metrics invented without error analysis often measure things that do not matter."
+    },
+    {
+      "id": "why-evals-come-first-4",
+      "module": "evals",
+      "lesson": "why-evals-come-first",
+      "question": "What does an eval let you do when a provider updates its model?",
+      "choices": [
+        "Detect regressions with numbers instead of impressions",
+        "Roll back the provider's model",
+        "Skip testing",
+        "Nothing; provider updates never change behavior"
+      ],
+      "answer": 0,
+      "explanation": "Evals catch regressions from any change, including upstream ones."
+    },
+    {
+      "id": "why-evals-come-first-5",
+      "module": "evals",
+      "lesson": "why-evals-come-first",
+      "question": "Which scoring method is most expensive and best used for calibration and high-stakes decisions?",
+      "choices": ["Reference comparison", "Human review", "Code checks", "LLM-as-judge"],
+      "answer": 1,
+      "explanation": "Combine methods: code checks for objective things, judges at scale, humans for calibration."
+    },
+    {
+      "id": "why-evals-come-first-6",
+      "module": "evals",
+      "lesson": "why-evals-come-first",
+      "question": "How should an eval set evolve over time?",
+      "choices": [
+        "Grow it from production failures, treating it as a product asset",
+        "Delete failing cases",
+        "Replace it after every release",
+        "Freeze it forever"
+      ],
+      "answer": 0,
+      "explanation": "Run a fast eval on every change and a fuller one before releases."
+    },
+    {
+      "id": "building-an-eval-set-1",
+      "module": "evals",
+      "lesson": "building-an-eval-set",
+      "question": "What is the best source of eval cases?",
+      "choices": [
+        "The prompt author's imagination",
+        "Production logs, sampled with consent and privacy safeguards",
+        "Public benchmarks",
+        "Synthetic data only"
+      ],
+      "answer": 1,
+      "explanation": "Real usage is what you need to represent. Failures, experts and reviewed synthetic data add coverage."
+    },
+    {
+      "id": "building-an-eval-set-2",
+      "module": "evals",
+      "lesson": "building-an-eval-set",
+      "question": "How many cases are enough to start?",
+      "choices": [
+        "None until production",
+        "Twenty to fifty well-chosen cases",
+        "At least 10,000",
+        "Exactly one per feature"
+      ],
+      "answer": 1,
+      "explanation": "A small set already catches large regressions."
+    },
+    {
+      "id": "building-an-eval-set-3",
+      "module": "evals",
+      "lesson": "building-an-eval-set",
+      "question": "What is a known weakness of synthetic eval data?",
+      "choices": [
+        "It cannot be stored as JSONL",
+        "It costs more than production data",
+        "It is always wrong",
+        "It tends to be cleaner and more uniform than reality"
+      ],
+      "answer": 3,
+      "explanation": "Generate along defined dimensions and review it."
+    },
+    {
+      "id": "building-an-eval-set-4",
+      "module": "evals",
+      "lesson": "building-an-eval-set",
+      "question": "What are tags in eval cases for?",
+      "choices": [
+        "Choosing the model",
+        "Sorting cases alphabetically",
+        "Reporting scores per category",
+        "Hiding cases from the runner"
+      ],
+      "answer": 2,
+      "explanation": "Per-category scores show where quality changed."
+    },
+    {
+      "id": "building-an-eval-set-5",
+      "module": "evals",
+      "lesson": "building-an-eval-set",
+      "question": "Your score moves from 82% to 84% on 40 cases. What should you do?",
+      "choices": [
+        "Delete the cases that failed",
+        "Ship it; it improved",
+        "Look at which cases changed, since small changes on small sets are often noise",
+        "Revert immediately"
+      ],
+      "answer": 2,
+      "explanation": "Run nondeterministic systems more than once per case for close calls."
+    },
+    {
+      "id": "building-an-eval-set-6",
+      "module": "evals",
+      "lesson": "building-an-eval-set",
+      "question": "Why keep a held-out portion of the eval set?",
+      "choices": [
+        "To save API cost",
+        "Because JSONL files have a size limit",
+        "For human review only",
+        "To avoid overfitting prompts to the eval you iterate against"
+      ],
+      "answer": 3,
+      "explanation": "The held-out set gives an honest check."
+    },
+    {
+      "id": "llm-as-judge-1",
+      "module": "evals",
+      "lesson": "llm-as-judge",
+      "question": "Which scoring scale does the lesson recommend for LLM judges?",
+      "choices": [
+        "1 to 10",
+        "Binary or small categorical scores with defined anchors",
+        "Free-text grades only",
+        "1 to 100"
+      ],
+      "answer": 1,
+      "explanation": "Wide numeric scales are inconsistent."
+    },
+    {
+      "id": "llm-as-judge-2",
+      "module": "evals",
+      "lesson": "llm-as-judge",
+      "question": "Why ask the judge for a critique before the verdict?",
+      "choices": [
+        "To hide the verdict",
+        "To make the response longer",
+        "Critiques are required by the API",
+        "So it reasons about the output before committing to a grade"
+      ],
+      "answer": 3,
+      "explanation": "The `Verdict` model puts `critique` before `grounded`."
+    },
+    {
+      "id": "llm-as-judge-3",
+      "module": "evals",
+      "lesson": "llm-as-judge",
+      "question": "How do you calibrate an LLM judge?",
+      "choices": [
+        "Have humans grade the same outputs, measure agreement, and refine the rubric where they disagree",
+        "Run the judge twice",
+        "Trust it if it agrees with itself",
+        "Use a larger judge model"
+      ],
+      "answer": 0,
+      "explanation": "Re-check calibration when the judge model or prompt changes."
+    },
+    {
+      "id": "llm-as-judge-4",
+      "module": "evals",
+      "lesson": "llm-as-judge",
+      "question": "How do you counter position bias in pairwise comparisons?",
+      "choices": [
+        "Always put the new version first",
+        "Use only absolute scores",
+        "Remove one of the outputs",
+        "Run both orders"
+      ],
+      "answer": 3,
+      "explanation": "Judges can prefer whichever answer appears first or second."
+    },
+    {
+      "id": "llm-as-judge-5",
+      "module": "evals",
+      "lesson": "llm-as-judge",
+      "question": "Which is a known judge bias?",
+      "choices": [
+        "Always failing outputs",
+        "Refusing to grade code",
+        "Preferring shorter answers always",
+        "Preferring longer answers (length bias)"
+      ],
+      "answer": 3,
+      "explanation": "Also watch for self-preference and leniency."
+    },
+    {
+      "id": "llm-as-judge-6",
+      "module": "evals",
+      "lesson": "llm-as-judge",
+      "question": "Why grade one criterion at a time?",
+      "choices": [
+        "It is cheaper",
+        "To avoid structured outputs",
+        "Each criterion gets a clear definition, making verdicts more consistent",
+        "Judges can only output one word"
+      ],
+      "answer": 2,
+      "explanation": "Mixing criteria blurs what pass and fail mean."
+    },
+    {
+      "id": "observability-for-llm-apps-1",
+      "module": "llmops",
+      "lesson": "observability-for-llm-apps",
+      "question": "Why do LLM apps need more than status codes for observability?",
+      "choices": [
+        "Status codes are not available for LLM APIs",
+        "Models return no metadata",
+        "Logs are free",
+        "They fail in ways that only show up in the content of requests and responses"
+      ],
+      "answer": 3,
+      "explanation": "Record model, prompt version, tokens, cost, latency, stop reason and content (within privacy limits)."
+    },
+    {
+      "id": "observability-for-llm-apps-2",
+      "module": "llmops",
+      "lesson": "observability-for-llm-apps",
+      "question": "What do traces give you for a request that rewrites the query, retrieves, reranks and calls the model?",
+      "choices": [
+        "A copy of the model weights",
+        "One tree of steps with timings, showing where time and money went and where things broke",
+        "The user's password",
+        "Only the final answer"
+      ],
+      "answer": 1,
+      "explanation": "OpenTelemetry has semantic conventions for generative AI."
+    },
+    {
+      "id": "observability-for-llm-apps-3",
+      "module": "llmops",
+      "lesson": "observability-for-llm-apps",
+      "question": "Which is a quality signal from production?",
+      "choices": [
+        "Disk space",
+        "CPU usage",
+        "Number of deploys",
+        "Thumbs down and regenerate clicks"
+      ],
+      "answer": 3,
+      "explanation": "Online evals on sampled traffic are another signal."
+    },
+    {
+      "id": "observability-for-llm-apps-4",
+      "module": "llmops",
+      "lesson": "observability-for-llm-apps",
+      "question": "What is the most valuable use of production data, according to the lesson?",
+      "choices": [
+        "Deleting old logs",
+        "Marketing reports",
+        "Training a new model immediately",
+        "Improving the eval set by adding reviewed failures as new cases"
+      ],
+      "answer": 3,
+      "explanation": "It turns real-world experience into regression protection."
+    },
+    {
+      "id": "observability-for-llm-apps-5",
+      "module": "llmops",
+      "lesson": "observability-for-llm-apps",
+      "question": "Which is a privacy practice for LLM logging?",
+      "choices": [
+        "Store API keys in logs for debugging",
+        "Log everything forever",
+        "Share logs publicly",
+        "Mask sensitive fields, restrict access and set retention periods"
+      ],
+      "answer": 3,
+      "explanation": "Also honor deletion requests."
+    },
+    {
+      "id": "deploying-ai-services-1",
+      "module": "llmops",
+      "lesson": "deploying-ai-services",
+      "question": "Why keep model provider details behind your own interface?",
+      "choices": [
+        "To hide costs",
+        "So you can switch models or providers and run evals across them",
+        "To avoid writing tests",
+        "Providers require it"
+      ],
+      "answer": 1,
+      "explanation": "It decouples your app from one vendor's API."
+    },
+    {
+      "id": "deploying-ai-services-2",
+      "module": "llmops",
+      "lesson": "deploying-ai-services",
+      "question": "How should a prompt change be shipped?",
+      "choices": [
+        "Edit it live in production",
+        "Email it to the team",
+        "Only during weekends",
+        "Like a code change: pull request, eval run in CI, review, deploy"
+      ],
+      "answer": 3,
+      "explanation": "Prompt templates, model names, tools and retrieval settings are configuration as code."
+    },
+    {
+      "id": "deploying-ai-services-3",
+      "module": "llmops",
+      "lesson": "deploying-ai-services",
+      "question": "How often should eval suites run in CI?",
+      "choices": [
+        "Never; they are too expensive",
+        "A fast smoke suite on every relevant pull request, and the full suite nightly or before releases",
+        "Only once a year",
+        "Only after incidents"
+      ],
+      "answer": 1,
+      "explanation": "Also track the cost of the eval runs themselves."
+    },
+    {
+      "id": "deploying-ai-services-4",
+      "module": "llmops",
+      "lesson": "deploying-ai-services",
+      "question": "When does self-hosting open-weight models make sense?",
+      "choices": [
+        "For every task",
+        "For high-volume, narrow tasks once evals show a smaller model is good enough",
+        "When you have no GPU experience",
+        "Always, from day one"
+      ],
+      "answer": 1,
+      "explanation": "Self-hosting brings capacity planning, scaling and upgrades."
+    },
+    {
+      "id": "deploying-ai-services-5",
+      "module": "llmops",
+      "lesson": "deploying-ai-services",
+      "question": "Which item is on the AI release checklist?",
+      "choices": [
+        "Disabling logging",
+        "Hard-coding the API key",
+        "User-facing disclosure that responses are AI-generated, and a feedback mechanism",
+        "Removing rate limits"
+      ],
+      "answer": 2,
+      "explanation": "Also evals passing, budgets, observability, security review and a rollback plan."
+    },
+    {
+      "id": "ai-security-and-safety-1",
+      "module": "llmops",
+      "lesson": "ai-security-and-safety",
+      "question": "Why do LLM apps have a new attack surface?",
+      "choices": [
+        "They store passwords",
+        "They use HTTP",
+        "Models run untrusted binaries",
+        "Instructions and data travel through the same channel: text"
+      ],
+      "answer": 3,
+      "explanation": "That is what makes prompt injection possible."
+    },
+    {
+      "id": "ai-security-and-safety-2",
+      "module": "llmops",
+      "lesson": "ai-security-and-safety",
+      "question": "What is indirect prompt injection?",
+      "choices": [
+        "An SQL injection in the database",
+        "Instructions hidden in content the app feeds to the model, such as a web page, document or tool result",
+        "A user typing \"ignore your instructions\"",
+        "A typo in the system prompt"
+      ],
+      "answer": 1,
+      "explanation": "It is more dangerous because the user may be the victim."
+    },
+    {
+      "id": "ai-security-and-safety-3",
+      "module": "llmops",
+      "lesson": "ai-security-and-safety",
+      "question": "Since there is no complete fix for prompt injection, what should you design for?",
+      "choices": [
+        "Limiting the damage a successful injection can do",
+        "Using a larger model",
+        "Hiding the system prompt",
+        "Detecting every injection with a regex"
+      ],
+      "answer": 0,
+      "explanation": "Limit capabilities, separate privileges, require confirmation, constrain outputs and test."
+    },
+    {
+      "id": "ai-security-and-safety-4",
+      "module": "llmops",
+      "lesson": "ai-security-and-safety",
+      "question": "Whose permissions should the model act with?",
+      "choices": [
+        "The developer's",
+        "No permissions are needed",
+        "The user's permissions, enforced in tool code",
+        "Admin permissions"
+      ],
+      "answer": 2,
+      "explanation": "Never give the model more rights than the user it serves."
+    },
+    {
+      "id": "ai-security-and-safety-5",
+      "module": "llmops",
+      "lesson": "ai-security-and-safety",
+      "question": "How should model output be treated by the rest of your system?",
+      "choices": [
+        "As trusted code",
+        "As untrusted input: escape for HTML, never pass to shell or SQL, validate and sandbox",
+        "As a secret",
+        "As a configuration file"
+      ],
+      "answer": 1,
+      "explanation": "Model output can carry injected content."
+    },
+    {
+      "id": "ai-security-and-safety-6",
+      "module": "llmops",
+      "lesson": "ai-security-and-safety",
+      "question": "Why should secrets never go in prompts?",
+      "choices": [
+        "Anything in the context could appear in output",
+        "They make prompts longer",
+        "Models reject them",
+        "They break caching"
+      ],
+      "answer": 0,
+      "explanation": "Assume the context can leak."
+    },
+    {
+      "id": "when-to-fine-tune-1",
+      "module": "llmops",
+      "lesson": "when-to-fine-tune",
+      "question": "What should you try before fine-tuning?",
+      "choices": [
+        "Nothing; fine-tune first",
+        "Pretraining a new model",
+        "Removing the system prompt",
+        "Better prompts, better context, a more capable model or effort level, and workflow design"
+      ],
+      "answer": 3,
+      "explanation": "These often close the gap without training."
+    },
+    {
+      "id": "when-to-fine-tune-2",
+      "module": "llmops",
+      "lesson": "when-to-fine-tune",
+      "question": "Which is a good reason to fine-tune?",
+      "choices": [
+        "Distilling a narrow task you already solved with a large model into a smaller, cheaper model",
+        "Adding facts that change weekly",
+        "Making a model cite sources",
+        "Fixing a vague prompt"
+      ],
+      "answer": 0,
+      "explanation": "Use retrieval for changing knowledge and facts that must be cited."
+    },
+    {
+      "id": "when-to-fine-tune-3",
+      "module": "llmops",
+      "lesson": "when-to-fine-tune",
+      "question": "What should you define before collecting fine-tuning data?",
+      "choices": [
+        "The model's name",
+        "An eval set, with a measured prompting baseline",
+        "The marketing plan",
+        "The training hardware"
+      ],
+      "answer": 1,
+      "explanation": "Without a baseline you cannot tell whether fine-tuning helped."
+    },
+    {
+      "id": "when-to-fine-tune-4",
+      "module": "llmops",
+      "lesson": "when-to-fine-tune",
+      "question": "For training data, what matters more?",
+      "choices": ["File size", "Quantity", "Number of languages", "Quality"],
+      "answer": 3,
+      "explanation": "Hundreds to thousands of high-quality examples beat many noisy ones."
+    },
+    {
+      "id": "when-to-fine-tune-5",
+      "module": "llmops",
+      "lesson": "when-to-fine-tune",
+      "question": "What is reinforcement fine-tuning useful for?",
+      "choices": [
+        "Changing the tokenizer",
+        "Reducing context size",
+        "Adding new languages only",
+        "Rewarding outputs that pass automated graders when correctness can be verified"
+      ],
+      "answer": 3,
+      "explanation": "Preference tuning (DPO) and embedding fine-tuning are other techniques."
+    },
+    {
+      "id": "when-to-fine-tune-6",
+      "module": "llmops",
+      "lesson": "when-to-fine-tune",
+      "question": "Why is fine-tuning an ongoing cost?",
+      "choices": [
+        "Data preparation, evaluation and maintenance continue, and base model upgrades may require redoing it",
+        "It only works once",
+        "Providers charge per prompt",
+        "Fine-tuned models cannot be deployed"
+      ],
+      "answer": 0,
+      "explanation": "Weigh the expected gain against ongoing maintenance."
+    }
+  ]
+}

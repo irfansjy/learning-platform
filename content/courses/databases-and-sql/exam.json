@@ -1,0 +1,585 @@
+{
+  "questions": [
+    {
+      "id": "relational-model-1",
+      "module": "relational-basics",
+      "lesson": "relational-model",
+      "question": "What does a foreign key do?",
+      "choices": [
+        "Uniquely identifies each row in its own table",
+        "Encrypts a column",
+        "Refers to a primary key in another table, and the database can enforce that it points at a real row",
+        "Speeds up every query"
+      ],
+      "answer": 2,
+      "explanation": "`enrollments.student_id` referencing `students.id` is a foreign key. A primary key identifies rows in its own table."
+    },
+    {
+      "id": "relational-model-2",
+      "module": "relational-basics",
+      "lesson": "relational-model",
+      "question": "Students and courses have a many-to-many relationship. How is it usually modeled?",
+      "choices": [
+        "A `courses` column on `students` holding a comma-separated list",
+        "One table holding both students and courses",
+        "A join table such as `enrollments` with a foreign key to each side",
+        "A one-to-one relationship"
+      ],
+      "answer": 2,
+      "explanation": "Join tables turn many-to-many into two one-to-many relationships."
+    },
+    {
+      "id": "relational-model-3",
+      "module": "relational-basics",
+      "lesson": "relational-model",
+      "question": "SQL is described as declarative. What does that mean?",
+      "choices": [
+        "It only supports `SELECT`",
+        "You describe the result you want, and the database works out how to get it",
+        "You declare variables before using them",
+        "Every statement must start with `DECLARE`"
+      ],
+      "answer": 1,
+      "explanation": "You state what, not how; the query planner chooses the execution strategy."
+    },
+    {
+      "id": "relational-model-4",
+      "module": "relational-basics",
+      "lesson": "relational-model",
+      "question": "What happens if you run `DELETE FROM students;` with no `WHERE` clause?",
+      "choices": [
+        "Only the first row is deleted",
+        "Nothing; a `WHERE` is required",
+        "The table itself is dropped",
+        "Every row in the table is deleted"
+      ],
+      "answer": 3,
+      "explanation": "`UPDATE` and `DELETE` without `WHERE` affect every row. Write the `WHERE` first."
+    },
+    {
+      "id": "relational-model-5",
+      "module": "relational-basics",
+      "lesson": "relational-model",
+      "question": "What does `email TEXT NOT NULL UNIQUE` enforce?",
+      "choices": [
+        "Emails are encrypted",
+        "Emails are lowercase",
+        "Emails are optional but unique",
+        "Every student must have an email, and no two students can share one"
+      ],
+      "answer": 3,
+      "explanation": "`NOT NULL` requires a value; `UNIQUE` rejects duplicates."
+    },
+    {
+      "id": "relational-model-6",
+      "module": "relational-basics",
+      "lesson": "relational-model",
+      "question": "Which database does the lesson suggest as a strong default for new projects, which can also store embeddings via `pgvector`?",
+      "choices": ["SQLite", "Redis", "PostgreSQL", "MongoDB"],
+      "answer": 2,
+      "explanation": "PostgreSQL is a strong default; SQLite is a single file and great for learning."
+    },
+    {
+      "id": "sql-queries-1",
+      "module": "relational-basics",
+      "lesson": "sql-queries",
+      "question": "Which query finds rows where `completed_at` has no value?",
+      "choices": [
+        "`WHERE completed_at == NULL`",
+        "`WHERE completed_at = NULL`",
+        "`WHERE completed_at = ''`",
+        "`WHERE completed_at IS NULL`"
+      ],
+      "answer": 3,
+      "explanation": "A comparison with `NULL` using `=` is neither true nor false, so it never matches. Use `IS NULL`."
+    },
+    {
+      "id": "sql-queries-2",
+      "module": "relational-basics",
+      "lesson": "sql-queries",
+      "question": "What does `WHERE title LIKE '%SQL%'` match?",
+      "choices": [
+        "Titles exactly equal to `SQL`",
+        "Titles starting with `SQL`",
+        "Titles containing `SQL` anywhere",
+        "Titles ending with `%`"
+      ],
+      "answer": 2,
+      "explanation": "`%` matches any text, including none, on either side."
+    },
+    {
+      "id": "sql-queries-3",
+      "module": "relational-basics",
+      "lesson": "sql-queries",
+      "question": "In what order does SQL conceptually evaluate these clauses?",
+      "choices": [
+        "WHERE, FROM, SELECT, LIMIT",
+        "SELECT, FROM, WHERE, ORDER BY",
+        "FROM, WHERE, GROUP BY/HAVING, SELECT, ORDER BY, LIMIT",
+        "ORDER BY, SELECT, FROM, WHERE"
+      ],
+      "answer": 2,
+      "explanation": "Because `SELECT` runs after `WHERE`, you usually cannot use a `SELECT` alias inside `WHERE`."
+    },
+    {
+      "id": "sql-queries-4",
+      "module": "relational-basics",
+      "lesson": "sql-queries",
+      "question": "Why does the lesson suggest keyset pagination (`WHERE id > last_seen_id`) over `OFFSET` for large tables?",
+      "choices": [
+        "Keyset pagination returns random rows",
+        "It performs better, because the database does not have to skip over all the earlier rows",
+        "`OFFSET` is not valid SQL",
+        "It avoids the need for `ORDER BY`"
+      ],
+      "answer": 1,
+      "explanation": "A large `OFFSET` still reads and discards the skipped rows; keyset pagination jumps straight to the next page with an index."
+    },
+    {
+      "id": "sql-queries-5",
+      "module": "relational-basics",
+      "lesson": "sql-queries",
+      "question": "What does `ROUND(minutes / 60.0, 2) AS hours` do?",
+      "choices": [
+        "Sorts by hours",
+        "Adds a computed column named `hours`, rounded to two decimals",
+        "Filters rows with more than 60 minutes",
+        "Renames the `minutes` column"
+      ],
+      "answer": 1,
+      "explanation": "`AS` gives the computed expression an alias."
+    },
+    {
+      "id": "sql-queries-6",
+      "module": "relational-basics",
+      "lesson": "sql-queries",
+      "question": "Which keyword returns each course slug only once?",
+      "choices": ["`GROUP`", "`ONLY`", "`DISTINCT`", "`UNIQUE`"],
+      "answer": 2,
+      "explanation": "`SELECT DISTINCT course_slug FROM lessons` removes duplicate values."
+    },
+    {
+      "id": "joins-and-aggregation-1",
+      "module": "relational-basics",
+      "lesson": "joins-and-aggregation",
+      "question": "What does an `INNER JOIN` return?",
+      "choices": [
+        "Rows with no match",
+        "Only rows that have a match on both sides",
+        "All rows from the left table",
+        "All rows from both tables"
+      ],
+      "answer": 1,
+      "explanation": "Use a `LEFT JOIN` to keep unmatched rows from the left side."
+    },
+    {
+      "id": "joins-and-aggregation-2",
+      "module": "relational-basics",
+      "lesson": "joins-and-aggregation",
+      "question": "How does the lesson find students who have not enrolled in anything?",
+      "choices": [
+        "`FULL OUTER JOIN` with `HAVING`",
+        "`INNER JOIN` and `WHERE e.id IS NOT NULL`",
+        "`LEFT JOIN enrollments` and `WHERE e.id IS NULL`",
+        "`SELECT DISTINCT`"
+      ],
+      "answer": 2,
+      "explanation": "A left join keeps every student; those with no enrollment have `NULL`s on the right."
+    },
+    {
+      "id": "joins-and-aggregation-3",
+      "module": "relational-basics",
+      "lesson": "joins-and-aggregation",
+      "question": "What is the difference between `WHERE` and `HAVING`?",
+      "choices": [
+        "`HAVING` is only for joins",
+        "`WHERE` filters rows before aggregation; `HAVING` filters groups after aggregation",
+        "They are interchangeable",
+        "`WHERE` only works with numbers"
+      ],
+      "answer": 1,
+      "explanation": "To keep courses with at least 10 enrollments, filter on `COUNT(*)` in `HAVING`."
+    },
+    {
+      "id": "joins-and-aggregation-4",
+      "module": "relational-basics",
+      "lesson": "joins-and-aggregation",
+      "question": "A query has `GROUP BY course_slug`. Which column can you select without an aggregate?",
+      "choices": ["`progress`", "`student_id`", "Any column", "`course_slug`"],
+      "answer": 3,
+      "explanation": "Every selected column must be in `GROUP BY` or wrapped in an aggregate."
+    },
+    {
+      "id": "joins-and-aggregation-5",
+      "module": "relational-basics",
+      "lesson": "joins-and-aggregation",
+      "question": "What does a common table expression (`WITH ... AS (...)`) provide?",
+      "choices": [
+        "A permanent new table",
+        "A named intermediate result that keeps complex queries readable",
+        "A transaction",
+        "An index"
+      ],
+      "answer": 1,
+      "explanation": "CTEs exist only for the query that defines them."
+    },
+    {
+      "id": "joins-and-aggregation-6",
+      "module": "relational-basics",
+      "lesson": "joins-and-aggregation",
+      "question": "How do window functions like `RANK() OVER (PARTITION BY course_slug ...)` differ from `GROUP BY`?",
+      "choices": [
+        "They are slower versions of `GROUP BY`",
+        "They delete duplicate rows",
+        "They only work on dates",
+        "They compute across related rows without collapsing them into one row"
+      ],
+      "answer": 3,
+      "explanation": "Every row stays, with a rank computed within its course."
+    },
+    {
+      "id": "schema-design-1",
+      "module": "design-and-performance",
+      "lesson": "schema-design",
+      "question": "What problem does normalization solve?",
+      "choices": [
+        "Too many tables",
+        "Missing indexes",
+        "Duplicated facts that can contradict each other, such as an email repeated on many rows",
+        "Slow queries"
+      ],
+      "answer": 2,
+      "explanation": "Normalization stores each fact once, so updating it in one place keeps the data consistent."
+    },
+    {
+      "id": "schema-design-2",
+      "module": "design-and-performance",
+      "lesson": "schema-design",
+      "question": "What is the informal rule of normalization the lesson quotes?",
+      "choices": [
+        "Never use foreign keys",
+        "Every column should be unique",
+        "Every non-key column should describe the key, the whole key, and nothing but the key",
+        "Every table should have exactly three columns"
+      ],
+      "answer": 2,
+      "explanation": "Columns that describe something else belong in that thing's table."
+    },
+    {
+      "id": "schema-design-3",
+      "module": "design-and-performance",
+      "lesson": "schema-design",
+      "question": "Which column type does the lesson recommend for money?",
+      "choices": ["`FLOAT`", "`INTEGER` holding dollars", "`NUMERIC`", "`TEXT`"],
+      "answer": 2,
+      "explanation": "`NUMERIC` stores exact decimals. Floats are approximations."
+    },
+    {
+      "id": "schema-design-4",
+      "module": "design-and-performance",
+      "lesson": "schema-design",
+      "question": "Why enforce rules with database constraints instead of only in application code?",
+      "choices": [
+        "They are required by SQL",
+        "They protect data even when a bug or a manual script bypasses application code",
+        "Application code cannot validate data",
+        "Constraints make queries faster"
+      ],
+      "answer": 1,
+      "explanation": "The database is the last line of defense for data integrity."
+    },
+    {
+      "id": "schema-design-5",
+      "module": "design-and-performance",
+      "lesson": "schema-design",
+      "question": "When is denormalization reasonable?",
+      "choices": [
+        "When you have measured a read-performance need and keep the copy in sync",
+        "Never",
+        "Whenever a table has more than 10 columns",
+        "Always, from the start"
+      ],
+      "answer": 0,
+      "explanation": "Normalize first, denormalize with evidence."
+    },
+    {
+      "id": "schema-design-6",
+      "module": "design-and-performance",
+      "lesson": "schema-design",
+      "question": "What are migrations?",
+      "choices": [
+        "Versioned schema change scripts, applied in order and committed to Git",
+        "Indexes created automatically",
+        "Moving a database to a new server",
+        "Backups"
+      ],
+      "answer": 0,
+      "explanation": "Migrations keep every environment's schema the same. Tools include Alembic, Drizzle, Prisma and Flyway."
+    },
+    {
+      "id": "schema-design-7",
+      "module": "design-and-performance",
+      "lesson": "schema-design",
+      "question": "Why does `UNIQUE (student_id, course_slug)` belong on `enrollments`?",
+      "choices": [
+        "To make `student_id` unique across the table",
+        "To prevent a student enrolling in the same course twice",
+        "To speed up deletes",
+        "To sort enrollments"
+      ],
+      "answer": 1,
+      "explanation": "A composite unique constraint enforces one enrollment per student per course."
+    },
+    {
+      "id": "indexes-and-performance-1",
+      "module": "design-and-performance",
+      "lesson": "indexes-and-performance",
+      "question": "How does an index speed up `WHERE email = 'ada@example.com'`?",
+      "choices": [
+        "It caches the whole table in memory",
+        "It splits the table across servers",
+        "It is a sorted structure (usually a B-tree) mapping values to row locations, making lookups O(log n)",
+        "It compresses the table"
+      ],
+      "answer": 2,
+      "explanation": "Without an index, the database scans every row, O(n)."
+    },
+    {
+      "id": "indexes-and-performance-2",
+      "module": "design-and-performance",
+      "lesson": "indexes-and-performance",
+      "question": "In PostgreSQL, which columns are not indexed automatically and are almost always worth indexing?",
+      "choices": ["Foreign key columns", "Primary keys", "`UNIQUE` columns", "All text columns"],
+      "answer": 0,
+      "explanation": "Primary keys and unique columns get indexes automatically; foreign keys do not."
+    },
+    {
+      "id": "indexes-and-performance-3",
+      "module": "design-and-performance",
+      "lesson": "indexes-and-performance",
+      "question": "Which query benefits from an index on `(course_slug, progress)`?",
+      "choices": [
+        "`WHERE progress > 0.5` only",
+        "`WHERE student_id = 7`",
+        "`WHERE course_slug = 'x' AND progress > 0.5`",
+        "`ORDER BY enrolled_at`"
+      ],
+      "answer": 2,
+      "explanation": "Composite indexes help queries that filter on the **leftmost** columns."
+    },
+    {
+      "id": "indexes-and-performance-4",
+      "module": "design-and-performance",
+      "lesson": "indexes-and-performance",
+      "question": "What is an N+1 query problem?",
+      "choices": [
+        "A query with N joins",
+        "A table with N+1 columns",
+        "An index with too many columns",
+        "Loading a list, then running one extra query per item"
+      ],
+      "answer": 3,
+      "explanation": "Fix it with a join or a single `IN (...)` query. It is the most common ORM performance bug."
+    },
+    {
+      "id": "indexes-and-performance-5",
+      "module": "design-and-performance",
+      "lesson": "indexes-and-performance",
+      "question": "What is a cost of adding indexes?",
+      "choices": [
+        "They disable constraints",
+        "Every insert, update and delete must also update each index, and they use disk and memory",
+        "They prevent joins",
+        "They make `SELECT` slower"
+      ],
+      "answer": 1,
+      "explanation": "Index columns used in frequent `WHERE`, `JOIN` and `ORDER BY` clauses, and check each index is used."
+    },
+    {
+      "id": "indexes-and-performance-6",
+      "module": "design-and-performance",
+      "lesson": "indexes-and-performance",
+      "question": "Why can `WHERE LOWER(email) = ...` miss a plain index on `email`?",
+      "choices": [
+        "Indexes are case-sensitive only on Tuesdays",
+        "`WHERE` clauses cannot use functions",
+        "The index stores `email`, not `LOWER(email)`, so you need an expression index",
+        "`LOWER` is not valid SQL"
+      ],
+      "answer": 2,
+      "explanation": "Applying a function to an indexed column prevents using the plain index."
+    },
+    {
+      "id": "indexes-and-performance-7",
+      "module": "design-and-performance",
+      "lesson": "indexes-and-performance",
+      "question": "What does `EXPLAIN ANALYZE` do?",
+      "choices": [
+        "Shows the table schema",
+        "Rewrites the query to be faster",
+        "Runs the query and reports the plan with real timings",
+        "Creates the missing indexes"
+      ],
+      "answer": 2,
+      "explanation": "Look for `Seq Scan` on large tables in hot queries."
+    },
+    {
+      "id": "transactions-1",
+      "module": "design-and-performance",
+      "lesson": "transactions",
+      "question": "In a transfer between accounts, why wrap both updates in a transaction?",
+      "choices": [
+        "So either both updates are applied or neither is",
+        "To make them run faster",
+        "Because `UPDATE` requires it",
+        "To lock the whole database"
+      ],
+      "answer": 0,
+      "explanation": "Atomicity: if anything fails before `COMMIT`, a `ROLLBACK` applies neither change."
+    },
+    {
+      "id": "transactions-2",
+      "module": "design-and-performance",
+      "lesson": "transactions",
+      "question": "Which ACID property means committed data survives crashes?",
+      "choices": ["Isolation", "Atomicity", "Durability", "Consistency"],
+      "answer": 2,
+      "explanation": "Durability guarantees committed data persists."
+    },
+    {
+      "id": "transactions-3",
+      "module": "design-and-performance",
+      "lesson": "transactions",
+      "question": "Two requests both read `stock = 1` and both sell the last ticket. Which fix uses a single atomic statement?",
+      "choices": [
+        "`UPDATE products SET stock = stock - 1 WHERE id = 7 AND stock > 0`, then check how many rows changed",
+        "Read the stock twice before updating",
+        "Add an index on `stock`",
+        "Use `SELECT *`"
+      ],
+      "answer": 0,
+      "explanation": "The condition makes the database refuse the second decrement. Row locks, `CHECK` constraints and serializable isolation are the other fixes."
+    },
+    {
+      "id": "transactions-4",
+      "module": "design-and-performance",
+      "lesson": "transactions",
+      "question": "What does `SELECT ... FOR UPDATE` do inside a transaction?",
+      "choices": [
+        "Commits the transaction",
+        "Updates the selected rows",
+        "Locks the selected rows so other transactions wait",
+        "Selects rows that were recently updated"
+      ],
+      "answer": 2,
+      "explanation": "Row locks prevent concurrent transactions from changing the rows until you commit."
+    },
+    {
+      "id": "transactions-5",
+      "module": "design-and-performance",
+      "lesson": "transactions",
+      "question": "What is PostgreSQL's default isolation level?",
+      "choices": ["Serializable", "Read committed", "Read uncommitted", "Repeatable read"],
+      "answer": 1,
+      "explanation": "Read committed prevents reading uncommitted data. Serializable prevents all anomalies but may require retries."
+    },
+    {
+      "id": "transactions-6",
+      "module": "design-and-performance",
+      "lesson": "transactions",
+      "question": "Why should you never call a slow external API, such as an LLM, inside a database transaction?",
+      "choices": [
+        "The API will fail",
+        "Long transactions hold locks and block other work",
+        "Transactions cannot make network calls",
+        "It doubles the API cost"
+      ],
+      "answer": 1,
+      "explanation": "Keep transactions short."
+    },
+    {
+      "id": "databases-in-code-1",
+      "module": "databases-in-apps",
+      "lesson": "databases-in-code",
+      "question": "Why is `conn.execute(f\"SELECT * FROM students WHERE email = '{email}'\")` dangerous?",
+      "choices": [
+        "It returns too few rows",
+        "f-strings are slow",
+        "It allows SQL injection: crafted input can change the query",
+        "SQLite does not support f-strings"
+      ],
+      "answer": 2,
+      "explanation": "An input like `' OR '1'='1` returns every student. Worse inputs can delete data."
+    },
+    {
+      "id": "databases-in-code-2",
+      "module": "databases-in-apps",
+      "lesson": "databases-in-code",
+      "question": "How do parameterized queries prevent SQL injection?",
+      "choices": [
+        "They limit input length",
+        "They encrypt the input",
+        "The driver sends values separately from the SQL, so they can never be interpreted as code",
+        "They escape quotes by doubling them"
+      ],
+      "answer": 2,
+      "explanation": "Use `?` or `%s` placeholders, always."
+    },
+    {
+      "id": "databases-in-code-3",
+      "module": "databases-in-apps",
+      "lesson": "databases-in-code",
+      "question": "In Python's `sqlite3`, what does `with conn:` do?",
+      "choices": [
+        "Commits on success and rolls back on error",
+        "Closes the connection",
+        "Opens a new connection",
+        "Enables foreign keys"
+      ],
+      "answer": 0,
+      "explanation": "The connection works as a transaction context manager."
+    },
+    {
+      "id": "databases-in-code-4",
+      "module": "databases-in-apps",
+      "lesson": "databases-in-code",
+      "question": "What is a common downside of ORMs?",
+      "choices": [
+        "They prevent migrations",
+        "They cannot do joins",
+        "They only work with SQLite",
+        "They hide the SQL, which makes N+1 problems easy to create"
+      ],
+      "answer": 3,
+      "explanation": "Learn to log and read the SQL your ORM generates."
+    },
+    {
+      "id": "databases-in-code-5",
+      "module": "databases-in-apps",
+      "lesson": "databases-in-code",
+      "question": "Why do web servers use a connection pool?",
+      "choices": [
+        "To run queries in parallel on one connection",
+        "To avoid transactions",
+        "To encrypt connections",
+        "Opening a database connection is slow, so they reuse open ones"
+      ],
+      "answer": 3,
+      "explanation": "Return connections promptly (with `with` blocks) and size the pool sensibly."
+    },
+    {
+      "id": "databases-in-code-6",
+      "module": "databases-in-apps",
+      "lesson": "databases-in-code",
+      "question": "Where should the database connection string come from?",
+      "choices": [
+        "Hard-coded in `db.py`",
+        "A comment in the migration file",
+        "The README",
+        "An environment variable such as `DATABASE_URL`"
+      ],
+      "answer": 3,
+      "explanation": "Never commit credentials to Git."
+    }
+  ]
+}

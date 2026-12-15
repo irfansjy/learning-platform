@@ -1,0 +1,642 @@
+{
+  "questions": [
+    {
+      "id": "node-runtime-1",
+      "module": "node-basics",
+      "lesson": "node-runtime",
+      "question": "What does Node.js give JavaScript that the browser does not?",
+      "choices": [
+        "Access to files, the network, processes and environment variables",
+        "A different language syntax",
+        "The DOM",
+        "Multiple threads for all code by default"
+      ],
+      "answer": 0,
+      "explanation": "Node uses the same V8 engine as Chrome, but replaces the DOM with server-side APIs."
+    },
+    {
+      "id": "node-runtime-2",
+      "module": "node-basics",
+      "lesson": "node-runtime",
+      "question": "Which file pins exact dependency versions and should be committed?",
+      "choices": ["`package-lock.json`", "`.env`", "`node_modules/`", "`tsconfig.json`"],
+      "answer": 0,
+      "explanation": "Commit `package.json` and `package-lock.json`; never commit `node_modules/`."
+    },
+    {
+      "id": "node-runtime-3",
+      "module": "node-basics",
+      "lesson": "node-runtime",
+      "question": "What is the difference between `dependencies` and `devDependencies`?",
+      "choices": [
+        "`devDependencies` are installed globally",
+        "There is none",
+        "`dependencies` are needed at runtime; `devDependencies` only during development",
+        "`dependencies` are optional"
+      ],
+      "answer": 2,
+      "explanation": "Tools like TypeScript and type packages belong in `devDependencies`."
+    },
+    {
+      "id": "node-runtime-4",
+      "module": "node-basics",
+      "lesson": "node-runtime",
+      "question": "Why is Node good at handling many concurrent connections?",
+      "choices": [
+        "It caches every response",
+        "It runs JavaScript on one thread and hands slow I/O to the system, queuing callbacks when it finishes",
+        "It uses a compiled language",
+        "It creates a thread per request"
+      ],
+      "answer": 1,
+      "explanation": "Requests that mostly wait on I/O can be interleaved efficiently."
+    },
+    {
+      "id": "node-runtime-5",
+      "module": "node-basics",
+      "lesson": "node-runtime",
+      "question": "Why is `readFileSync` a bad idea in a server request handler?",
+      "choices": [
+        "It cannot read JSON",
+        "It only works on Windows",
+        "It blocks the whole process, so no other requests are served until it finishes",
+        "It is deprecated"
+      ],
+      "answer": 2,
+      "explanation": "Use `await readFile(...)` from `node:fs/promises` instead."
+    },
+    {
+      "id": "node-runtime-6",
+      "module": "node-basics",
+      "lesson": "node-runtime",
+      "question": "Where should CPU-heavy computation go in a Node service?",
+      "choices": [
+        "In the request handler",
+        "In a `setTimeout`",
+        "In worker threads, a separate service or a background job queue",
+        "In middleware"
+      ],
+      "answer": 2,
+      "explanation": "Synchronous CPU work blocks everyone on the event loop."
+    },
+    {
+      "id": "node-runtime-7",
+      "module": "node-basics",
+      "lesson": "node-runtime",
+      "question": "Which built-in feature lets modern Node load a `.env` file?",
+      "choices": [
+        "`require('dotenv')` only",
+        "`node --env-file=.env`",
+        "`npm env`",
+        "`process.loadEnv()`"
+      ],
+      "answer": 1,
+      "explanation": "Modern Node also includes `fetch` and a test runner (`node:test`)."
+    },
+    {
+      "id": "building-an-http-api-1",
+      "module": "node-basics",
+      "lesson": "building-an-http-api",
+      "question": "What does `app.use(express.json())` do?",
+      "choices": [
+        "Parses JSON request bodies into `req.body`",
+        "Validates JSON schemas",
+        "Sends every response as JSON",
+        "Enables CORS"
+      ],
+      "answer": 0,
+      "explanation": "Without it, `req.body` is undefined for JSON requests."
+    },
+    {
+      "id": "building-an-http-api-2",
+      "module": "node-basics",
+      "lesson": "building-an-http-api",
+      "question": "What should the API return for `GET /courses/unknown-slug`?",
+      "choices": ["201", "200 with an empty object", "500", "404 with an error body"],
+      "answer": 3,
+      "explanation": "The handler responds `res.status(404).json({ error: 'course_not_found' })`."
+    },
+    {
+      "id": "building-an-http-api-3",
+      "module": "node-basics",
+      "lesson": "building-an-http-api",
+      "question": "What is middleware in Express?",
+      "choices": [
+        "A type of route parameter",
+        "A database driver",
+        "The HTML template engine",
+        "Functions that run in order for each request and can modify it, end the response, or call `next()`"
+      ],
+      "answer": 3,
+      "explanation": "Logging, authentication, parsing and error handling are all middleware."
+    },
+    {
+      "id": "building-an-http-api-4",
+      "module": "node-basics",
+      "lesson": "building-an-http-api",
+      "question": "Why is `req.body as Course` flagged as unsafe in the first version of the API?",
+      "choices": [
+        "The cast does nothing at runtime, so invalid data is accepted",
+        "Express cannot parse JSON",
+        "It makes the request slower",
+        "`as` is not valid TypeScript"
+      ],
+      "answer": 0,
+      "explanation": "TypeScript types vanish at runtime. The validation lesson fixes this with Zod."
+    },
+    {
+      "id": "building-an-http-api-5",
+      "module": "node-basics",
+      "lesson": "building-an-http-api",
+      "question": "In the suggested project layout, where does business logic belong?",
+      "choices": [
+        "In `server.ts`",
+        "In `db/`",
+        "In `services/`, with no HTTP concerns",
+        "In route handlers"
+      ],
+      "answer": 2,
+      "explanation": "Routes handle HTTP; services hold logic you can test without HTTP; `db/` handles data access."
+    },
+    {
+      "id": "building-an-http-api-6",
+      "module": "node-basics",
+      "lesson": "building-an-http-api",
+      "question": "How does the API pick its port?",
+      "choices": [
+        "`Number(process.env.PORT ?? 3000)`",
+        "It picks a random port",
+        "From `package.json`",
+        "It is hard-coded to 80"
+      ],
+      "answer": 0,
+      "explanation": "Configuration comes from the environment, with a sensible default."
+    },
+    {
+      "id": "rest-api-design-1",
+      "module": "api-design",
+      "lesson": "rest-api-design",
+      "question": "Which path follows REST conventions for creating an enrollment?",
+      "choices": [
+        "`POST /enrollments`",
+        "`POST /createEnrollment`",
+        "`PUT /newEnrollment`",
+        "`GET /enrollments/create`"
+      ],
+      "answer": 0,
+      "explanation": "Model resources as nouns and use HTTP methods as verbs."
+    },
+    {
+      "id": "rest-api-design-2",
+      "module": "api-design",
+      "lesson": "rest-api-design",
+      "question": "What status should a successful `DELETE /courses/{slug}` return?",
+      "choices": ["201", "204 No Content", "200 with the deleted object always", "404"],
+      "answer": 1,
+      "explanation": "The lesson's table uses 204 for deletes and 201 with a `Location` header for creates."
+    },
+    {
+      "id": "rest-api-design-3",
+      "module": "api-design",
+      "lesson": "rest-api-design",
+      "question": "A request tries to register an email that already exists. Which status fits?",
+      "choices": ["500", "400", "404", "409 Conflict"],
+      "answer": 3,
+      "explanation": "409 signals a conflict such as a duplicate or version mismatch."
+    },
+    {
+      "id": "rest-api-design-4",
+      "module": "api-design",
+      "lesson": "rest-api-design",
+      "question": "Why prefer cursor pagination over offset pagination on large, changing tables?",
+      "choices": [
+        "It does not need an index",
+        "It returns more items",
+        "It stays fast and does not skip or repeat items when data changes",
+        "It is simpler to implement"
+      ],
+      "answer": 2,
+      "explanation": "Offsets slow down on deep pages and shift when rows are inserted or deleted."
+    },
+    {
+      "id": "rest-api-design-5",
+      "module": "api-design",
+      "lesson": "rest-api-design",
+      "question": "Which HTTP methods should be idempotent?",
+      "choices": [
+        "Only `PATCH`",
+        "All methods including `POST`",
+        "Only `POST`",
+        "`GET`, `PUT` and `DELETE`"
+      ],
+      "answer": 3,
+      "explanation": "Repeating them has the same effect as doing them once. `POST` is not idempotent."
+    },
+    {
+      "id": "rest-api-design-6",
+      "module": "api-design",
+      "lesson": "rest-api-design",
+      "question": "What does an `Idempotency-Key` header allow?",
+      "choices": [
+        "Skipping authentication",
+        "Versioning the API",
+        "Caching GET responses",
+        "Clients can safely retry a critical `POST`, such as a payment, after a network failure"
+      ],
+      "answer": 3,
+      "explanation": "The server recognizes a repeated key and returns the original result instead of creating a duplicate."
+    },
+    {
+      "id": "rest-api-design-7",
+      "module": "api-design",
+      "lesson": "rest-api-design",
+      "question": "How should you evolve a public API without breaking clients?",
+      "choices": [
+        "Version it and add fields rather than renaming or removing them",
+        "Rename fields freely",
+        "Remove old endpoints immediately",
+        "Change status codes as needed"
+      ],
+      "answer": 0,
+      "explanation": "Version in the path or a header, and document with OpenAPI."
+    },
+    {
+      "id": "rest-api-design-8",
+      "module": "api-design",
+      "lesson": "rest-api-design",
+      "question": "What does a 500 response mean, and what must it not include?",
+      "choices": [
+        "Success; it must not include a body",
+        "A client error; it must not include a message",
+        "Rate limiting; it must not include `Retry-After`",
+        "Your bug; it must never leak stack traces to clients"
+      ],
+      "answer": 3,
+      "explanation": "Log details server-side and return a generic error."
+    },
+    {
+      "id": "validation-and-errors-1",
+      "module": "api-design",
+      "lesson": "validation-and-errors",
+      "question": "Which parts of a request are untrusted?",
+      "choices": [
+        "Only the body",
+        "All of them: body, query, params and headers",
+        "None if the client is your own frontend",
+        "Only query strings"
+      ],
+      "answer": 1,
+      "explanation": "Anyone can send any request. Validate at the boundary."
+    },
+    {
+      "id": "validation-and-errors-2",
+      "module": "api-design",
+      "lesson": "validation-and-errors",
+      "question": "What does `CreateCourse.safeParse(req.body)` return?",
+      "choices": [
+        "The parsed data or throws",
+        "A boolean",
+        "A Promise",
+        "An object with `success`, and either `data` or `error`"
+      ],
+      "answer": 3,
+      "explanation": "`safeParse` does not throw, so the handler can return a 400 with the issues."
+    },
+    {
+      "id": "validation-and-errors-3",
+      "module": "api-design",
+      "lesson": "validation-and-errors",
+      "question": "What is a benefit of defining the validation schema with Zod?",
+      "choices": [
+        "It replaces authentication",
+        "The same schema can be shared with the frontend form, and `z.infer` gives the TypeScript type",
+        "It makes the database faster",
+        "It removes the need for error handling"
+      ],
+      "answer": 1,
+      "explanation": "Client and server agree on the rules."
+    },
+    {
+      "id": "validation-and-errors-4",
+      "module": "api-design",
+      "lesson": "validation-and-errors",
+      "question": "How does Express 5 handle an error thrown in an async handler?",
+      "choices": [
+        "It retries the request",
+        "It returns 200",
+        "It forwards the error to error-handling middleware registered last",
+        "It crashes the process"
+      ],
+      "answer": 2,
+      "explanation": "Error-handling middleware has four parameters `(err, req, res, next)`."
+    },
+    {
+      "id": "validation-and-errors-5",
+      "module": "api-design",
+      "lesson": "validation-and-errors",
+      "question": "Why should you never send stack traces or raw database errors to clients?",
+      "choices": [
+        "Browsers cannot display them",
+        "They reveal internals that help attackers",
+        "They break JSON parsing",
+        "They are too long"
+      ],
+      "answer": 1,
+      "explanation": "Log them server-side with a request ID instead."
+    },
+    {
+      "id": "validation-and-errors-6",
+      "module": "api-design",
+      "lesson": "validation-and-errors",
+      "question": "Why validate environment variables at startup?",
+      "choices": [
+        "To encrypt them",
+        "Because `process.env` is read-only",
+        "To make startup faster",
+        "So a missing setting crashes immediately with a clear message instead of failing on the first request at 3 a.m."
+      ],
+      "answer": 3,
+      "explanation": "Fail fast on configuration."
+    },
+    {
+      "id": "persistence-with-postgres-1",
+      "module": "data-and-auth",
+      "lesson": "persistence-with-postgres",
+      "question": "Why does the code use `$1`, `$2` placeholders in `pool.query`?",
+      "choices": [
+        "They are parameters, which protect against SQL injection",
+        "For readability only",
+        "They make the query run in parallel",
+        "They are required for `SELECT *`"
+      ],
+      "answer": 0,
+      "explanation": "Never build SQL by string concatenation."
+    },
+    {
+      "id": "persistence-with-postgres-2",
+      "module": "data-and-auth",
+      "lesson": "persistence-with-postgres",
+      "question": "What does PostgreSQL error code `23505` mean in the lesson?",
+      "choices": [
+        "Deadlock",
+        "Unique violation, mapped to a 409 conflict",
+        "Syntax error",
+        "Connection refused"
+      ],
+      "answer": 1,
+      "explanation": "Map constraint violations to meaningful API errors."
+    },
+    {
+      "id": "persistence-with-postgres-3",
+      "module": "data-and-auth",
+      "lesson": "persistence-with-postgres",
+      "question": "In the transaction example, what must always happen in the `finally` block?",
+      "choices": [
+        "`pool.end()`",
+        "`client.release()`, returning the connection to the pool",
+        "`ROLLBACK`",
+        "`COMMIT`"
+      ],
+      "answer": 1,
+      "explanation": "Otherwise the pool leaks connections. `ROLLBACK` happens in `catch`."
+    },
+    {
+      "id": "persistence-with-postgres-4",
+      "module": "data-and-auth",
+      "lesson": "persistence-with-postgres",
+      "question": "Where should `DATABASE_URL` with the password live during local development?",
+      "choices": [
+        "In `package.json`",
+        "In the migration file",
+        "In a `.env` file listed in `.gitignore`",
+        "In `src/db/pool.ts`"
+      ],
+      "answer": 2,
+      "explanation": "Secrets stay out of Git."
+    },
+    {
+      "id": "persistence-with-postgres-5",
+      "module": "data-and-auth",
+      "lesson": "persistence-with-postgres",
+      "question": "What is the main benefit of a typed query builder such as Drizzle or Kysely?",
+      "choices": [
+        "It makes queries faster",
+        "It removes the need for SQL knowledge",
+        "Types are inferred from the schema, so a renamed column becomes a compile error",
+        "It runs migrations automatically in production"
+      ],
+      "answer": 2,
+      "explanation": "You should still read the SQL it generates for important queries."
+    },
+    {
+      "id": "persistence-with-postgres-6",
+      "module": "data-and-auth",
+      "lesson": "persistence-with-postgres",
+      "question": "What does `RETURNING *` do at the end of an `INSERT`?",
+      "choices": [
+        "Returns the inserted row, including generated columns like `id`",
+        "Inserts the row twice",
+        "Returns all rows in the table",
+        "Rolls back the insert"
+      ],
+      "answer": 0,
+      "explanation": "It saves a second query to read what was just created."
+    },
+    {
+      "id": "authentication-and-authorization-1",
+      "module": "data-and-auth",
+      "lesson": "authentication-and-authorization",
+      "question": "What is the difference between authentication and authorization?",
+      "choices": [
+        "They mean the same thing",
+        "Authentication is who you are; authorization is what you are allowed to do",
+        "Authorization happens before authentication",
+        "Authentication is for APIs; authorization is for web pages"
+      ],
+      "answer": 1,
+      "explanation": "Both must be enforced on the server."
+    },
+    {
+      "id": "authentication-and-authorization-2",
+      "module": "data-and-auth",
+      "lesson": "authentication-and-authorization",
+      "question": "How should passwords be stored?",
+      "choices": [
+        "In plain text in a separate table",
+        "Hashed with a slow, salted algorithm such as Argon2id or bcrypt",
+        "Hashed with SHA-256",
+        "Encrypted with AES"
+      ],
+      "answer": 1,
+      "explanation": "Fast hashes are easy to brute-force. Avoiding passwords altogether (OAuth, passkeys) is even better."
+    },
+    {
+      "id": "authentication-and-authorization-3",
+      "module": "data-and-auth",
+      "lesson": "authentication-and-authorization",
+      "question": "What does the `httpOnly` cookie flag do?",
+      "choices": [
+        "Sends the cookie over HTTP only, not HTTPS",
+        "Prevents JavaScript from reading the cookie, limiting XSS damage",
+        "Makes the cookie expire on close",
+        "Encrypts the cookie"
+      ],
+      "answer": 1,
+      "explanation": "`secure` limits it to HTTPS and `sameSite` limits cross-site request forgery."
+    },
+    {
+      "id": "authentication-and-authorization-4",
+      "module": "data-and-auth",
+      "lesson": "authentication-and-authorization",
+      "question": "What is a drawback of JWTs compared with session cookies?",
+      "choices": [
+        "They only work in browsers",
+        "They cannot hold a user ID",
+        "They are hard to revoke before they expire, so they should be short-lived",
+        "They require a database lookup on every request"
+      ],
+      "answer": 2,
+      "explanation": "Sessions can be deleted server-side; signed tokens stay valid until expiry."
+    },
+    {
+      "id": "authentication-and-authorization-5",
+      "module": "data-and-auth",
+      "lesson": "authentication-and-authorization",
+      "question": "What is broken object-level authorization?",
+      "choices": [
+        "An endpoint that loads a record by ID without checking it belongs to the caller",
+        "A login page with no rate limit",
+        "Missing HTTPS",
+        "A weak password policy"
+      ],
+      "answer": 0,
+      "explanation": "It is the most common real-world API vulnerability. Test for it explicitly."
+    },
+    {
+      "id": "authentication-and-authorization-6",
+      "module": "data-and-auth",
+      "lesson": "authentication-and-authorization",
+      "question": "Why does the enrollment endpoint return 404 instead of 403 when the user does not own it?",
+      "choices": [
+        "Express cannot send 403",
+        "404 is faster",
+        "To avoid revealing that the resource exists",
+        "403 is deprecated"
+      ],
+      "answer": 2,
+      "explanation": "Returning 404 hides the existence of other users' records."
+    },
+    {
+      "id": "authentication-and-authorization-7",
+      "module": "data-and-auth",
+      "lesson": "authentication-and-authorization",
+      "question": "Why use a generic message like \"email or password is incorrect\"?",
+      "choices": [
+        "It avoids revealing which emails are registered",
+        "It is shorter",
+        "It is required by OAuth",
+        "It improves SEO"
+      ],
+      "answer": 0,
+      "explanation": "Specific messages let attackers enumerate accounts."
+    },
+    {
+      "id": "background-jobs-and-caching-1",
+      "module": "backend-production",
+      "lesson": "background-jobs-and-caching",
+      "question": "Why send a welcome email from a background job instead of inside the request?",
+      "choices": [
+        "Emails cannot be sent from Express",
+        "Slow or unreliable work should not delay the response; a worker handles it separately",
+        "It avoids the need for retries",
+        "Background jobs are free"
+      ],
+      "answer": 1,
+      "explanation": "The handler enqueues the job and responds immediately."
+    },
+    {
+      "id": "background-jobs-and-caching-2",
+      "module": "backend-production",
+      "lesson": "background-jobs-and-caching",
+      "question": "Why must background jobs be idempotent?",
+      "choices": [
+        "Jobs may run more than once after a retry, so running twice must be harmless",
+        "Queues delete jobs after one attempt",
+        "It makes jobs faster",
+        "Workers cannot read the database"
+      ],
+      "answer": 0,
+      "explanation": "Check \"already sent\" before sending."
+    },
+    {
+      "id": "background-jobs-and-caching-3",
+      "module": "backend-production",
+      "lesson": "background-jobs-and-caching",
+      "question": "Why pass IDs rather than whole objects into a job?",
+      "choices": [
+        "Queues only accept numbers",
+        "So the worker loads fresh data and job payloads stay small",
+        "Objects cannot be serialized",
+        "IDs are encrypted"
+      ],
+      "answer": 1,
+      "explanation": "The data may change between enqueue and processing."
+    },
+    {
+      "id": "background-jobs-and-caching-4",
+      "module": "backend-production",
+      "lesson": "background-jobs-and-caching",
+      "question": "In the cache-aside pattern, what happens on a cache miss?",
+      "choices": [
+        "Load from the database, store the result in the cache with an expiry, and return it",
+        "The request fails",
+        "Return `null`",
+        "Wait for the cache to fill"
+      ],
+      "answer": 0,
+      "explanation": "On update, delete the cache key to invalidate it."
+    },
+    {
+      "id": "background-jobs-and-caching-5",
+      "module": "backend-production",
+      "lesson": "background-jobs-and-caching",
+      "question": "What is a risk of caching per-user private data under a shared key?",
+      "choices": [
+        "Slower reads",
+        "One user can be served another user's private data",
+        "The cache never expires",
+        "Higher memory use"
+      ],
+      "answer": 1,
+      "explanation": "Every cache can serve stale or wrong data; key design matters."
+    },
+    {
+      "id": "background-jobs-and-caching-6",
+      "module": "backend-production",
+      "lesson": "background-jobs-and-caching",
+      "question": "How should a rate-limited API respond?",
+      "choices": [
+        "503 with a stack trace",
+        "400 with no headers",
+        "429 Too Many Requests with a `Retry-After` header",
+        "500"
+      ],
+      "answer": 2,
+      "explanation": "Rate limiting protects your API and your bill, especially for endpoints that call paid LLM APIs."
+    },
+    {
+      "id": "background-jobs-and-caching-7",
+      "module": "backend-production",
+      "lesson": "background-jobs-and-caching",
+      "question": "Which alternative to Redis-backed queues does the lesson mention?",
+      "choices": [
+        "Storing jobs in `localStorage`",
+        "PostgreSQL-backed queues such as pg-boss or Graphile Worker",
+        "Cron jobs in the browser",
+        "WebSockets"
+      ],
+      "answer": 1,
+      "explanation": "They avoid running Redis. Managed queues like AWS SQS are another option."
+    }
+  ]
+}

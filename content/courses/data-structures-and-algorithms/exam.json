@@ -1,0 +1,680 @@
+{
+  "questions": [
+    {
+      "id": "big-o-1",
+      "module": "analysis",
+      "lesson": "big-o",
+      "question": "What does Big-O notation describe?",
+      "choices": [
+        "How running time or memory grows as the input size grows, ignoring constants and hardware",
+        "The exact running time of a program in seconds",
+        "The number of lines of code",
+        "The best-case performance only"
+      ],
+      "answer": 0,
+      "explanation": "Big-O captures growth rate, which is what matters when real data arrives."
+    },
+    {
+      "id": "big-o-2",
+      "module": "analysis",
+      "lesson": "big-o",
+      "question": "What is the complexity of two nested loops that each run over the same list of size n?",
+      "choices": ["O(n)", "O(2n)", "O(log n)", "O(n²)"],
+      "answer": 3,
+      "explanation": "Nested steps multiply: n × n (or n × n/2, which drops the constant) is O(n²)."
+    },
+    {
+      "id": "big-o-3",
+      "module": "analysis",
+      "lesson": "big-o",
+      "question": "Simplify O(n² + n).",
+      "choices": ["O(2n²)", "O(n)", "O(n²)", "O(n³)"],
+      "answer": 2,
+      "explanation": "Keep the dominant term; for large n the `n` term is negligible."
+    },
+    {
+      "id": "big-o-4",
+      "module": "analysis",
+      "lesson": "big-o",
+      "question": "An algorithm halves the remaining problem at every step. What is its complexity?",
+      "choices": ["O(n)", "O(1)", "O(n²)", "O(log n)"],
+      "answer": 3,
+      "explanation": "Halving each step gives logarithmic time, like binary search: about 20 steps for a million items."
+    },
+    {
+      "id": "big-o-5",
+      "module": "analysis",
+      "lesson": "big-o",
+      "question": "Which Python operation is O(n)?",
+      "choices": ["`my_dict[key]`", "`lst[i]`", "`lst.pop(0)`", "`lst.append(x)`"],
+      "answer": 2,
+      "explanation": "Removing from the front shifts every remaining element. Append, index and dict lookup are O(1)."
+    },
+    {
+      "id": "big-o-6",
+      "module": "analysis",
+      "lesson": "big-o",
+      "question": "How does `has_duplicate_fast` achieve O(n) time where the nested-loop version is O(n²)?",
+      "choices": [
+        "It stores seen values in a set, trading O(n) extra memory for O(1) lookups",
+        "It uses recursion",
+        "It stops after the first element",
+        "It sorts the list first"
+      ],
+      "answer": 0,
+      "explanation": "Trading memory for speed is the most common trade-off in algorithm design."
+    },
+    {
+      "id": "big-o-7",
+      "module": "analysis",
+      "lesson": "big-o",
+      "question": "A program is slow because it does `if x in some_list` inside a loop over n items. What is the usual fix?",
+      "choices": [
+        "Convert `some_list` to a set so each membership check is O(1) on average",
+        "Use a `while` loop instead",
+        "Sort `some_list` on every iteration",
+        "Use `list.index` instead"
+      ],
+      "answer": 0,
+      "explanation": "`x in list` is O(n), making the loop O(n²). A set makes it O(n) overall."
+    },
+    {
+      "id": "arrays-and-hash-maps-1",
+      "module": "analysis",
+      "lesson": "arrays-and-hash-maps",
+      "question": "Why is reading item `i` of an array O(1)?",
+      "choices": [
+        "The array is sorted",
+        "Items sit in one contiguous block of memory, so the address is calculated directly",
+        "Arrays are always small",
+        "Python caches every lookup"
+      ],
+      "answer": 1,
+      "explanation": "Contiguous storage means the computer can jump straight to position `i`."
+    },
+    {
+      "id": "arrays-and-hash-maps-2",
+      "module": "analysis",
+      "lesson": "arrays-and-hash-maps",
+      "question": "Why is `append` on a Python list O(1) on average?",
+      "choices": [
+        "Python sorts the list after each append",
+        "Lists are linked lists",
+        "Appends happen in a background thread",
+        "The dynamic array over-allocates space, so most appends need no copying"
+      ],
+      "answer": 3,
+      "explanation": "Occasionally the list grows and copies, but averaged over many appends the cost is constant."
+    },
+    {
+      "id": "arrays-and-hash-maps-3",
+      "module": "analysis",
+      "lesson": "arrays-and-hash-maps",
+      "question": "Which of these cannot be used as a dict key?",
+      "choices": ["`(1, 2)`", "`42`", "`\"name\"`", "`[1, 2]`"],
+      "answer": 3,
+      "explanation": "Keys must be **hashable** (immutable). Lists can change, so they cannot be keys."
+    },
+    {
+      "id": "arrays-and-hash-maps-4",
+      "module": "analysis",
+      "lesson": "arrays-and-hash-maps",
+      "question": "In the two-sum solution, what does the dict `seen` store?",
+      "choices": [
+        "The running sum",
+        "Each value already visited, mapped to its index",
+        "Pairs that sum to the target",
+        "The sorted numbers"
+      ],
+      "answer": 1,
+      "explanation": "For each `n`, it checks whether `target - n` was already seen, turning an O(n²) pair search into O(n)."
+    },
+    {
+      "id": "arrays-and-hash-maps-5",
+      "module": "analysis",
+      "lesson": "arrays-and-hash-maps",
+      "question": "With `ps = prefix_sums([3, 1, 4, 1, 5])`, what does `ps[4] - ps[1]` give?",
+      "choices": ["14", "6, the sum of `nums[1:4]`", "9", "4"],
+      "answer": 1,
+      "explanation": "Prefix sums let you answer range sums in O(1): `ps[4] - ps[1]` = 1 + 4 + 1 = 6."
+    },
+    {
+      "id": "arrays-and-hash-maps-6",
+      "module": "analysis",
+      "lesson": "arrays-and-hash-maps",
+      "question": "How does `group_anagrams` decide which group a word belongs to?",
+      "choices": [
+        "By its letters sorted into a string, which is the same for all anagrams",
+        "By its length",
+        "By its hash value",
+        "By its first letter"
+      ],
+      "answer": 0,
+      "explanation": "\"eat\", \"tea\" and \"ate\" all sort to \"aet\", so they share a dict key."
+    },
+    {
+      "id": "stacks-and-queues-1",
+      "module": "linear-structures",
+      "lesson": "stacks-and-queues",
+      "question": "Which order does a stack follow?",
+      "choices": ["First in, first out", "Highest priority first", "Last in, first out", "Random"],
+      "answer": 2,
+      "explanation": "Like a pile of plates, you add and remove from the top."
+    },
+    {
+      "id": "stacks-and-queues-2",
+      "module": "linear-structures",
+      "lesson": "stacks-and-queues",
+      "question": "Which real-world feature is naturally a stack?",
+      "choices": [
+        "A load balancer",
+        "A round-robin scheduler",
+        "A printer queue",
+        "The browser back button"
+      ],
+      "answer": 3,
+      "explanation": "Back, undo and the call stack all return to the most recent item first."
+    },
+    {
+      "id": "stacks-and-queues-3",
+      "module": "linear-structures",
+      "lesson": "stacks-and-queues",
+      "question": "What does `is_balanced(\"(]\")` return?",
+      "choices": ["None", "It raises an error", "True", "False"],
+      "answer": 3,
+      "explanation": "When `]` arrives, the top of the stack is `(`, which does not match `[`, so the function returns False."
+    },
+    {
+      "id": "stacks-and-queues-4",
+      "module": "linear-structures",
+      "lesson": "stacks-and-queues",
+      "question": "Why use `collections.deque` instead of a list for a queue?",
+      "choices": [
+        "`deque.popleft()` is O(1), while `list.pop(0)` is O(n)",
+        "Lists are not iterable",
+        "`deque` is sorted",
+        "Lists cannot hold strings"
+      ],
+      "answer": 0,
+      "explanation": "Removing from the front of a list shifts every element."
+    },
+    {
+      "id": "stacks-and-queues-5",
+      "module": "linear-structures",
+      "lesson": "stacks-and-queues",
+      "question": "What does `heapq.heappop` return from a heap of `(priority, task)` tuples?",
+      "choices": [
+        "The item with the smallest priority value",
+        "The largest priority",
+        "The newest task",
+        "A random task"
+      ],
+      "answer": 0,
+      "explanation": "`heapq` is a **min-heap**, so `(1, 'fix outage')` comes out before `(2, 'write tests')`."
+    },
+    {
+      "id": "stacks-and-queues-6",
+      "module": "linear-structures",
+      "lesson": "stacks-and-queues",
+      "question": "Which problem type does a monotonic stack solve in O(n)?",
+      "choices": [
+        "\"Next greater element\", such as the next warmer day",
+        "Finding duplicates",
+        "Shortest path in a graph",
+        "Sorting a list"
+      ],
+      "answer": 0,
+      "explanation": "Keeping indexes in order on a stack resolves each element once."
+    },
+    {
+      "id": "linked-lists-1",
+      "module": "linear-structures",
+      "lesson": "linked-lists",
+      "question": "Which operation is faster on a linked list than on an array?",
+      "choices": [
+        "Reading the last item without a tail pointer",
+        "Accessing item i",
+        "Inserting at the front",
+        "Binary search"
+      ],
+      "answer": 2,
+      "explanation": "Inserting at the front is O(1) for a linked list but O(n) for an array, which must shift elements. Access by index is O(n) for linked lists."
+    },
+    {
+      "id": "linked-lists-2",
+      "module": "linear-structures",
+      "lesson": "linked-lists",
+      "question": "What does the reverse function return?",
+      "choices": [
+        "The original head",
+        "`prev`, which ends up pointing at the old last node, the new head",
+        "`None`",
+        "`current`"
+      ],
+      "answer": 1,
+      "explanation": "After flipping every pointer, `prev` points to the old tail, which is the new head."
+    },
+    {
+      "id": "linked-lists-3",
+      "module": "linear-structures",
+      "lesson": "linked-lists",
+      "question": "How does the fast and slow pointer technique detect a cycle?",
+      "choices": [
+        "If the fast pointer ever meets the slow pointer, there is a cycle",
+        "It reverses the list",
+        "It marks each node as visited in a set",
+        "It counts nodes until it reaches 1000"
+      ],
+      "answer": 0,
+      "explanation": "In a cycle the fast pointer laps the slow one. It uses O(1) memory."
+    },
+    {
+      "id": "linked-lists-4",
+      "module": "linear-structures",
+      "lesson": "linked-lists",
+      "question": "Why use a dummy head node when merging two sorted lists?",
+      "choices": [
+        "It avoids special cases when the head itself may change",
+        "Python requires it",
+        "It saves memory",
+        "It makes the result sorted"
+      ],
+      "answer": 0,
+      "explanation": "Building after a placeholder means you never special-case the first node; return `dummy.next`."
+    },
+    {
+      "id": "linked-lists-5",
+      "module": "linear-structures",
+      "lesson": "linked-lists",
+      "question": "Where do linked lists show up in everyday Python, according to the lesson?",
+      "choices": [
+        "`dict` keys",
+        "`str`",
+        "Underneath `deque` and LRU caches",
+        "Integer arithmetic"
+      ],
+      "answer": 2,
+      "explanation": "You rarely build them by hand, but they underlie several structures and many interview questions."
+    },
+    {
+      "id": "recursion-1",
+      "module": "linear-structures",
+      "lesson": "recursion",
+      "question": "What two parts does every recursive function need?",
+      "choices": [
+        "A loop and a counter",
+        "A global variable and a return value",
+        "A base case and a recursive case that moves toward it",
+        "A decorator and a type hint"
+      ],
+      "answer": 2,
+      "explanation": "Without a reachable base case, recursion never stops."
+    },
+    {
+      "id": "recursion-2",
+      "module": "linear-structures",
+      "lesson": "recursion",
+      "question": "What happens in Python if recursion never reaches a base case?",
+      "choices": [
+        "It returns `None`",
+        "It runs forever",
+        "Python raises `RecursionError` after about 1000 nested calls",
+        "It switches to a loop automatically"
+      ],
+      "answer": 2,
+      "explanation": "Python has a recursion limit, around 1000 by default."
+    },
+    {
+      "id": "recursion-3",
+      "module": "linear-structures",
+      "lesson": "recursion",
+      "question": "Why is naive recursive Fibonacci O(2ⁿ)?",
+      "choices": [
+        "It recomputes the same values many times",
+        "Because addition is slow",
+        "Because of the recursion limit",
+        "Because it uses floats"
+      ],
+      "answer": 0,
+      "explanation": "`fib(n-1)` and `fib(n-2)` overlap heavily. Caching with `@cache` makes it O(n)."
+    },
+    {
+      "id": "recursion-4",
+      "module": "linear-structures",
+      "lesson": "recursion",
+      "question": "What is memoization?",
+      "choices": [
+        "Limiting recursion depth",
+        "Writing comments on recursive code",
+        "Converting recursion to loops",
+        "Caching the results of function calls so each subproblem is computed once"
+      ],
+      "answer": 3,
+      "explanation": "It is the doorway to dynamic programming."
+    },
+    {
+      "id": "recursion-5",
+      "module": "linear-structures",
+      "lesson": "recursion",
+      "question": "In backtracking, what does `current.pop()` after `explore(i + 1)` do?",
+      "choices": [
+        "Ends the search",
+        "Sorts the result",
+        "Removes duplicates",
+        "Un-chooses the item so the other branch can be explored"
+      ],
+      "answer": 3,
+      "explanation": "Backtracking means choose, explore, un-choose."
+    },
+    {
+      "id": "recursion-6",
+      "module": "linear-structures",
+      "lesson": "recursion",
+      "question": "When should you prefer a loop over recursion in Python?",
+      "choices": [
+        "For tree traversals",
+        "For simple linear processing, since Python has no tail-call optimization",
+        "Never",
+        "For nested data such as JSON"
+      ],
+      "answer": 1,
+      "explanation": "Recursion shines for naturally nested problems; loops avoid stack depth limits for linear work."
+    },
+    {
+      "id": "trees-and-bsts-1",
+      "module": "nonlinear-structures",
+      "lesson": "trees-and-bsts",
+      "question": "What is the rule in a binary search tree?",
+      "choices": [
+        "Leaves are sorted left to right only",
+        "The root is the smallest value",
+        "Each node has exactly two children",
+        "Everything in a node's left subtree is smaller, everything in the right subtree is larger"
+      ],
+      "answer": 3,
+      "explanation": "This ordering lets search discard half the tree at each step."
+    },
+    {
+      "id": "trees-and-bsts-2",
+      "module": "nonlinear-structures",
+      "lesson": "trees-and-bsts",
+      "question": "What does an inorder traversal of a BST produce?",
+      "choices": [
+        "Leaves only",
+        "The root first, then children",
+        "The values level by level",
+        "The values in sorted order"
+      ],
+      "answer": 3,
+      "explanation": "Left, node, right visits smaller values before larger ones."
+    },
+    {
+      "id": "trees-and-bsts-3",
+      "module": "nonlinear-structures",
+      "lesson": "trees-and-bsts",
+      "question": "Values are inserted into a plain BST in already sorted order. What happens?",
+      "choices": [
+        "Insertions fail",
+        "The tree becomes a chain and operations degrade to O(n)",
+        "The tree stays balanced",
+        "The tree sorts itself in reverse"
+      ],
+      "answer": 1,
+      "explanation": "Self-balancing trees (red-black, AVL, B-trees) avoid this. Database indexes are B-trees."
+    },
+    {
+      "id": "trees-and-bsts-4",
+      "module": "nonlinear-structures",
+      "lesson": "trees-and-bsts",
+      "question": "Which data structure does a level-order (breadth-first) traversal use?",
+      "choices": ["A queue", "A set", "A stack", "A heap"],
+      "answer": 0,
+      "explanation": "The queue processes nodes level by level."
+    },
+    {
+      "id": "trees-and-bsts-5",
+      "module": "nonlinear-structures",
+      "lesson": "trees-and-bsts",
+      "question": "What is a trie good for?",
+      "choices": [
+        "Fast prefix search over strings, as in autocomplete",
+        "Finding shortest paths",
+        "Sorting numbers",
+        "Storing key-value pairs by hash"
+      ],
+      "answer": 0,
+      "explanation": "A trie stores strings character by character, so shared prefixes share nodes."
+    },
+    {
+      "id": "trees-and-bsts-6",
+      "module": "nonlinear-structures",
+      "lesson": "trees-and-bsts",
+      "question": "What does `height(None)` return in the lesson's function?",
+      "choices": ["0", "It raises an error", "-1", "1"],
+      "answer": 0,
+      "explanation": "The empty tree has height 0, and each node adds 1 plus the taller subtree."
+    },
+    {
+      "id": "graphs-bfs-dfs-1",
+      "module": "nonlinear-structures",
+      "lesson": "graphs-bfs-dfs",
+      "question": "Which representation is the usual choice for a graph?",
+      "choices": [
+        "A 2D matrix of all possible edges",
+        "A sorted list of nodes",
+        "An adjacency list mapping each node to its neighbors",
+        "A binary tree"
+      ],
+      "answer": 2,
+      "explanation": "Adjacency lists are compact for the sparse graphs you meet in practice."
+    },
+    {
+      "id": "graphs-bfs-dfs-2",
+      "module": "nonlinear-structures",
+      "lesson": "graphs-bfs-dfs",
+      "question": "Which search finds the shortest path in an unweighted graph?",
+      "choices": [
+        "Breadth-first search",
+        "Binary search",
+        "Depth-first search",
+        "Topological sort"
+      ],
+      "answer": 0,
+      "explanation": "BFS explores level by level, so the first time it reaches the goal is via the fewest edges."
+    },
+    {
+      "id": "graphs-bfs-dfs-3",
+      "module": "nonlinear-structures",
+      "lesson": "graphs-bfs-dfs",
+      "question": "Why must graph searches track visited nodes?",
+      "choices": [
+        "Graphs can contain cycles, so without it the search can loop forever",
+        "To save memory",
+        "Because BFS requires it but DFS does not",
+        "To sort the output"
+      ],
+      "answer": 0,
+      "explanation": "A visited set ensures each node is processed once."
+    },
+    {
+      "id": "graphs-bfs-dfs-4",
+      "module": "nonlinear-structures",
+      "lesson": "graphs-bfs-dfs",
+      "question": "What does a topological sort produce?",
+      "choices": [
+        "The shortest path between two nodes",
+        "Nodes sorted alphabetically",
+        "The connected components",
+        "An order of nodes where every edge points forward, such as a valid order to take courses"
+      ],
+      "answer": 3,
+      "explanation": "It only exists for directed graphs without cycles; the lesson's version raises an error if it finds one."
+    },
+    {
+      "id": "graphs-bfs-dfs-5",
+      "module": "nonlinear-structures",
+      "lesson": "graphs-bfs-dfs",
+      "question": "Edges have different costs and you need the cheapest path. What should you use?",
+      "choices": [
+        "Dijkstra's algorithm, which uses a priority queue",
+        "BFS with a plain queue",
+        "DFS",
+        "A trie"
+      ],
+      "answer": 0,
+      "explanation": "BFS ignores weights. Dijkstra always expands the cheapest known node next."
+    },
+    {
+      "id": "graphs-bfs-dfs-6",
+      "module": "nonlinear-structures",
+      "lesson": "graphs-bfs-dfs",
+      "question": "How should you treat a 2D grid problem like counting islands?",
+      "choices": [
+        "As a linked list",
+        "With binary search",
+        "As a graph: each cell is a node with up to four neighbors, explored with BFS or DFS",
+        "As a sorting problem"
+      ],
+      "answer": 2,
+      "explanation": "Grids are graphs in disguise."
+    },
+    {
+      "id": "sorting-and-searching-1",
+      "module": "techniques",
+      "lesson": "sorting-and-searching",
+      "question": "What does it mean that Python's built-in sort is stable?",
+      "choices": [
+        "It never crashes",
+        "It sorts in place only",
+        "It always runs in O(n)",
+        "Items that compare equal keep their original order"
+      ],
+      "answer": 3,
+      "explanation": "In the example, Ada stays before Grace because both have 92 and Ada came first."
+    },
+    {
+      "id": "sorting-and-searching-2",
+      "module": "techniques",
+      "lesson": "sorting-and-searching",
+      "question": "What does merge sort do?",
+      "choices": [
+        "Inserts each item into a BST",
+        "Splits the list in half, sorts each half recursively, then merges the sorted halves",
+        "Repeatedly swaps adjacent items",
+        "Picks a pivot and partitions around it"
+      ],
+      "answer": 1,
+      "explanation": "Merge sort is always O(n log n) and uses O(n) extra memory."
+    },
+    {
+      "id": "sorting-and-searching-3",
+      "module": "techniques",
+      "lesson": "sorting-and-searching",
+      "question": "What is quicksort's worst-case complexity?",
+      "choices": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"],
+      "answer": 2,
+      "explanation": "Bad pivots can make it quadratic, though it averages O(n log n) and is fast in practice because it sorts in place."
+    },
+    {
+      "id": "sorting-and-searching-4",
+      "module": "techniques",
+      "lesson": "sorting-and-searching",
+      "question": "What does binary search require of its input?",
+      "choices": [
+        "No duplicates",
+        "It must be sorted",
+        "Its length must be a power of two",
+        "It must be a linked list"
+      ],
+      "answer": 1,
+      "explanation": "Halving only works when you know which side the target must be on."
+    },
+    {
+      "id": "sorting-and-searching-5",
+      "module": "techniques",
+      "lesson": "sorting-and-searching",
+      "question": "Which inputs does the lesson suggest testing a binary search with?",
+      "choices": [
+        "Only large random lists",
+        "Only sorted lists of length 10",
+        "Lists with negative numbers only",
+        "An empty list, one item, the first and last item, and a missing item"
+      ],
+      "answer": 3,
+      "explanation": "Off-by-one bugs hide at the edges."
+    },
+    {
+      "id": "sorting-and-searching-6",
+      "module": "techniques",
+      "lesson": "sorting-and-searching",
+      "question": "What is \"binary search on the answer\"?",
+      "choices": [
+        "Using binary search on any monotonic yes/no question, like the smallest capacity that works",
+        "Using `bisect` on strings",
+        "Searching an array twice",
+        "Searching a sorted answer key"
+      ],
+      "answer": 0,
+      "explanation": "Guess a value, check feasibility, and halve the range."
+    },
+    {
+      "id": "problem-solving-patterns-1",
+      "module": "techniques",
+      "lesson": "problem-solving-patterns",
+      "question": "According to the lesson's process, what comes right after clarifying the problem?",
+      "choices": ["Writing code", "Optimizing", "Testing", "Working through examples by hand"],
+      "answer": 3,
+      "explanation": "The steps are clarify, examples, brute force, optimize, code, test."
+    },
+    {
+      "id": "problem-solving-patterns-2",
+      "module": "techniques",
+      "lesson": "problem-solving-patterns",
+      "question": "A problem asks for the longest substring without repeating characters. Which pattern fits?",
+      "choices": ["Binary search", "Topological sort", "Sliding window", "Heap"],
+      "answer": 2,
+      "explanation": "Contiguous substrings and subarrays are the classic clue for a sliding window."
+    },
+    {
+      "id": "problem-solving-patterns-3",
+      "module": "techniques",
+      "lesson": "problem-solving-patterns",
+      "question": "The input is sorted and you need a pair with a given sum. Which pattern fits?",
+      "choices": ["Two pointers", "BFS", "Backtracking", "Trie"],
+      "answer": 0,
+      "explanation": "Move the low pointer up when the sum is too small and the high pointer down when it is too large."
+    },
+    {
+      "id": "problem-solving-patterns-4",
+      "module": "techniques",
+      "lesson": "problem-solving-patterns",
+      "question": "The problem asks for \"the number of ways\" with overlapping subproblems. Which pattern fits?",
+      "choices": ["Two pointers", "Hash set", "Dynamic programming", "Stack"],
+      "answer": 2,
+      "explanation": "Overlapping subproblems and counting or min/max cost questions point to DP."
+    },
+    {
+      "id": "problem-solving-patterns-5",
+      "module": "techniques",
+      "lesson": "problem-solving-patterns",
+      "question": "You need the top k items from a stream. Which structure fits best?",
+      "choices": ["A heap", "A trie", "A queue", "A linked list"],
+      "answer": 0,
+      "explanation": "Heaps handle top k, running medians and scheduling."
+    },
+    {
+      "id": "problem-solving-patterns-6",
+      "module": "techniques",
+      "lesson": "problem-solving-patterns",
+      "question": "What does the lesson recommend if you are stuck for 25 minutes in practice?",
+      "choices": [
+        "Memorize the solution",
+        "Read a hint, then re-solve from scratch the next day",
+        "Skip the topic entirely",
+        "Keep going for hours"
+      ],
+      "answer": 1,
+      "explanation": "Time-boxing and re-solving builds pattern recognition instead of memorization."
+    }
+  ]
+}

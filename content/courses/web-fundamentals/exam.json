@@ -1,0 +1,626 @@
+{
+  "questions": [
+    {
+      "id": "http-and-the-web-1",
+      "module": "how-the-web-works",
+      "lesson": "http-and-the-web",
+      "question": "When you visit a URL, what happens first?",
+      "choices": [
+        "The browser downloads CSS",
+        "A DNS lookup finds the IP address for the host name",
+        "The server sends a 200 response",
+        "The browser renders the HTML"
+      ],
+      "answer": 1,
+      "explanation": "The order is DNS lookup, TCP connection and TLS handshake, HTTP request, HTTP response, then rendering."
+    },
+    {
+      "id": "http-and-the-web-2",
+      "module": "how-the-web-works",
+      "lesson": "http-and-the-web",
+      "question": "What does the TLS handshake provide in HTTPS?",
+      "choices": [
+        "Faster page loads through compression",
+        "The IP address of the server",
+        "Caching of static files",
+        "Encrypted traffic, with the server proving its identity using a certificate"
+      ],
+      "answer": 3,
+      "explanation": "TLS is the \"s\" in https: it encrypts traffic and authenticates the server."
+    },
+    {
+      "id": "http-and-the-web-3",
+      "module": "how-the-web-works",
+      "lesson": "http-and-the-web",
+      "question": "In `https://api.example.com/v1/courses/42?include=lessons#intro`, which part is the query?",
+      "choices": ["`api.example.com`", "`intro`", "`include=lessons`", "`/v1/courses/42`"],
+      "answer": 2,
+      "explanation": "After `?` comes the query string. `#intro` is the fragment and `/v1/courses/42` is the path."
+    },
+    {
+      "id": "http-and-the-web-4",
+      "module": "how-the-web-works",
+      "lesson": "http-and-the-web",
+      "question": "Which HTTP method is used to read a resource without changing it?",
+      "choices": ["`GET`", "`POST`", "`PATCH`", "`DELETE`"],
+      "answer": 0,
+      "explanation": "`GET` reads. `POST` creates or triggers actions, `PUT`/`PATCH` update, `DELETE` removes."
+    },
+    {
+      "id": "http-and-the-web-5",
+      "module": "how-the-web-works",
+      "lesson": "http-and-the-web",
+      "question": "A client sends too many requests and the API rejects it. Which status code fits?",
+      "choices": ["503", "429", "404", "401"],
+      "answer": 1,
+      "explanation": "`429 Too Many Requests` signals rate limiting. 4xx codes are client errors."
+    },
+    {
+      "id": "http-and-the-web-6",
+      "module": "how-the-web-works",
+      "lesson": "http-and-the-web",
+      "question": "What does it mean that HTTP is stateless?",
+      "choices": [
+        "Only GET requests are allowed",
+        "Each request stands alone, so logins work by sending a cookie or token with every request",
+        "Servers cannot store data",
+        "Responses never include headers"
+      ],
+      "answer": 1,
+      "explanation": "The server does not remember previous requests by itself; clients resend identity with each request."
+    },
+    {
+      "id": "http-and-the-web-7",
+      "module": "how-the-web-works",
+      "lesson": "http-and-the-web",
+      "question": "What is the difference between 401 and 403?",
+      "choices": [
+        "They are identical",
+        "401 means not authenticated; 403 means authenticated but not allowed",
+        "401 is a server error; 403 is a client error",
+        "401 means not found; 403 means rate-limited"
+      ],
+      "answer": 1,
+      "explanation": "Both are 4xx client errors. 401 Unauthorized asks for credentials; 403 Forbidden refuses access even with them."
+    },
+    {
+      "id": "http-and-the-web-8",
+      "module": "how-the-web-works",
+      "lesson": "http-and-the-web",
+      "question": "What does `curl -i` add to the output?",
+      "choices": [
+        "Only the status code",
+        "Interactive mode",
+        "The response headers",
+        "Request timing"
+      ],
+      "answer": 2,
+      "explanation": "`-i` includes response headers alongside the body."
+    },
+    {
+      "id": "html-essentials-1",
+      "module": "how-the-web-works",
+      "lesson": "html-essentials",
+      "question": "What is HTML responsible for on a web page?",
+      "choices": [
+        "The structure and meaning of the content",
+        "How the page behaves when clicked",
+        "How the page looks",
+        "Server-side logic"
+      ],
+      "answer": 0,
+      "explanation": "HTML describes **what** content is. CSS controls appearance and JavaScript behavior."
+    },
+    {
+      "id": "html-essentials-2",
+      "module": "how-the-web-works",
+      "lesson": "html-essentials",
+      "question": "Why use a `<button>` instead of a clickable `<div>`?",
+      "choices": [
+        "`<div>` elements cannot have click handlers",
+        "Buttons load faster",
+        "A real button is keyboard-focusable, announced correctly by screen readers, and works with Enter and Space",
+        "`<div>` cannot be styled"
+      ],
+      "answer": 2,
+      "explanation": "Native elements give you accessibility for free; a `<div>` needs all of it added by hand."
+    },
+    {
+      "id": "html-essentials-3",
+      "module": "how-the-web-works",
+      "lesson": "html-essentials",
+      "question": "How do you link a `<label>` to an `<input>`?",
+      "choices": [
+        "Give them the same `class`",
+        "Use the `name` attribute on the label",
+        "Match the label's `for` attribute to the input's `id`",
+        "Put them on the same line"
+      ],
+      "answer": 2,
+      "explanation": "`for`/`id` pairing lets screen readers announce the label and makes clicking it focus the field."
+    },
+    {
+      "id": "html-essentials-4",
+      "module": "how-the-web-works",
+      "lesson": "html-essentials",
+      "question": "What should the `alt` text of a purely decorative image be?",
+      "choices": ["An empty string, `alt=\"\"`", "Omitted entirely", "\"image\"", "The file name"],
+      "answer": 0,
+      "explanation": "Meaningful images need descriptive alt text; decorative ones use `alt=\"\"` so screen readers skip them."
+    },
+    {
+      "id": "html-essentials-5",
+      "module": "how-the-web-works",
+      "lesson": "html-essentials",
+      "question": "Why use `<input type=\"email\">` rather than `type=\"text\"` for an email field?",
+      "choices": [
+        "It sends a confirmation email",
+        "It gives built-in validation and a better mobile keyboard",
+        "It encrypts the email",
+        "It is required by HTTP"
+      ],
+      "answer": 1,
+      "explanation": "Specific input types add validation and appropriate on-screen keyboards for free."
+    },
+    {
+      "id": "html-essentials-6",
+      "module": "how-the-web-works",
+      "lesson": "html-essentials",
+      "question": "Which practice does the lesson recommend for headings?",
+      "choices": [
+        "Use `<div class=\"heading\">`",
+        "Use proper heading levels (`h1` to `h6`) in order",
+        "Use only `h1`",
+        "Pick heading levels by font size"
+      ],
+      "answer": 1,
+      "explanation": "Ordered headings form an outline that screen readers and search engines rely on."
+    },
+    {
+      "id": "css-essentials-1",
+      "module": "how-the-web-works",
+      "lesson": "css-essentials",
+      "question": "Two rules set the color of the same element: `.card p` and `#intro`. Which usually wins?",
+      "choices": [
+        "`#intro`, because id selectors are more specific than class selectors",
+        "`.card p`, because it has two parts",
+        "Neither; the browser default applies",
+        "Whichever appears first"
+      ],
+      "answer": 0,
+      "explanation": "Specificity: id beats class beats element. Among equal specificity, the later rule wins."
+    },
+    {
+      "id": "css-essentials-2",
+      "module": "how-the-web-works",
+      "lesson": "css-essentials",
+      "question": "What does `box-sizing: border-box` change?",
+      "choices": [
+        "An element's width includes its padding and border",
+        "It disables margins",
+        "It removes all borders",
+        "It adds a border to every box"
+      ],
+      "answer": 0,
+      "explanation": "It makes sizes behave intuitively, which is why the lesson suggests adding it to every project."
+    },
+    {
+      "id": "css-essentials-3",
+      "module": "how-the-web-works",
+      "lesson": "css-essentials",
+      "question": "In the box model, what is the order from inside out?",
+      "choices": [
+        "Margin, border, padding, content",
+        "Content, border, padding, margin",
+        "Content, padding, border, margin",
+        "Padding, content, border, margin"
+      ],
+      "answer": 2,
+      "explanation": "Content sits inside padding, which sits inside the border, with margin outside."
+    },
+    {
+      "id": "css-essentials-4",
+      "module": "how-the-web-works",
+      "lesson": "css-essentials",
+      "question": "When is Grid a better fit than Flexbox?",
+      "choices": [
+        "For a single row of navigation links",
+        "Only for print styles",
+        "For layouts in two dimensions, like a card grid",
+        "Never; Flexbox replaces Grid"
+      ],
+      "answer": 2,
+      "explanation": "Flexbox arranges items along one direction; Grid handles rows and columns together."
+    },
+    {
+      "id": "css-essentials-5",
+      "module": "how-the-web-works",
+      "lesson": "css-essentials",
+      "question": "In Flexbox, what does `justify-content` control?",
+      "choices": [
+        "Alignment along the main axis",
+        "Alignment along the cross axis",
+        "Whether items wrap",
+        "The gap between items"
+      ],
+      "answer": 0,
+      "explanation": "`justify-content` works on the main axis; `align-items` on the cross axis."
+    },
+    {
+      "id": "css-essentials-6",
+      "module": "how-the-web-works",
+      "lesson": "css-essentials",
+      "question": "What does \"mobile first\" mean in responsive CSS?",
+      "choices": [
+        "Hide everything on desktop",
+        "Write base styles for small screens, then add `min-width` media queries for larger ones",
+        "Build a separate mobile site",
+        "Use only `px` units"
+      ],
+      "answer": 1,
+      "explanation": "Start small and progressively enhance with media queries."
+    },
+    {
+      "id": "css-essentials-7",
+      "module": "how-the-web-works",
+      "lesson": "css-essentials",
+      "question": "What does `var(--color-primary)` refer to?",
+      "choices": [
+        "A JavaScript variable",
+        "A Sass variable",
+        "A CSS custom property defined elsewhere, for example on `:root`",
+        "A browser default color"
+      ],
+      "answer": 2,
+      "explanation": "Custom properties keep values like colors and radii consistent across a design."
+    },
+    {
+      "id": "javascript-basics-1",
+      "module": "javascript",
+      "lesson": "javascript-basics",
+      "question": "Which keyword should you use by default to declare a variable in modern JavaScript?",
+      "choices": ["`var`", "`let`", "`def`", "`const`"],
+      "answer": 3,
+      "explanation": "Use `const` by default, `let` when you need to reassign, and avoid the old `var`."
+    },
+    {
+      "id": "javascript-basics-2",
+      "module": "javascript",
+      "lesson": "javascript-basics",
+      "question": "What does `0 == ''` evaluate to in JavaScript?",
+      "choices": ["`false`", "`true`", "It throws an error", "`undefined`"],
+      "answer": 1,
+      "explanation": "`==` converts types before comparing, which is why you should always use `===`."
+    },
+    {
+      "id": "javascript-basics-3",
+      "module": "javascript",
+      "lesson": "javascript-basics",
+      "question": "Unlike Python, which value is truthy in JavaScript?",
+      "choices": ["`null`", "`0`", "`[]` (an empty array)", "`''`"],
+      "answer": 2,
+      "explanation": "Empty arrays are truthy in JavaScript but falsy in Python."
+    },
+    {
+      "id": "javascript-basics-4",
+      "module": "javascript",
+      "lesson": "javascript-basics",
+      "question": "What does `lessons.reduce((sum, l) => sum + l.minutes, 0)` compute?",
+      "choices": [
+        "The total minutes across all lessons",
+        "The longest lesson",
+        "A list of minutes",
+        "The number of lessons"
+      ],
+      "answer": 0,
+      "explanation": "`reduce` folds the array into one value, starting from `0`."
+    },
+    {
+      "id": "javascript-basics-5",
+      "module": "javascript",
+      "lesson": "javascript-basics",
+      "question": "What does `{ ...lessons[0], minutes: 18 }` create?",
+      "choices": [
+        "A syntax error",
+        "It mutates `lessons[0]`",
+        "A new object copying `lessons[0]` with `minutes` changed to 18",
+        "An array of two objects"
+      ],
+      "answer": 2,
+      "explanation": "Spread copies properties into a new object; the later `minutes` overrides the copied one."
+    },
+    {
+      "id": "javascript-basics-6",
+      "module": "javascript",
+      "lesson": "javascript-basics",
+      "question": "What does `user?.address?.city ?? 'Unknown'` return if `user` is `undefined`?",
+      "choices": ["`null`", "It throws a TypeError", "`undefined`", "`'Unknown'`"],
+      "answer": 3,
+      "explanation": "Optional chaining short-circuits to `undefined`, and `??` supplies the default for `null` or `undefined`."
+    },
+    {
+      "id": "javascript-basics-7",
+      "module": "javascript",
+      "lesson": "javascript-basics",
+      "question": "Which is the JavaScript equivalent of Python's `f\"Hi {name}\"`?",
+      "choices": ["`'Hi ' + {name}`", "`\"Hi {name}\"`", "`` `Hi ${name}` ``", "`f'Hi ${name}'`"],
+      "answer": 2,
+      "explanation": "Template literals use backticks and `${...}`."
+    },
+    {
+      "id": "the-dom-and-events-1",
+      "module": "javascript",
+      "lesson": "the-dom-and-events",
+      "question": "What is the DOM?",
+      "choices": [
+        "A tree of objects the browser builds from HTML, which JavaScript can read and change",
+        "A JavaScript framework",
+        "The server's database",
+        "A CSS layout engine"
+      ],
+      "answer": 0,
+      "explanation": "The Document Object Model represents every element; changing it updates the page immediately."
+    },
+    {
+      "id": "the-dom-and-events-2",
+      "module": "javascript",
+      "lesson": "the-dom-and-events",
+      "question": "Why should you use `textContent` rather than `innerHTML` for user-provided text?",
+      "choices": [
+        "`innerHTML` does not work in modern browsers",
+        "`textContent` supports formatting",
+        "`textContent` is faster to type",
+        "`innerHTML` with user input lets attackers inject scripts (XSS)"
+      ],
+      "answer": 3,
+      "explanation": "`textContent` treats input as plain text, so `<script>` tags are not executed."
+    },
+    {
+      "id": "the-dom-and-events-3",
+      "module": "javascript",
+      "lesson": "the-dom-and-events",
+      "question": "Why call `event.preventDefault()` in a form's submit handler?",
+      "choices": [
+        "To validate the inputs",
+        "To clear the form",
+        "To stop the browser reloading the page on submit",
+        "To stop other listeners"
+      ],
+      "answer": 2,
+      "explanation": "Forms navigate by default; `preventDefault` keeps the page in place so JavaScript can handle it."
+    },
+    {
+      "id": "the-dom-and-events-4",
+      "module": "javascript",
+      "lesson": "the-dom-and-events",
+      "question": "What is event delegation?",
+      "choices": [
+        "Removing listeners after the first event",
+        "Passing events to a web worker",
+        "Adding a listener to every child element",
+        "Putting one listener on a parent and checking `event.target`, which also works for children added later"
+      ],
+      "answer": 3,
+      "explanation": "One parent listener handles all current and future items."
+    },
+    {
+      "id": "the-dom-and-events-5",
+      "module": "javascript",
+      "lesson": "the-dom-and-events",
+      "question": "What can `localStorage` store directly?",
+      "choices": [
+        "Only numbers",
+        "Files up to 1 GB",
+        "Strings, so objects are saved with `JSON.stringify` and read with `JSON.parse`",
+        "Any JavaScript object"
+      ],
+      "answer": 2,
+      "explanation": "`localStorage` holds strings that survive reloads, so structured data is serialized to JSON."
+    },
+    {
+      "id": "the-dom-and-events-6",
+      "module": "javascript",
+      "lesson": "the-dom-and-events",
+      "question": "How does React change the approach compared with manual DOM code?",
+      "choices": [
+        "It replaces events with polling",
+        "You describe what the UI should look like for given data, and React updates the DOM",
+        "It removes the need for HTML",
+        "It runs JavaScript on the server only"
+      ],
+      "answer": 1,
+      "explanation": "Manual DOM code spends a lot of effort keeping the page in sync with data; React does that for you."
+    },
+    {
+      "id": "async-javascript-1",
+      "module": "javascript",
+      "lesson": "async-javascript",
+      "question": "Why does JavaScript run network requests asynchronously?",
+      "choices": [
+        "Because HTTP requires it",
+        "To use more CPU cores",
+        "To encrypt requests",
+        "So the page does not freeze while waiting"
+      ],
+      "answer": 3,
+      "explanation": "Slow operations run in the background while JavaScript continues, and your callback runs when the result arrives."
+    },
+    {
+      "id": "async-javascript-2",
+      "module": "javascript",
+      "lesson": "async-javascript",
+      "question": "What are the three states of a Promise?",
+      "choices": [
+        "Pending, fulfilled, rejected",
+        "Open, closed, error",
+        "Loading, success, cached",
+        "Waiting, running, done"
+      ],
+      "answer": 0,
+      "explanation": "A Promise is pending until it is fulfilled with a value or rejected with an error."
+    },
+    {
+      "id": "async-javascript-3",
+      "module": "javascript",
+      "lesson": "async-javascript",
+      "question": "`fetch('/api/missing')` returns a 404 response. What does the Promise do?",
+      "choices": [
+        "Rejects with a 404 error",
+        "Retries automatically",
+        "Returns `null`",
+        "Resolves normally, so you must check `response.ok`"
+      ],
+      "answer": 3,
+      "explanation": "`fetch` only rejects on network failures. HTTP error statuses still resolve."
+    },
+    {
+      "id": "async-javascript-4",
+      "module": "javascript",
+      "lesson": "async-javascript",
+      "question": "What does `await` pause?",
+      "choices": [
+        "Only the current `async` function",
+        "The whole page",
+        "The event loop",
+        "All network requests"
+      ],
+      "answer": 0,
+      "explanation": "`await` pauses this function, not the page. An `async` function always returns a Promise."
+    },
+    {
+      "id": "async-javascript-5",
+      "module": "javascript",
+      "lesson": "async-javascript",
+      "question": "Two independent requests take 1s and 2s. Using `Promise.all`, roughly how long does it take?",
+      "choices": ["2 seconds", "1 second", "0.5 seconds", "3 seconds"],
+      "answer": 0,
+      "explanation": "`Promise.all` runs them in parallel, so it takes as long as the slowest. Awaiting one after another would take the sum."
+    },
+    {
+      "id": "async-javascript-6",
+      "module": "javascript",
+      "lesson": "async-javascript",
+      "question": "Which three states should a UI show for any request?",
+      "choices": [
+        "Loading, error and success",
+        "Idle, busy, offline",
+        "Start, middle, end",
+        "Pending, cached, stale"
+      ],
+      "answer": 0,
+      "explanation": "Showing loading and error states keeps users informed instead of staring at a blank screen."
+    },
+    {
+      "id": "async-javascript-7",
+      "module": "javascript",
+      "lesson": "async-javascript",
+      "question": "Why does a long synchronous loop freeze the page?",
+      "choices": [
+        "Loops block the network",
+        "The browser limits loops to one second",
+        "JavaScript runs on a single thread, so the event loop cannot run other callbacks until the loop finishes",
+        "The DOM is locked during loops"
+      ],
+      "answer": 2,
+      "explanation": "The event loop only runs queued callbacks when the current code finishes."
+    },
+    {
+      "id": "typescript-essentials-1",
+      "module": "typescript",
+      "lesson": "typescript-essentials",
+      "question": "What happens to TypeScript types at runtime?",
+      "choices": [
+        "They disappear; TypeScript compiles to plain JavaScript",
+        "They are checked on every function call",
+        "They slow the program down",
+        "They are converted to Zod schemas"
+      ],
+      "answer": 0,
+      "explanation": "Types are checked at compile time only. That is why data from outside needs runtime validation."
+    },
+    {
+      "id": "typescript-essentials-2",
+      "module": "typescript",
+      "lesson": "typescript-essentials",
+      "question": "What does `completed?: boolean` mean in a type?",
+      "choices": [
+        "`completed` can be any type",
+        "`completed` is optional",
+        "`completed` must be `true`",
+        "`completed` is read-only"
+      ],
+      "answer": 1,
+      "explanation": "`?` marks an optional property."
+    },
+    {
+      "id": "typescript-essentials-3",
+      "module": "typescript",
+      "lesson": "typescript-essentials",
+      "question": "In `function formatName(name: string | null)`, why can you call `name.toUpperCase()` after `if (name === null) return 'Anonymous'`?",
+      "choices": [
+        "`toUpperCase` works on `null`",
+        "TypeScript narrows `name` to `string` after the null check",
+        "TypeScript adds a runtime check automatically",
+        "Union types are ignored at compile time"
+      ],
+      "answer": 1,
+      "explanation": "Narrowing: after ruling out `null`, the compiler knows the remaining type is `string`."
+    },
+    {
+      "id": "typescript-essentials-4",
+      "module": "typescript",
+      "lesson": "typescript-essentials",
+      "question": "What is a discriminated union useful for?",
+      "choices": [
+        "Generating random IDs",
+        "Modeling states such as loading, error and success, where a shared field like `status` decides which other fields exist",
+        "Making all properties optional",
+        "Merging two objects"
+      ],
+      "answer": 1,
+      "explanation": "Checking `state.status === 'success'` makes `state.data` available only where it exists."
+    },
+    {
+      "id": "typescript-essentials-5",
+      "module": "typescript",
+      "lesson": "typescript-essentials",
+      "question": "What does the generic `function first<T>(items: T[]): T | undefined` give you?",
+      "choices": [
+        "A runtime type check",
+        "A function that works with any element type while keeping the return type precise",
+        "A function that only works on numbers",
+        "A function that returns `any`"
+      ],
+      "answer": 1,
+      "explanation": "Generics let one function work with many types without losing type safety."
+    },
+    {
+      "id": "typescript-essentials-6",
+      "module": "typescript",
+      "lesson": "typescript-essentials",
+      "question": "Why validate API responses with a library such as Zod?",
+      "choices": [
+        "Data from outside is not checked by the compiler, so you check its shape at runtime",
+        "The compiler already checks them, so it is only for documentation",
+        "Zod makes requests faster",
+        "It is required by `fetch`"
+      ],
+      "answer": 0,
+      "explanation": "`LessonSchema.parse(...)` throws if the shape is wrong, and `z.infer` derives the TypeScript type."
+    },
+    {
+      "id": "typescript-essentials-7",
+      "module": "typescript",
+      "lesson": "typescript-essentials",
+      "question": "Which `tsconfig.json` setting does the lesson say to keep on?",
+      "choices": [
+        "`\"skipLibCheck\": false`",
+        "`\"allowJs\": true`",
+        "`\"noEmit\": false`",
+        "`\"strict\": true`"
+      ],
+      "answer": 3,
+      "explanation": "Strict mode is where most of TypeScript's value comes from."
+    }
+  ]
+}

@@ -1,0 +1,595 @@
+{
+  "questions": [
+    {
+      "id": "how-llms-work-for-builders-1",
+      "module": "llm-foundations",
+      "lesson": "how-llms-work-for-builders",
+      "question": "Why are long outputs slower than long inputs?",
+      "choices": [
+        "Output tokens are generated one at a time, while input tokens are processed in parallel",
+        "Outputs are compressed",
+        "Inputs are cached automatically",
+        "Models read inputs twice"
+      ],
+      "answer": 0,
+      "explanation": "Long inputs are comparatively fast but not free."
+    },
+    {
+      "id": "how-llms-work-for-builders-2",
+      "module": "llm-foundations",
+      "lesson": "how-llms-work-for-builders",
+      "question": "Roughly how many English words is one token?",
+      "choices": [
+        "10 words",
+        "One character",
+        "About three quarters of a word",
+        "Exactly one word"
+      ],
+      "answer": 2,
+      "explanation": "Code and many non-English languages use more tokens per word."
+    },
+    {
+      "id": "how-llms-work-for-builders-3",
+      "module": "llm-foundations",
+      "lesson": "how-llms-work-for-builders",
+      "question": "What does \"context engineering\" refer to?",
+      "choices": [
+        "Choosing the model's temperature",
+        "Deciding what goes into the context window: instructions, history, retrieved documents and tool results",
+        "Training a model on your data",
+        "Writing longer prompts"
+      ],
+      "answer": 1,
+      "explanation": "The context is the model's whole world, and more context costs more and can distract."
+    },
+    {
+      "id": "how-llms-work-for-builders-4",
+      "module": "llm-foundations",
+      "lesson": "how-llms-work-for-builders",
+      "question": "A chatbot forgets the user's name on the next message. Why, by default?",
+      "choices": [
+        "Tokens expire after one call",
+        "The model's memory is full",
+        "The API is stateless, so your app must send the relevant history with every request",
+        "The model refuses to store names"
+      ],
+      "answer": 2,
+      "explanation": "\"Memory\" in AI products is something you build."
+    },
+    {
+      "id": "how-llms-work-for-builders-5",
+      "module": "llm-foundations",
+      "lesson": "how-llms-work-for-builders",
+      "question": "How should you design for probabilistic output?",
+      "choices": [
+        "Assume the first answer is always correct",
+        "Validate outputs, use structured formats, and evaluate on many examples",
+        "Retry until the output is identical",
+        "Use only one test case"
+      ],
+      "answer": 1,
+      "explanation": "The same prompt can produce different responses."
+    },
+    {
+      "id": "how-llms-work-for-builders-6",
+      "module": "llm-foundations",
+      "lesson": "how-llms-work-for-builders",
+      "question": "How should you pick a model configuration?",
+      "choices": [
+        "Always use the largest model",
+        "Pick randomly",
+        "Pick the fastest regardless of quality",
+        "Pick the cheapest configuration that meets your quality bar, measured with evals"
+      ],
+      "answer": 3,
+      "explanation": "Capability, cost and speed trade off."
+    },
+    {
+      "id": "how-llms-work-for-builders-7",
+      "module": "llm-foundations",
+      "lesson": "how-llms-work-for-builders",
+      "question": "Where is most of the engineering and reliability in an LLM feature?",
+      "choices": [
+        "In the prompt length",
+        "In the model weights",
+        "In the code around the model: building context, validating output, logging",
+        "In the API key"
+      ],
+      "answer": 2,
+      "explanation": "The model is one component."
+    },
+    {
+      "id": "calling-llm-apis-1",
+      "module": "llm-foundations",
+      "lesson": "calling-llm-apis",
+      "question": "Where should the API key come from?",
+      "choices": [
+        "Hard-coded in the script",
+        "The prompt",
+        "An environment variable, for example from a `.env` file that Git ignores",
+        "The frontend bundle"
+      ],
+      "answer": 2,
+      "explanation": "Never put credentials in code."
+    },
+    {
+      "id": "calling-llm-apis-2",
+      "module": "llm-foundations",
+      "lesson": "calling-llm-apis",
+      "question": "A response's `stop_reason` is `\"max_tokens\"`. What does that mean?",
+      "choices": [
+        "The model finished naturally",
+        "The model wants to call a tool",
+        "The output was cut off at the `max_tokens` limit",
+        "The model refused"
+      ],
+      "answer": 2,
+      "explanation": "Set `max_tokens` generously for long outputs."
+    },
+    {
+      "id": "calling-llm-apis-3",
+      "module": "llm-foundations",
+      "lesson": "calling-llm-apis",
+      "question": "What is the system prompt for?",
+      "choices": [
+        "Tool results",
+        "The user's first question",
+        "Instructions that frame the whole conversation: role, rules and output style",
+        "Storing conversation history"
+      ],
+      "answer": 2,
+      "explanation": "Specific tasks and data go in user messages."
+    },
+    {
+      "id": "calling-llm-apis-4",
+      "module": "llm-foundations",
+      "lesson": "calling-llm-apis",
+      "question": "Why does the second call in the lesson include earlier turns?",
+      "choices": [
+        "The SDK requires at least three messages",
+        "The API is stateless, so history must be resent",
+        "To trigger caching",
+        "To save tokens"
+      ],
+      "answer": 1,
+      "explanation": "Your application owns conversation state."
+    },
+    {
+      "id": "calling-llm-apis-5",
+      "module": "llm-foundations",
+      "lesson": "calling-llm-apis",
+      "question": "Why should you never call a model API directly from frontend code with your key?",
+      "choices": [
+        "The API rejects browser requests",
+        "Browsers cannot make HTTPS requests",
+        "It is slower",
+        "Anyone could extract the key from the browser"
+      ],
+      "answer": 3,
+      "explanation": "Call from your backend, where you also enforce auth, rate limits and budgets."
+    },
+    {
+      "id": "calling-llm-apis-6",
+      "module": "llm-foundations",
+      "lesson": "calling-llm-apis",
+      "question": "Why keep the model name in configuration?",
+      "choices": [
+        "Model names are secret",
+        "Model names change as new versions are released, so you can switch without a code change",
+        "The SDK requires it",
+        "It makes calls faster"
+      ],
+      "answer": 1,
+      "explanation": "Check the provider's documentation for current models."
+    },
+    {
+      "id": "calling-llm-apis-7",
+      "module": "llm-foundations",
+      "lesson": "calling-llm-apis",
+      "question": "Which error should you expect when you send too many requests?",
+      "choices": ["`KeyError`", "`ValueError`", "`APIConnectionError`", "`RateLimitError`"],
+      "answer": 3,
+      "explanation": "Back off, queue the request, or ask the user to retry shortly."
+    },
+    {
+      "id": "prompt-engineering-1",
+      "module": "prompting",
+      "lesson": "prompt-engineering",
+      "question": "According to the lesson, where do most bad LLM outputs come from?",
+      "choices": [
+        "Too many examples",
+        "Prompts that leave out context the writer took for granted",
+        "Short prompts",
+        "Model bugs"
+      ],
+      "answer": 1,
+      "explanation": "A prompt is a specification for a capable colleague who knows nothing about your situation."
+    },
+    {
+      "id": "prompt-engineering-2",
+      "module": "prompting",
+      "lesson": "prompt-engineering",
+      "question": "Why explain why, not just what, in a prompt?",
+      "choices": [
+        "It makes the prompt shorter",
+        "It lets the model generalize better, for example knowing answers are short because they show on a phone",
+        "It disables caching",
+        "Models ignore reasons"
+      ],
+      "answer": 1,
+      "explanation": "Reasons help the model apply instructions sensibly."
+    },
+    {
+      "id": "prompt-engineering-3",
+      "module": "prompting",
+      "lesson": "prompt-engineering",
+      "question": "Why wrap a lesson and a question in tags like `<lesson>` and `<question>`?",
+      "choices": [
+        "To format the output as HTML",
+        "To reduce token count",
+        "To clearly separate instructions from data",
+        "Tags are required by the API"
+      ],
+      "answer": 2,
+      "explanation": "Clear separation also reduces the risk that data is mistaken for instructions."
+    },
+    {
+      "id": "prompt-engineering-4",
+      "module": "prompting",
+      "lesson": "prompt-engineering",
+      "question": "What makes few-shot examples effective?",
+      "choices": [
+        "Many examples of the easiest case",
+        "Using identical examples",
+        "Diverse examples that include tricky edge cases",
+        "Leaving out the expected output"
+      ],
+      "answer": 2,
+      "explanation": "Examples communicate format and judgment better than descriptions."
+    },
+    {
+      "id": "prompt-engineering-5",
+      "module": "prompting",
+      "lesson": "prompt-engineering",
+      "question": "Which instruction most reduces hallucination?",
+      "choices": [
+        "\"Be accurate.\"",
+        "Writing CRITICAL in capitals",
+        "Asking for longer answers",
+        "Telling the model what to do when information is missing, such as saying it isn't covered"
+      ],
+      "answer": 3,
+      "explanation": "Give the model a way out."
+    },
+    {
+      "id": "prompt-engineering-6",
+      "module": "prompting",
+      "lesson": "prompt-engineering",
+      "question": "How should you iterate on a prompt?",
+      "choices": [
+        "Never change a prompt once written",
+        "Change many things at once and test one example",
+        "Run it on 10 to 50 realistic inputs, categorize failures, change one thing and compare",
+        "Ask the model if the prompt is good"
+      ],
+      "answer": 2,
+      "explanation": "Without test inputs, you are guessing."
+    },
+    {
+      "id": "prompt-engineering-7",
+      "module": "prompting",
+      "lesson": "prompt-engineering",
+      "question": "Why avoid shouting \"CRITICAL\" in capitals throughout a prompt?",
+      "choices": [
+        "It disables the system prompt",
+        "Models cannot read capitals",
+        "Modern models follow calm, clear instructions well, and over-emphasis can make them over-apply a rule",
+        "It costs more tokens"
+      ],
+      "answer": 2,
+      "explanation": "Clear writing beats emphasis."
+    },
+    {
+      "id": "structured-outputs-1",
+      "module": "prompting",
+      "lesson": "structured-outputs",
+      "question": "Why use structured outputs instead of parsing free text?",
+      "choices": [
+        "They make the model smarter",
+        "Your code gets data in a guaranteed shape matching a schema, instead of fragile regex parsing",
+        "They remove the need for validation",
+        "Structured outputs are cheaper"
+      ],
+      "answer": 1,
+      "explanation": "The API constrains generation to the schema."
+    },
+    {
+      "id": "structured-outputs-2",
+      "module": "prompting",
+      "lesson": "structured-outputs",
+      "question": "What does `client.messages.parse(..., output_format=Quiz)` return in `parsed_output`?",
+      "choices": [
+        "A raw JSON string",
+        "A list of tokens",
+        "The prompt",
+        "A validated `Quiz` Pydantic instance"
+      ],
+      "answer": 3,
+      "explanation": "The SDK converts the model to a JSON schema and parses the result back into your class."
+    },
+    {
+      "id": "structured-outputs-3",
+      "module": "prompting",
+      "lesson": "structured-outputs",
+      "question": "Why put a `reasoning` field before answer fields in a schema?",
+      "choices": [
+        "It is required by Pydantic",
+        "Alphabetical order",
+        "So the model reasons first, before committing to the answer",
+        "To save tokens"
+      ],
+      "answer": 2,
+      "explanation": "Fields are generated in order."
+    },
+    {
+      "id": "structured-outputs-4",
+      "module": "prompting",
+      "lesson": "structured-outputs",
+      "question": "What does a schema not guarantee?",
+      "choices": [
+        "That fields have the right types",
+        "That the content is true or meets business rules",
+        "That the output is JSON",
+        "That required fields exist"
+      ],
+      "answer": 1,
+      "explanation": "Validate semantics in code, and add a second check for critical outputs."
+    },
+    {
+      "id": "structured-outputs-5",
+      "module": "prompting",
+      "lesson": "structured-outputs",
+      "question": "How should categories be represented in a schema?",
+      "choices": [
+        "Nested objects",
+        "Enums such as `Literal[\"bug\", \"question\", \"billing\"]`",
+        "Integers without descriptions",
+        "Free text"
+      ],
+      "answer": 1,
+      "explanation": "Enums constrain outputs to valid values."
+    },
+    {
+      "id": "structured-outputs-6",
+      "module": "prompting",
+      "lesson": "structured-outputs",
+      "question": "Why are `Field(description=...)` values important?",
+      "choices": [
+        "They make the schema smaller",
+        "Descriptions are part of the prompt and explain each field",
+        "They set default values",
+        "They are ignored by the model"
+      ],
+      "answer": 1,
+      "explanation": "Good descriptions improve output quality."
+    },
+    {
+      "id": "streaming-and-conversations-1",
+      "module": "prompting",
+      "lesson": "streaming-and-conversations",
+      "question": "Why stream responses?",
+      "choices": [
+        "Users see the response start almost immediately, and long generations avoid HTTP timeouts",
+        "Streaming is cheaper per token",
+        "It is required for short answers",
+        "It improves answer quality"
+      ],
+      "answer": 0,
+      "explanation": "Every chat interface streams."
+    },
+    {
+      "id": "streaming-and-conversations-2",
+      "module": "prompting",
+      "lesson": "streaming-and-conversations",
+      "question": "Which protocol does the lesson use to forward a stream to the browser?",
+      "choices": ["SMTP", "Server-sent events (SSE)", "WebRTC", "FTP"],
+      "answer": 1,
+      "explanation": "The backend yields `data: ...` lines with `text/event-stream`."
+    },
+    {
+      "id": "streaming-and-conversations-3",
+      "module": "prompting",
+      "lesson": "streaming-and-conversations",
+      "question": "Which strategy for long conversations replaces older turns with a running summary?",
+      "choices": ["Restart", "Truncate", "Summarize", "Retrieve"],
+      "answer": 2,
+      "explanation": "Truncation drops old turns; retrieval fetches only relevant ones."
+    },
+    {
+      "id": "streaming-and-conversations-4",
+      "module": "prompting",
+      "lesson": "streaming-and-conversations",
+      "question": "What should you always keep intact when shortening history?",
+      "choices": [
+        "The oldest turns",
+        "Nothing; drop everything",
+        "The system prompt and the most recent turns",
+        "Only tool results"
+      ],
+      "answer": 2,
+      "explanation": "Recent context and global instructions matter most."
+    },
+    {
+      "id": "streaming-and-conversations-5",
+      "module": "prompting",
+      "lesson": "streaming-and-conversations",
+      "question": "When a user stops generation, what should happen?",
+      "choices": [
+        "Clear the conversation",
+        "Restart the server",
+        "Abort the request and stop the upstream model call",
+        "Nothing; let it finish"
+      ],
+      "answer": 2,
+      "explanation": "Stopping upstream saves cost."
+    },
+    {
+      "id": "cost-latency-and-reliability-1",
+      "module": "llm-production",
+      "lesson": "cost-latency-and-reliability",
+      "question": "Which tokens usually cost more?",
+      "choices": ["They cost the same", "Input tokens", "Cached tokens", "Output tokens"],
+      "answer": 3,
+      "explanation": "Output tokens cost several times more than input tokens."
+    },
+    {
+      "id": "cost-latency-and-reliability-2",
+      "module": "llm-production",
+      "lesson": "cost-latency-and-reliability",
+      "question": "How should you order prompt content to benefit from prompt caching?",
+      "choices": [
+        "Randomly",
+        "Variable content first, stable content last",
+        "Order does not matter",
+        "Stable content first, variable content last"
+      ],
+      "answer": 3,
+      "explanation": "Caching applies to an identical prefix."
+    },
+    {
+      "id": "cost-latency-and-reliability-3",
+      "module": "llm-production",
+      "lesson": "cost-latency-and-reliability",
+      "question": "Which is the cheapest option for non-urgent bulk work like nightly tagging?",
+      "choices": ["Higher reasoning effort", "Larger models", "Streaming", "Batch APIs"],
+      "answer": 3,
+      "explanation": "Batch processing is typically much cheaper."
+    },
+    {
+      "id": "cost-latency-and-reliability-4",
+      "module": "llm-production",
+      "lesson": "cost-latency-and-reliability",
+      "question": "Which two latency measures should you track separately?",
+      "choices": [
+        "Tokens and cost",
+        "Time to first token and total time",
+        "Input and output length",
+        "CPU and memory"
+      ],
+      "answer": 1,
+      "explanation": "Streaming improves time to first token."
+    },
+    {
+      "id": "cost-latency-and-reliability-5",
+      "module": "llm-production",
+      "lesson": "cost-latency-and-reliability",
+      "question": "Why set per-user rate limits and budgets?",
+      "choices": [
+        "Providers require it",
+        "To speed up responses",
+        "To improve quality",
+        "So one user or attacker cannot run up your bill"
+      ],
+      "answer": 3,
+      "explanation": "Budgets protect your costs."
+    },
+    {
+      "id": "cost-latency-and-reliability-6",
+      "module": "llm-production",
+      "lesson": "cost-latency-and-reliability",
+      "question": "What is a circuit breaker?",
+      "choices": [
+        "A rate limit per user",
+        "Retrying forever",
+        "Stopping calls to a failing dependency for a while instead of piling up timeouts",
+        "Switching off the server at night"
+      ],
+      "answer": 2,
+      "explanation": "It lets a struggling dependency recover."
+    },
+    {
+      "id": "cost-latency-and-reliability-7",
+      "module": "llm-production",
+      "lesson": "cost-latency-and-reliability",
+      "question": "What should you log for every model call?",
+      "choices": [
+        "Nothing; logs cost money",
+        "The API key",
+        "Only errors",
+        "Model, prompt version, tokens, latency, stop reason, cost and a request ID"
+      ],
+      "answer": 3,
+      "explanation": "You need it to debug, control cost and build evals."
+    },
+    {
+      "id": "project-study-assistant-1",
+      "module": "llm-production",
+      "lesson": "project-study-assistant",
+      "question": "Why must the `course` and `lesson` URL parameters be validated before building a file path?",
+      "choices": [
+        "An attacker could request `../../secrets` (path traversal)",
+        "For SEO",
+        "Python requires it",
+        "To make the response faster"
+      ],
+      "answer": 0,
+      "explanation": "Validate against the course manifest or a strict slug pattern."
+    },
+    {
+      "id": "project-study-assistant-2",
+      "module": "llm-production",
+      "lesson": "project-study-assistant",
+      "question": "What should the ask endpoint do when a question is unrelated to the lesson?",
+      "choices": [
+        "Return a 500 error",
+        "Say so politely and suggest what to ask instead",
+        "Ignore the question",
+        "Answer anyway with general knowledge"
+      ],
+      "answer": 1,
+      "explanation": "The system prompt gives the model a way out."
+    },
+    {
+      "id": "project-study-assistant-3",
+      "module": "llm-production",
+      "lesson": "project-study-assistant",
+      "question": "Which milestone in the project is described as a first eval?",
+      "choices": [
+        "Dockerizing the app",
+        "Deploying to the cloud",
+        "Adding a React UI",
+        "A set of 20 test questions per endpoint, run as a script before every prompt change"
+      ],
+      "answer": 3,
+      "explanation": "Repeatable test inputs turn prompt changes from guesses into measurements."
+    },
+    {
+      "id": "project-study-assistant-4",
+      "module": "llm-production",
+      "lesson": "project-study-assistant",
+      "question": "How is the generated quiz validated in the project?",
+      "choices": [
+        "With Pydantic structured output, and cached per lesson version",
+        "By the user",
+        "With regex",
+        "Not at all"
+      ],
+      "answer": 0,
+      "explanation": "Structured outputs plus caching keep it reliable and cheap."
+    },
+    {
+      "id": "project-study-assistant-5",
+      "module": "llm-production",
+      "lesson": "project-study-assistant",
+      "question": "What does the explain-error endpoint aim to do?",
+      "choices": [
+        "Fix the code automatically",
+        "Grade the student",
+        "Report the bug to the platform",
+        "Explain the likely cause of an exercise error without giving away the full solution"
+      ],
+      "answer": 3,
+      "explanation": "It supports learning rather than replacing it."
+    }
+  ]
+}

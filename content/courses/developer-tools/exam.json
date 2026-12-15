@@ -1,0 +1,635 @@
+{
+  "questions": [
+    {
+      "id": "the-command-line-1",
+      "module": "terminal",
+      "lesson": "the-command-line",
+      "question": "What is the difference between a shell and a terminal?",
+      "choices": [
+        "The terminal runs programs; the shell only displays output",
+        "They are two names for the same program",
+        "The shell reads commands and runs programs; the terminal is the window the shell runs in",
+        "A shell is only available on Linux"
+      ],
+      "answer": 2,
+      "explanation": "A **shell** (bash, zsh, PowerShell) interprets commands. The **terminal** is the window that hosts it."
+    },
+    {
+      "id": "the-command-line-2",
+      "module": "terminal",
+      "lesson": "the-command-line",
+      "question": "In `ls -la ~/projects`, what is `-la`?",
+      "choices": [
+        "The argument the command acts on",
+        "Options (flags) that change how the command behaves",
+        "A pipe",
+        "The command"
+      ],
+      "answer": 1,
+      "explanation": "`ls` is the command, `-la` are options (`-l` long format, `-a` hidden files), and `~/projects` is the argument."
+    },
+    {
+      "id": "the-command-line-3",
+      "module": "terminal",
+      "lesson": "the-command-line",
+      "question": "Which command prints the folder you are currently in?",
+      "choices": ["`pwd`", "`ls`", "`cd ~`", "`whoami`"],
+      "answer": 0,
+      "explanation": "`pwd` = print working directory. `ls` lists its contents."
+    },
+    {
+      "id": "the-command-line-4",
+      "module": "terminal",
+      "lesson": "the-command-line",
+      "question": "What kind of path is `projects/app`?",
+      "choices": [
+        "Relative: it starts from the current folder",
+        "An invalid path",
+        "Absolute",
+        "A home path"
+      ],
+      "answer": 0,
+      "explanation": "An **absolute** path starts at the root (`/Users/ada/projects`). A **relative** path like `projects/app` starts from where you are."
+    },
+    {
+      "id": "the-command-line-5",
+      "module": "terminal",
+      "lesson": "the-command-line",
+      "question": "What happens to a file you delete with `rm`?",
+      "choices": [
+        "It moves to the trash",
+        "It is gone; `rm` does not use the trash",
+        "It is hidden until you run `rm --undo`",
+        "It is moved to `/tmp`"
+      ],
+      "answer": 1,
+      "explanation": "`rm` deletes permanently. Double-check before `rm -r`, and never run commands you do not understand, especially with `sudo`."
+    },
+    {
+      "id": "the-command-line-6",
+      "module": "terminal",
+      "lesson": "the-command-line",
+      "question": "You want to watch a server log as new lines are written. Which command fits?",
+      "choices": [
+        "`tail -f server.log`",
+        "`less server.log`",
+        "`cat server.log`",
+        "`head -n 20 server.log`"
+      ],
+      "answer": 0,
+      "explanation": "`tail -f` **follows** a file, printing new lines as they appear."
+    },
+    {
+      "id": "the-command-line-7",
+      "module": "terminal",
+      "lesson": "the-command-line",
+      "question": "Which shortcut searches your command history?",
+      "choices": ["`Ctrl+R`", "`Ctrl+Z`", "`Tab`", "`Ctrl+C`"],
+      "answer": 0,
+      "explanation": "`Ctrl+R` searches history. `Tab` autocompletes names, and the up arrow recalls the previous command."
+    },
+    {
+      "id": "the-command-line-8",
+      "module": "terminal",
+      "lesson": "the-command-line",
+      "question": "What does `mkdir -p app/src` do that `mkdir app/src` might not?",
+      "choices": [
+        "Makes the folder private",
+        "Overwrites an existing folder",
+        "Prints the path after creating it",
+        "Creates parent folders as needed (`app` too)"
+      ],
+      "answer": 3,
+      "explanation": "`-p` creates any missing parent folders and does not fail if the folder already exists."
+    },
+    {
+      "id": "files-and-processes-1",
+      "module": "terminal",
+      "lesson": "files-and-processes",
+      "question": "What does the pipe in `cat access.log | grep \" 500 \" | wc -l` do?",
+      "choices": [
+        "Writes output to a file",
+        "Comments out the rest of the line",
+        "Runs the commands in parallel on separate machines",
+        "Sends one command's output into the next command's input"
+      ],
+      "answer": 3,
+      "explanation": "A **pipe** `|` connects programs: here the log is filtered for 500 errors and the lines are counted."
+    },
+    {
+      "id": "files-and-processes-2",
+      "module": "terminal",
+      "lesson": "files-and-processes",
+      "question": "What is the difference between `>` and `>>`?",
+      "choices": [
+        "`>` overwrites the file; `>>` appends to it",
+        "There is no difference",
+        "`>>` redirects stderr",
+        "`>` appends; `>>` overwrites"
+      ],
+      "answer": 0,
+      "explanation": "`>` replaces the file contents, `>>` adds to the end. `2>` redirects standard error."
+    },
+    {
+      "id": "files-and-processes-3",
+      "module": "terminal",
+      "lesson": "files-and-processes",
+      "question": "Why do programs have separate stdout and stderr streams?",
+      "choices": [
+        "stdout is only for numbers",
+        "stderr is faster",
+        "So you can save normal results while still seeing errors",
+        "It is required by Python"
+      ],
+      "answer": 2,
+      "explanation": "Keeping errors on **stderr** lets you redirect results to a file without hiding problems."
+    },
+    {
+      "id": "files-and-processes-4",
+      "module": "terminal",
+      "lesson": "files-and-processes",
+      "question": "Where should an application's API key come from?",
+      "choices": [
+        "The README",
+        "A comment at the top of `main.py`",
+        "Hard-coded in the source file",
+        "An environment variable, often loaded from a `.env` file that is in `.gitignore`"
+      ],
+      "answer": 3,
+      "explanation": "Never hard-code secrets. Environment variables keep them out of source control."
+    },
+    {
+      "id": "files-and-processes-5",
+      "module": "terminal",
+      "lesson": "files-and-processes",
+      "question": "The shell says `command not found` for a tool you installed. What is the usual cause?",
+      "choices": [
+        "You need to reboot",
+        "The terminal is in read-only mode",
+        "The tool is broken",
+        "The tool's folder is not on your `PATH`"
+      ],
+      "answer": 3,
+      "explanation": "`PATH` lists the folders the shell searches for commands. If the tool's folder is missing, the shell cannot find it."
+    },
+    {
+      "id": "files-and-processes-6",
+      "module": "terminal",
+      "lesson": "files-and-processes",
+      "question": "What does `set -euo pipefail` at the top of a bash script do?",
+      "choices": [
+        "Stops the script on errors and on unset variables, including failures inside pipes",
+        "Makes the script run faster",
+        "Prints every command before running it",
+        "Enables Python syntax"
+      ],
+      "answer": 0,
+      "explanation": "It makes scripts fail fast instead of continuing after a failed step."
+    },
+    {
+      "id": "files-and-processes-7",
+      "module": "terminal",
+      "lesson": "files-and-processes",
+      "question": "What does `chmod +x deploy.sh` do?",
+      "choices": [
+        "Encrypts the script",
+        "Makes the script executable so you can run `./deploy.sh`",
+        "Makes the file read-only",
+        "Deletes the script"
+      ],
+      "answer": 1,
+      "explanation": "`chmod +x` adds the execute permission."
+    },
+    {
+      "id": "files-and-processes-8",
+      "module": "terminal",
+      "lesson": "files-and-processes",
+      "question": "Which tool does the lesson suggest as a faster `grep` that respects `.gitignore`?",
+      "choices": ["`less`", "`find`", "`ripgrep` (`rg`)", "`awk`"],
+      "answer": 2,
+      "explanation": "ripgrep is a fast recursive search tool that skips ignored files by default."
+    },
+    {
+      "id": "git-fundamentals-1",
+      "module": "git",
+      "lesson": "git-fundamentals",
+      "question": "What are Git's three areas, in the order changes move through them?",
+      "choices": [
+        "Index, remote, working directory",
+        "Branch, commit, merge",
+        "Working directory, staging area, repository",
+        "Remote, local, staging"
+      ],
+      "answer": 2,
+      "explanation": "You edit in the **working directory**, choose changes in the **staging area**, and commit them to the **repository** history."
+    },
+    {
+      "id": "git-fundamentals-2",
+      "module": "git",
+      "lesson": "git-fundamentals",
+      "question": "Which command shows what you are about to commit?",
+      "choices": ["`git status --all`", "`git diff`", "`git log --oneline`", "`git diff --staged`"],
+      "answer": 3,
+      "explanation": "`git diff` shows unstaged changes; `git diff --staged` shows what is staged. Reading it before each commit catches debug prints and secrets."
+    },
+    {
+      "id": "git-fundamentals-3",
+      "module": "git",
+      "lesson": "git-fundamentals",
+      "question": "Which commit message follows the lesson's advice?",
+      "choices": ["`added stuff`", "`Add login form`", "`WIP changes from Tuesday`", "`fixed`"],
+      "answer": 1,
+      "explanation": "Use a short summary in the **imperative mood**, optionally followed by why."
+    },
+    {
+      "id": "git-fundamentals-4",
+      "module": "git",
+      "lesson": "git-fundamentals",
+      "question": "Which of these belongs in `.gitignore`?",
+      "choices": ["`.env`", "`README.md`", "`src/`", "`package.json`"],
+      "answer": 0,
+      "explanation": "Generated folders (`node_modules/`, `.venv/`, `dist/`) and secrets (`.env`) should be ignored."
+    },
+    {
+      "id": "git-fundamentals-5",
+      "module": "git",
+      "lesson": "git-fundamentals",
+      "question": "You need to undo a commit that is already pushed to a shared branch. What is the safe way?",
+      "choices": [
+        "`git commit --amend` and force-push",
+        "`git revert <commit>`, which makes a new commit that undoes the old one",
+        "Delete the branch",
+        "`git restore --staged`"
+      ],
+      "answer": 1,
+      "explanation": "`git revert` does not rewrite history, so teammates are not affected. Avoid force-pushing shared branches."
+    },
+    {
+      "id": "git-fundamentals-6",
+      "module": "git",
+      "lesson": "git-fundamentals",
+      "question": "What does `git restore --staged app.py` do?",
+      "choices": [
+        "Deletes `app.py`",
+        "Restores `app.py` from the remote",
+        "Discards all changes to `app.py`",
+        "Unstages the file but keeps your changes"
+      ],
+      "answer": 3,
+      "explanation": "`--staged` moves the file out of the staging area; the edits stay in your working directory."
+    },
+    {
+      "id": "git-fundamentals-7",
+      "module": "git",
+      "lesson": "git-fundamentals",
+      "question": "What is a Git remote?",
+      "choices": [
+        "The staging area",
+        "A branch that has been deleted",
+        "A commit that is not yet pushed",
+        "A copy of the repository on a server such as GitHub"
+      ],
+      "answer": 3,
+      "explanation": "A **remote** like `origin` is a server copy you `push` to and `pull` from."
+    },
+    {
+      "id": "branches-and-merging-1",
+      "module": "git",
+      "lesson": "branches-and-merging",
+      "question": "What is a Git branch?",
+      "choices": [
+        "A full copy of the project folder",
+        "A backup on GitHub",
+        "A list of files to ignore",
+        "A movable label pointing at a commit"
+      ],
+      "answer": 3,
+      "explanation": "Branches are cheap labels, which is why you can create one per feature."
+    },
+    {
+      "id": "branches-and-merging-2",
+      "module": "git",
+      "lesson": "branches-and-merging",
+      "question": "When does `git merge` perform a fast-forward?",
+      "choices": [
+        "When there are conflicts",
+        "When `main` has not changed since you branched, so Git just moves the label forward",
+        "When the branch has only one commit",
+        "Always"
+      ],
+      "answer": 1,
+      "explanation": "If there is nothing new on `main`, no merge commit is needed. Otherwise Git creates a merge commit with two parents."
+    },
+    {
+      "id": "branches-and-merging-3",
+      "module": "git",
+      "lesson": "branches-and-merging",
+      "question": "When does a merge conflict happen?",
+      "choices": [
+        "When a file is renamed",
+        "When both branches changed the same lines",
+        "Whenever two branches exist",
+        "When you merge into `main`"
+      ],
+      "answer": 1,
+      "explanation": "Git cannot choose between two edits to the same lines, so it marks the file and asks you."
+    },
+    {
+      "id": "branches-and-merging-4",
+      "module": "git",
+      "lesson": "branches-and-merging",
+      "question": "After editing a conflicted file and removing the markers, what are the next steps?",
+      "choices": [
+        "Delete the branch and start over",
+        "`git add` the file, then `git commit` (or `git merge --continue`)",
+        "`git reset --hard`",
+        "`git push --force`"
+      ],
+      "answer": 1,
+      "explanation": "Staging the resolved file tells Git the conflict is settled; then you complete the merge."
+    },
+    {
+      "id": "branches-and-merging-5",
+      "module": "git",
+      "lesson": "branches-and-merging",
+      "question": "What does `git rebase main` do on your feature branch?",
+      "choices": [
+        "Merges your branch into `main`",
+        "Replays your branch's commits on top of the latest `main`, for a straight-line history",
+        "Deletes your commits",
+        "Pushes your branch"
+      ],
+      "answer": 1,
+      "explanation": "Rebasing rewrites commit history, so only rebase branches nobody else is working on."
+    },
+    {
+      "id": "branches-and-merging-6",
+      "module": "git",
+      "lesson": "branches-and-merging",
+      "question": "What keeps merge conflicts small, according to the lesson?",
+      "choices": [
+        "Committing only once per week",
+        "Short-lived branches and pulling `main` often",
+        "Very long-lived branches",
+        "Avoiding pull requests"
+      ],
+      "answer": 1,
+      "explanation": "The less your branch drifts from `main`, the fewer overlapping changes there are."
+    },
+    {
+      "id": "github-collaboration-1",
+      "module": "git",
+      "lesson": "github-collaboration",
+      "question": "What is a pull request?",
+      "choices": [
+        "A Git tag",
+        "A GitHub issue",
+        "A command that downloads changes",
+        "A request to merge your branch's changes into another branch, where they are reviewed and tested"
+      ],
+      "answer": 3,
+      "explanation": "PRs are where teammates discuss, review and run checks before changes land."
+    },
+    {
+      "id": "github-collaboration-2",
+      "module": "git",
+      "lesson": "github-collaboration",
+      "question": "Why keep pull requests small?",
+      "choices": [
+        "A 100-line PR gets a careful review; a 2,000-line PR gets a rubber stamp",
+        "Small PRs skip CI",
+        "GitHub rejects large PRs",
+        "Large PRs cannot be merged"
+      ],
+      "answer": 0,
+      "explanation": "Reviewers can actually understand small changes, so bugs get caught."
+    },
+    {
+      "id": "github-collaboration-3",
+      "module": "git",
+      "lesson": "github-collaboration",
+      "question": "According to the lesson, what should a reviewer check first?",
+      "choices": [
+        "Naming",
+        "Tests",
+        "Correctness: does it do what it claims, including edge cases and errors?",
+        "Readability"
+      ],
+      "answer": 2,
+      "explanation": "The rough order is correctness, security and data, design, tests, then readability."
+    },
+    {
+      "id": "github-collaboration-4",
+      "module": "git",
+      "lesson": "github-collaboration",
+      "question": "Which review comment follows the lesson's advice?",
+      "choices": [
+        "\"This is wrong.\"",
+        "\"What happens here if `user` is `None`?\"",
+        "\"You always forget null checks.\"",
+        "\"Rewrite this.\""
+      ],
+      "answer": 1,
+      "explanation": "Phrase feedback as questions or suggestions about the code, not the person."
+    },
+    {
+      "id": "github-collaboration-5",
+      "module": "git",
+      "lesson": "github-collaboration",
+      "question": "What does writing `Fixes #42` in a PR description do?",
+      "choices": [
+        "Closes issue 42 automatically when the PR merges",
+        "Links to line 42",
+        "Assigns issue 42 to you",
+        "Labels the PR as a bug"
+      ],
+      "answer": 0,
+      "explanation": "GitHub closes the referenced issue on merge."
+    },
+    {
+      "id": "github-collaboration-6",
+      "module": "git",
+      "lesson": "github-collaboration",
+      "question": "When contributing to an open source project you do not have write access to, what is the extra step?",
+      "choices": [
+        "Push directly to `main`",
+        "Email the maintainer your code",
+        "Fork the repository, push your branch to the fork, and open a PR to the original",
+        "Ask for admin rights"
+      ],
+      "answer": 2,
+      "explanation": "Forking gives you your own copy to push to. Start with `good first issue` labels and read `CONTRIBUTING.md`."
+    },
+    {
+      "id": "github-collaboration-7",
+      "module": "git",
+      "lesson": "github-collaboration",
+      "question": "How do you address review feedback on an open PR?",
+      "choices": [
+        "Merge first, then fix",
+        "Edit the code in the GitHub comments",
+        "Close the PR and open a new one",
+        "Push new commits to the same branch; the PR updates automatically"
+      ],
+      "answer": 3,
+      "explanation": "The PR tracks the branch, so new commits appear in it. Reply to each comment so reviewers know what changed."
+    },
+    {
+      "id": "debugging-methodically-1",
+      "module": "productivity",
+      "lesson": "debugging-methodically",
+      "question": "What is the first step of the debugging loop?",
+      "choices": [
+        "Change code until the bug goes away",
+        "Add a test",
+        "Reproduce the bug reliably",
+        "Ask a colleague"
+      ],
+      "answer": 2,
+      "explanation": "If you cannot trigger the bug on demand, you cannot know whether you fixed it."
+    },
+    {
+      "id": "debugging-methodically-2",
+      "module": "productivity",
+      "lesson": "debugging-methodically",
+      "question": "How should you read a Python stack trace?",
+      "choices": [
+        "Start at the bottom (what happened), then walk up (how you got there)",
+        "Only read the first file name",
+        "Read the middle line",
+        "Top down, ignoring the last line"
+      ],
+      "answer": 0,
+      "explanation": "The last line names the error; the frames above show the call path."
+    },
+    {
+      "id": "debugging-methodically-3",
+      "module": "productivity",
+      "lesson": "debugging-methodically",
+      "question": "What does `print(f\"DEBUG {scores=}\")` print when `scores = [1, 2]`?",
+      "choices": ["`DEBUG [1, 2]`", "A syntax error", "`DEBUG scores`", "`DEBUG scores=[1, 2]`"],
+      "answer": 3,
+      "explanation": "The `=` inside an f-string prints both the expression and its value."
+    },
+    {
+      "id": "debugging-methodically-4",
+      "module": "productivity",
+      "lesson": "debugging-methodically",
+      "question": "At the `(Pdb)` prompt, which command moves to the next line?",
+      "choices": ["`q`", "`c`", "`n`", "`p`"],
+      "answer": 2,
+      "explanation": "`n` next line, `s` step into, `c` continue, `p` print, `q` quit."
+    },
+    {
+      "id": "debugging-methodically-5",
+      "module": "productivity",
+      "lesson": "debugging-methodically",
+      "question": "Which tool finds the commit that introduced a bug by testing halfway points in history?",
+      "choices": ["`git bisect`", "`git revert`", "`git blame`", "`git log`"],
+      "answer": 0,
+      "explanation": "`git bisect` binary-searches your history."
+    },
+    {
+      "id": "debugging-methodically-6",
+      "module": "productivity",
+      "lesson": "debugging-methodically",
+      "question": "What does \"fix the cause, not the symptom\" mean in the stack trace example where `scores` was empty?",
+      "choices": [
+        "Wrap the division in `try`/`except`",
+        "Divide by `len(scores) + 1`",
+        "Find out why `load` returned an empty list",
+        "Delete the line"
+      ],
+      "answer": 2,
+      "explanation": "The crash is the symptom. The real question is why `load` returned nothing."
+    },
+    {
+      "id": "debugging-methodically-7",
+      "module": "productivity",
+      "lesson": "debugging-methodically",
+      "question": "After fixing a bug, what should you add so it never comes back?",
+      "choices": ["A test", "A print statement", "A new branch", "A comment"],
+      "answer": 0,
+      "explanation": "The final step is to verify the fix and add a regression test."
+    },
+    {
+      "id": "ai-coding-assistants-1",
+      "module": "productivity",
+      "lesson": "ai-coding-assistants",
+      "question": "Which of these is a known failure mode of AI coding assistants?",
+      "choices": [
+        "They only work in Python",
+        "Inventing function names, flags or packages that do not exist",
+        "They refuse to explain code",
+        "They cannot write tests"
+      ],
+      "answer": 1,
+      "explanation": "Assistants can produce plausible but wrong code, use outdated APIs, invent details, miss context and overlook security."
+    },
+    {
+      "id": "ai-coding-assistants-2",
+      "module": "productivity",
+      "lesson": "ai-coding-assistants",
+      "question": "What gives an AI agent standing context about your codebase's conventions?",
+      "choices": [
+        "A project instruction file such as `CLAUDE.md` or `AGENTS.md`",
+        "A longer commit message",
+        "The README badge",
+        "A `.gitignore` file"
+      ],
+      "answer": 0,
+      "explanation": "Instruction files give agents context every time, so you do not repeat it."
+    },
+    {
+      "id": "ai-coding-assistants-3",
+      "module": "productivity",
+      "lesson": "ai-coding-assistants",
+      "question": "Who is accountable for code an AI assistant wrote that you committed?",
+      "choices": ["The reviewer only", "The AI vendor", "You", "Nobody"],
+      "answer": 2,
+      "explanation": "Own the result: you are accountable for what you commit, regardless of who typed it."
+    },
+    {
+      "id": "ai-coding-assistants-4",
+      "module": "productivity",
+      "lesson": "ai-coding-assistants",
+      "question": "What makes the lesson's \"strong\" prompt strong?",
+      "choices": [
+        "It uses technical jargon",
+        "It is very short",
+        "It names the file, current and desired behavior, the reason, the test, and what to leave alone",
+        "It asks the AI to rewrite the whole app"
+      ],
+      "answer": 2,
+      "explanation": "Specific context and constraints get specific, reviewable changes."
+    },
+    {
+      "id": "ai-coding-assistants-5",
+      "module": "productivity",
+      "lesson": "ai-coding-assistants",
+      "question": "While learning, how does the lesson suggest using AI on exercises?",
+      "choices": [
+        "Solve them yourself first, then ask the assistant to review or show an alternative",
+        "Never use AI at all",
+        "Use AI only for tests",
+        "Ask the AI for the answer first"
+      ],
+      "answer": 0,
+      "explanation": "The struggle builds skill, and interviewers test unaided skills directly."
+    },
+    {
+      "id": "ai-coding-assistants-6",
+      "module": "productivity",
+      "lesson": "ai-coding-assistants",
+      "question": "How should you verify AI-generated code?",
+      "choices": [
+        "Trust it if the AI says \"this should work\"",
+        "Ask the AI if it is correct",
+        "Run it and test it, and read every line",
+        "Check that it compiles"
+      ],
+      "answer": 2,
+      "explanation": "Never trust \"this should work\". Read every line and verify by running tests."
+    }
+  ]
+}
